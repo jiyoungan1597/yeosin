@@ -1,0 +1,223 @@
+# 여신모아 v3 "숫자 정렬판" 디자인 모델 (Single Source of Truth)
+# 입력: 토스증권 웹 디자인 분석 가이드 (실측 기반, 비공식). 구조와 원리만 차용, 서체와 브랜드 고유 색 값은 복제하지 않음.
+# hue Phase 5 방향: 숫자 정렬판 (제안, 2026-12-09)
+# hue Phase 6 토큰: 다크 모드 제외, 브랜드 색은 토스와 같은 블루 #3182F6 (사용자 결정 2026-12-09).
+# 브랜드 블루와 하락색 충돌 해법: 하락색을 남색(indigo #2D4BC2)으로 옮기고 항상 ▼ 기호를 붙이며, 브랜드 블루는 채움·링크·순위에만 쓰고 금리 칸 안에는 두지 않는다.
+name: "Yeosinmoa v3"
+philosophy: "금리는 비교하는 순간에만 의미가 있다. 무채색 정렬판 위에 숫자를 13~15px로 촘촘히 세로 정렬하고, 위계는 크기가 아니라 잉크의 농도로 만든다. 빨강과 남색은 금리가 오르고 내린다는 뜻으로만 쓰고, 브랜드 블루는 누를 곳에만 둔다. 정보는 빽빽하게, 화면은 조용하게."
+lineage: "증권 거래 화면(WTS)의 고밀도 시세표, 신문 금융면의 세로 정렬 숫자, 반투명 레이어로 칠한 모던 금융 앱"
+reference_source:
+  name: "토스증권 웹 디자인 분석 가이드 (비공식, 2026-12-09 실측)"
+  borrowed: ["primitive 램프 → semantic(용도·역할·상태) 층 구조", "fill 상태 체계 default/hover/pressed, weak/hover/pressed, ghostHover/ghostPressed", "4px 그리드, 패딩 8px 중심", "tabular-nums 기본값", "텍스트 위계를 농도로", "inset box-shadow 헤어라인 테두리", "3단 레이아웃 (GNB, 메인, 우측 패널)", "등락을 의미 이름(positive/negative)으로", "hover 는 반투명 레이어 한 겹, pressed 는 한 단계 진하게, scale 변형 없음"]
+  not_borrowed: ["Toss Product Sans, Tossface 서체", "등락 색 실측값과 회색 램프", "토스 아이콘, 일러스트", "칩 radius 7px 등 고유 수치 그대로"]
+  borrowed_by_user_decision: ["브랜드 블루 500 = #3182F6 (사용자 요청). 참고 가이드는 색 값을 토스 브랜드 자산으로 분류하므로 출시 전 법무·브랜드 검토 권장"]
+primary_mode: "light"
+modes: ["light"]          # 다크 모드 제외 (사용자 결정 2026-12-09). adaptive 층은 이름 체계만 유지.
+brand_domain: "여신(대출) 상품 금리 비교, 모아보기. 웹(PC) 우선"   # ASSUMPTION (v0.1, v2 와 동일한 서비스 가정)
+audience: "대출 조건을 여러 곳 비교하는 30~50대 직장인, 개인사업자"   # ASSUMPTION: 고밀도 비교 화면에 맞춰 조정
+voice: ["정확하게", "짧게", "근거와 함께"]
+brand_type: "ui-rich"
+mono_for_code: true
+mono_for_metrics: false   # 금리, 금액은 Pretendard + tabular-nums (토스증권 원칙 1)
+
+primitives:
+  colors:
+    neutral:   # 약간 푸른 기운의 쿨 그레이. 토스 grey 와 다른 자체 램프
+      0: "#FFFFFF"
+      50: "#F6F7F8"
+      100: "#EFF1F3"
+      200: "#E3E6EA"
+      300: "#CDD2D8"
+      400: "#A9B0B8"
+      500: "#848B94"
+      600: "#646B74"
+      700: "#474D55"
+      800: "#2F343A"
+      900: "#1B1E22"
+    brand:     # Blue. 500 = #3182F6 (사용자 결정: 토스와 같은 브랜드 블루). 나머지 단계는 자체 산출
+      50: "#EEF5FF"
+      100: "#DCEBFF"
+      200: "#BCD8FE"
+      300: "#8FBDFC"
+      400: "#5C9DF9"
+      500: "#3182F6"
+      600: "#1F6FE5"
+      700: "#1B5BC4"
+      800: "#1A4A9C"
+      900: "#163A75"
+    red:    { 50: "#FFF0F1", 500: "#D8343F", 700: "#B0242E" }   # positive = 금리 상승, error
+    indigo: { 50: "#EEF1FC", 500: "#2D4BC2", 700: "#22398F" }   # negative = 금리 하락. 브랜드 블루와 겹치지 않게 남색 쪽으로 이동
+    green:  { 50: "#E8F6EF", 500: "#1E9E63", 700: "#157A4B" }   # success = 승인
+    orange: { 50: "#FFF3E0", 500: "#E57A00", 700: "#9A5200" }   # warning = 심사 중, 유의
+    opacity:   # 잉크(#1B1E22 계열) 반투명. 어떤 흰 계열 면 위에서도 톤이 맞도록
+      ink_02: "rgba(27,30,34,0.02)"
+      ink_05: "rgba(27,30,34,0.05)"
+      ink_08: "rgba(27,30,34,0.08)"
+      ink_12: "rgba(27,30,34,0.12)"
+      ink_20: "rgba(27,30,34,0.20)"
+      blue_08: "rgba(49,130,246,0.09)"
+      blue_16: "rgba(49,130,246,0.16)"
+  spacing: [0, 2, 4, 8, 12, 16, 24, 32, 40, 64, 96]
+  radii: [4, 6, 8, 12, 16, 999]
+
+tokens:
+  colors:
+    light:
+      background: "{neutral.50}"      # 화면 바탕 (screen)
+      surface1: "{neutral.0}"         # 카드, 패널
+      surface2: "{neutral.100}"       # 표 머리, 우측 패널 바탕
+      surface3: "{neutral.200}"       # 트랙, 비활성 채움
+      border: "{opacity.ink_08}"      # 헤어라인 (inset 1px)
+      border_visible: "{opacity.ink_20}"  # 아웃라인 버튼, 체크박스
+      divider: "{opacity.ink_05}"     # 표 행 구분
+      text1: "{neutral.900}"          # primary: 금리, 상품명
+      text2: "{neutral.700}"          # secondary: 보조 본문
+      text3: "{neutral.600}"          # tertiary: 라벨, 비선택 칩
+      text4: "{neutral.500}"          # quaternary: 비활성, 캡션 보조
+      accent: "{brand.500}"           # fill-brand-default
+      accent_hover: "{brand.600}"     # fill-brand-hover
+      accent_pressed: "{brand.700}"   # fill-brand-pressed
+      accent_text: "{brand.700}"      # txt-brand (링크, 순위 숫자). 흰 바탕 대비 6.4:1
+      accent_subtle: "{opacity.blue_08}"       # fill-brand-weak
+      accent_subtle_hover: "{opacity.blue_16}" # fill-brand-weakHover
+      on_accent: "{neutral.0}"        # 흰 글자 on #3182F6 = 3.7:1. 버튼 글자는 14px 이상 600 이상만
+      fill_weak: "{opacity.ink_05}"   # fill-neutral-weak (선택 칩, 세그먼트 트랙)
+      hover: "{opacity.ink_05}"       # ghostHover
+      pressed: "{opacity.ink_08}"     # ghostPressed
+      neutral_fill: "{neutral.800}"   # 검정 버튼
+      inverse: "{neutral.900}"        # 툴팁, 토스트
+      on_inverse: "{neutral.0}"
+      positive: "{red.500}"           # 금리 상승 (국내 관례 빨강)
+      positive_weak: "{red.50}"
+      negative: "{indigo.500}"        # 금리 하락. 국내 관례 파랑을 남색으로 옮겨 브랜드 블루와 분리, 항상 ▼ 동반
+      negative_weak: "{indigo.50}"
+    success: "{green.500}"
+    warning: "{orange.500}"
+    error: "{red.500}"
+    success_bg: { light: "{green.50}" }
+    warning_bg: { light: "{orange.50}" }
+    error_bg:   { light: "{red.50}" }
+    success_fg: { light: "{green.700}" }
+    warning_fg: { light: "{orange.700}" }
+    error_fg:   { light: "{red.700}" }
+    focus_ring: "0 0 0 3px {opacity.blue_08}"   # 링 단독 금지: 입력류는 inset 1.5px {accent}, 버튼·탭·링크·토글·스위치·카드는 inset 2px {accent} 와 함께
+
+  spacing: { 2xs: 2, xs: 4, sm: 8, ms: 12, md: 16, lg: 24, xl: 32, 2xl: 40, 3xl: 64, 4xl: 96 }
+  # 4px 그리드. 패딩 기본 8, gap 기본 4, 리스트 가로 12, 섹션 내부 16, 섹션 사이 40
+
+  radii:
+    element: 4      # 배지, 태그, 체크박스
+    chip: 6         # 필터 칩, 세그먼트 항목
+    control: 8      # 버튼, 입력, 메뉴 항목
+    component: 12   # 카드, 표 컨테이너
+    container: 16   # 패널, 모달, 바텀시트
+    pill: 999       # 스위치, 진행 바, 아바타는 50%
+
+  typography:
+    family: "Pretendard Variable"
+    numeral:    { size: "28px", weight: 700, line_height: 1.3,  letter_spacing: "-0.02em", note: "결과 금리, 대표 숫자" }
+    display:    { size: "32px", weight: 700, line_height: 1.3,  letter_spacing: "-0.02em", note: "랜딩 히어로는 clamp 로 확대" }
+    heading:    { size: "20px", weight: 700, line_height: 1.45, letter_spacing: "-0.01em" }
+    subheading: { size: "17px", weight: 700, line_height: 1.45, letter_spacing: "-0.01em" }
+    body:       { size: "15px", weight: 500, line_height: 1.45, letter_spacing: "-0.005em" }
+    body_sm:    { size: "14px", weight: 600, line_height: "20px", letter_spacing: "0", note: "버튼, 상품명" }
+    label:      { size: "13px", weight: 600, line_height: "20px", letter_spacing: "0", note: "기본 텍스트. 표, 칩, 라벨" }
+    caption:    { size: "12px", weight: 500, line_height: "16px", letter_spacing: "0", note: "등락, 기준일" }
+    micro:      { size: "11px", weight: 500, line_height: "16px", letter_spacing: "0", note: "지연 표시, 각주" }
+    mono:       { family: "JetBrains Mono", size: "12px", weight: 400 }
+    weights: [500, 600, 700]   # 400 은 쓰지 않음
+    numerals: "font-variant-numeric: tabular-nums (전역 기본)"
+
+  elevation:
+    strategy: "flat + hairline"
+    hairline: "inset 0 0 0 1px {border}"
+    hairline_half: "inset 0 0 0 0.5px {opacity.ink_12}"
+    shadow_1: "0 1px 2px rgba(20,24,40,0.06)"
+    shadow_2: "0 4px 16px rgba(20,24,40,0.08), inset 0 0 0 1px rgba(27,30,34,0.06)"
+    shadow_3: "0 12px 32px rgba(20,24,40,0.14)"
+
+  motion:
+    personality: "mechanical"
+    easing: "cubic-bezier(0.2, 0, 0, 1)"
+    duration_color: "100ms"     # 글자색
+    duration_fast: "200ms"      # 배경, 외곽선
+    duration_normal: "240ms"    # 패널, 오버레이
+    pressed_transform: "none"   # 눌러도 크기 변화 없음
+
+  hero_stage:
+    preset: "flat-blank"
+    observed_style:
+      description: "참고 가이드의 서비스는 마케팅 히어로가 없는 제품 화면 중심. 여신모아 v3 는 회색 화면 바탕 위에 흰 금리 비교표 패널 하나를 오른쪽에 두고, 패널은 헤어라인과 약한 그림자로만 떠 있다. 빛, 그라디언트, 패턴 없음."
+      where_used: ["landing hero"]
+    background:
+      medium: "absent"
+      color_mode: "monochrome"
+      saturation: "flat"
+      light_source: "none"
+      falloff: "hard"
+      vignette: "off"
+      texture: "clean"
+      motion: "static"
+      intensity: "subtle"
+      safe_zone: "full-bleed"
+      color_palette: ["#F6F7F8", "#FFFFFF", "#E3E6EA", "#3182F6"]
+    hero:
+      subject: "composition"
+      form: "dense rate comparison table panel"
+      placement: "right"
+      scale: "large"
+      tint: "none"
+    relation:
+      type: "shadow-only"
+      bleed: 0
+    disclaimer: "CSS 로 그린 추상 비교표. 실제 서비스 화면이나 토스증권 화면이 아님."
+
+  iconography:
+    observed_style:
+      description: "참고 서비스는 자체 제작 아이콘(채움형, 둥근 모서리, 단순 실루엣)을 쓰며 재배포 불가. 여신모아 자체 아이콘은 아직 없음."
+      stroke_weight: "filled"
+      corner_treatment: "soft"
+      fill_style: "solid"
+      form_language: "geometric"
+      visual_density: "minimal"
+    fallback_kit:
+      name: "Phosphor"
+      weight: "regular"
+      match_score: "medium"
+      match_reasoning: "사용자 결정(2026-12-10)으로 v0.1(yeosinmoa-design)과 같은 Phosphor regular 라인 아이콘으로 통일. 참고 서비스의 채움형과는 다르지만, 여신모아 버전 간 아이콘을 맞추는 것을 우선했다. 약 1.5px 선, 둥근 끝."
+      cdn: "https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css"
+      icon_class_prefix: "ph ph-"
+    disclaimer: "임시 아이콘 킷(Phosphor Regular). 토스 아이콘을 쓰지 않으며, 여신모아 아이콘 제작 시 교체."
+
+components:
+  button_primary:  { source: "derived-from-reference", background: "{accent}", color: "{on_accent}", height: "40px (sm 32, lg 48)", padding: "0 16px (sm 0 12px, lg 0 20px)", radius: "{radii.control}", font: "14px/600 (lg 16px/600)", hover: { background: "{accent_hover}" }, pressed: { background: "{accent_pressed}" } }
+  button_weak:     { source: "derived-from-reference", background: "{accent_subtle}", color: "{accent_text}", hover: { background: "{accent_subtle_hover}" } }
+  button_neutral:  { source: "derived-from-reference", background: "{neutral_fill}", color: "{on_inverse}", note: "브랜드 블루와 같은 화면의 두 번째 강한 행동" }
+  button_outline:  { source: "derived-from-reference", background: "transparent", color: "{text1}", border: "inset 0 0 0 1px {border_visible}", hover: { background: "{hover}" } }
+  button_ghost:    { source: "derived-from-reference", background: "transparent", color: "{text2}", hover: { background: "{hover}" }, pressed: { background: "{pressed}" } }
+  button_danger:   { source: "derived", background: "{error_bg}", color: "{error_fg}" }
+  chip:            { source: "derived-from-reference", height: "28px", padding: "0 8px", radius: "{radii.chip}", font: "13px/600", color: "{text3}", selected: "background {fill_weak}, color {text1}, inset 0.5px hairline" }
+  card:            { source: "derived-from-reference", background: "{surface1}", border: "{elevation.hairline}", radius: "{radii.component}", padding: "16px" }
+  input:           { source: "derived", background: "{surface1}", border: "inset 1px {border_visible}", height: "40px", radius: "{radii.control}", focus: "inset 1.5px {accent} + {focus_ring}" }
+  rate_row:        { source: "derived-from-reference", height: "56px", logo: "32px circle", name: "14px/600", rate: "15px/700 right tabular-nums", delta: "12px/500 positive|negative", hover: "{hover}" }
+  badge:           { source: "derived-from-reference", height: "22px", padding: "0 6px", radius: "{radii.element}", font: "12px/600" }
+  tooltip:         { source: "derived-from-reference", background: "{inverse}", color: "{on_inverse}", radius: "{radii.control}", font: "13px/500" }
+  coach_mark:      { source: "derived-from-reference", background: "{accent}", color: "{on_accent}", radius: "{radii.component}" }
+
+layout:
+  desktop: "GNB 56px / 메인 가변 / 우측 비교 패널 340px. 메인 최대 폭 1040px"
+  mobile: "한 열, 우측 패널은 하단 시트로 전환"
+
+app_screen:
+  archetype: "list-detail"
+  frame: "browser"
+  frame_params:
+    url: "yeosinmoa.app/compare/credit"   # 가상 도메인
+    title: "여신모아 · 신용대출 금리 비교"
+  content_seed: "직장인 신용대출 3,000만원 조건의 금리 비교표 12행 (순위, 금융사 로고, 상품명, 최저/최고 금리, 전주 대비 등락, 한도, 상태 배지), 상단 지표 4개, 필터 칩, 우측 비교 패널(선택한 3개 상품의 월 상환액 비교)과 블루 '한도 조회' 버튼"
+  required_tokens_checklist:
+    - "background, surface1, surface2, surface3, border, border_visible, divider"
+    - "text1, text2, text3, text4"
+    - "accent, accent_hover, accent_text, accent_subtle, positive, negative, success, warning, error"
+    - "numeral, display, heading, subheading, body, body-sm, label, caption, micro"
+    - "radii.element, chip, control, component, container, pill"

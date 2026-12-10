@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여신모아 v3 앱 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-300: #CDD2D8; --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
+  --b-200: #BCD8FE; --b-300: #8FBDFC; --b-500: #3182F6; --b-600: #1F6FE5; --b-700: #1B5BC4;
+  --background: var(--n-50); --bg: var(--background);
+  --surface1: var(--n-0); --surface2: var(--n-100); --surface3: var(--n-200);
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.05); --hairline-half: rgba(27,30,34,0.12);
+  --text1: var(--n-900); --text2: var(--n-700); --text3: var(--n-600); --text4: var(--n-500);
+  --accent: var(--b-500); --accent-hover: var(--b-600); --accent-pressed: var(--b-700); --accent-text: var(--b-700);
+  --accent-subtle: rgba(49,130,246,0.09); --accent-subtle-hover: rgba(49,130,246,0.16); --on-accent: var(--n-0);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --pressed: rgba(27,30,34,0.08);
+  --neutral-fill: var(--n-800); --inverse: var(--n-900); --on-inverse: var(--n-0);
+  --positive: #D8343F; --positive-weak: #FFF0F1; --negative: #2D4BC2; --negative-weak: #EEF1FC;
+  --success: #1E9E63; --success-bg: #E8F6EF; --success-fg: #157A4B;
+  --warning: #E57A00; --warning-bg: #FFF3E0; --warning-fg: #9A5200;
+  --error: #D8343F; --error-bg: #FFF0F1; --error-fg: #B0242E;
+  --focus-ring: 0 0 0 3px rgba(49,130,246,0.09);
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --numeral: 28px; --display: 32px; --heading: 20px; --subheading: 17px; --body: 15px; --body-sm: 14px; --label: 13px; --caption: 12px; --micro: 11px;
+  --space-2xs: 2px; --space-xs: 4px; --space-sm: 8px; --space-ms: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 40px;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px; --radius-container: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20,24,40,0.06);
+  --shadow-2: 0 4px 16px rgba(20,24,40,0.08), inset 0 0 0 1px rgba(27,30,34,0.06);
+  --shadow-3: 0 12px 32px rgba(20,24,40,0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --dur-color: 100ms; --dur-fast: 200ms;
+}
+body { font-family: var(--font-body); font-size: var(--body); font-weight: 500; line-height: 1.45; background: var(--surface3); color: var(--text1); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; padding: var(--space-xl) var(--space-xl) 96px; }
+button { font-family: inherit; border: 0; background: transparent; cursor: pointer; color: inherit; }
+a { color: inherit; text-decoration: none; }
+
+/* Browser frame */
+.frame { max-width: 1400px; margin: 0 auto; border-radius: var(--radius-container); overflow: hidden; box-shadow: var(--shadow-3), inset 0 0 0 1px var(--border); background: var(--bg); }
+.frame-bar { height: 44px; background: var(--surface2); display: flex; align-items: center; gap: var(--space-md); padding: 0 var(--space-md); box-shadow: inset 0 -1px 0 var(--border); }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--n-300); }
+.url { flex: 1; max-width: 520px; margin: 0 auto; height: 28px; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; gap: 6px; padding: 0 var(--space-ms); font-size: var(--caption); color: var(--text3); }
+.url i { color: var(--success); font-size: 12px; }
+.frame-title { font-size: var(--caption); color: var(--text3); width: 220px; text-align: right; }
+
+/* GNB */
+.gnb { height: 56px; background: var(--surface1); display: flex; align-items: center; gap: var(--space-lg); padding: 0 var(--space-lg); box-shadow: inset 0 -1px 0 var(--border); }
+.logo { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--subheading); font-weight: 700; }
+.mark { width: 28px; height: 28px; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.gnb-nav { display: flex; gap: var(--space-md); flex: 1; }
+.gnb-nav a { font-size: var(--body); font-weight: 700; color: var(--text3); }
+.gnb-nav a.on { color: var(--text1); }
+.search { position: relative; width: 240px; }
+.search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text4); }
+.search input { width: 100%; height: 36px; border: 0; border-radius: var(--radius-control); background: var(--fill-weak); padding: 0 12px 0 36px; font-family: inherit; font-size: var(--label); font-weight: 600; color: var(--text1); outline: none; }
+.search input::placeholder { color: var(--text4); font-weight: 500; }
+.icon-btn { width: 32px; height: 32px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text3); position: relative; }
+.icon-btn .dot { position: absolute; top: 6px; right: 6px; width: 6px; height: 6px; border-radius: 50%; background: var(--error); box-shadow: 0 0 0 2px var(--surface1); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: var(--caption); font-weight: 700; color: var(--text2); flex-shrink: 0; }
+.avatar--sm { width: 28px; height: 28px; font-size: var(--micro); }
+
+/* Layout */
+.app { display: grid; grid-template-columns: 1fr 340px; min-height: 860px; }
+.main { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-ms); min-width: 0; }
+.crumb { display: flex; align-items: center; gap: var(--space-xs); font-size: var(--label); font-weight: 600; color: var(--text3); }
+.crumb i { font-size: 12px; color: var(--text4); }
+.crumb span:last-child { color: var(--text1); }
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; }
+.page-title { font-size: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.page-sub { font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.mono { font-family: var(--font-mono); font-size: var(--caption); font-weight: 400; color: var(--text2); }
+
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-ms); }
+.metric { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-2xs); }
+.metric-label { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; display: flex; justify-content: space-between; }
+.metric-label i { font-size: 14px; color: var(--text4); }
+.metric-value { font-size: var(--numeral); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.metric-value small { font-size: var(--body); font-weight: 600; color: var(--text3); letter-spacing: 0; }
+.delta { font-size: var(--caption); font-weight: 500; line-height: 16px; color: var(--text3); }
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+.pb { height: 4px; border-radius: var(--radius-pill); background: var(--surface3); overflow: hidden; margin-top: 6px; }
+.pb i { display: block; height: 100%; width: 100%; background: var(--success); border-radius: var(--radius-pill); }
+
+.alert { display: flex; gap: 10px; align-items: center; padding: var(--space-ms) var(--space-md); border-radius: var(--radius-component); background: var(--warning-bg); color: var(--warning-fg); font-size: var(--label); font-weight: 600; line-height: 20px; }
+.alert i { font-size: 18px; color: var(--warning); }
+.alert .link { margin-left: auto; color: var(--accent-text); }
+
+.board { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-ms); }
+.board-head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-xs) var(--space-ms); }
+.tabs { display: flex; gap: var(--space-md); flex: 1; }
+.tab { font-size: var(--subheading); font-weight: 700; color: var(--text4); }
+.tab.on { color: var(--text1); }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--fill-weak); border-radius: var(--radius-control); }
+.seg span { height: 28px; padding: 0 10px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; }
+.seg span.on { background: var(--surface1); color: var(--text1); box-shadow: var(--shadow-1); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: 0 var(--space-xs) var(--space-ms); }
+.chip { height: 28px; padding: 0 8px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; gap: 4px; }
+.chip i { font-size: 12px; }
+.chip.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.chip.brand { background: var(--fill-weak); color: var(--accent-text); }
+.chips-sep { width: 1px; height: 16px; background: var(--border); margin: 6px 4px; }
+
+.rt { width: 100%; border-collapse: collapse; font-size: var(--label); font-weight: 600; }
+.rt th { text-align: left; font-size: var(--caption); font-weight: 600; color: var(--text3); background: var(--surface2); padding: 8px 12px; white-space: nowrap; }
+.rt th:first-child { border-radius: 8px 0 0 8px; } .rt th:last-child { border-radius: 0 8px 8px 0; }
+.rt th.sorted { color: var(--text1); }
+.rt th i { font-size: 10px; }
+.rt td { height: 48px; padding: 0 12px; border-bottom: 1px solid var(--divider); white-space: nowrap; }
+.rt tr:last-child td { border-bottom: 0; }
+.rt .r { text-align: right; }
+.rt .rank { color: var(--accent-text); text-align: center; width: 36px; }
+.rt .rate { font-size: var(--body); font-weight: 700; }
+.rt .dim { color: var(--text4); }
+.rt tr.is-hover td { background: var(--hover); }
+.rt tr.is-selected td { background: var(--accent-subtle); }
+.rt tr.is-disabled td { color: var(--text4); }
+.lender { display: flex; align-items: center; gap: var(--space-sm); }
+.lender small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.cb { position: relative; display: inline-block; width: 18px; height: 18px; border-radius: var(--radius-element); box-shadow: inset 0 0 0 1.5px var(--border-visible); background: var(--surface1); vertical-align: middle; }
+.cb.on { background: var(--accent); box-shadow: none; }
+.cb.on::after { content: ''; position: absolute; left: 4px; top: 4px; width: 9px; height: 5px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); transform: rotate(-45deg); }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: var(--caption); font-weight: 600; }
+.badge--n { background: var(--fill-weak); color: var(--text3); }
+.badge--ok { background: var(--success-bg); color: var(--success-fg); }
+.badge--wait { background: var(--warning-bg); color: var(--warning-fg); }
+.badge--no { background: var(--error-bg); color: var(--error-fg); }
+.badge--brand { background: var(--accent-subtle); color: var(--accent-text); }
+.badge--up { background: var(--positive-weak); color: var(--positive); }
+.board-foot { display: flex; justify-content: space-between; align-items: center; padding: var(--space-ms) var(--space-xs) var(--space-xs); font-size: var(--caption); color: var(--text3); }
+.pg { display: flex; gap: 2px; }
+.pg span { min-width: 28px; height: 28px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; font-size: var(--label); font-weight: 600; color: var(--text3); }
+.pg span.on { background: var(--fill-weak); color: var(--text1); }
+
+.cursor { position: absolute; width: 18px; height: 18px; pointer-events: none; }
+.cell-rel { position: relative; }
+
+/* Right panel */
+.side { background: var(--surface1); box-shadow: inset 1px 0 0 var(--border); padding: var(--space-lg) var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+.side-head { display: flex; align-items: center; justify-content: space-between; }
+.side-title { font-size: var(--subheading); font-weight: 700; }
+.side-count { font-size: var(--label); font-weight: 600; color: var(--text3); }
+.cmp { border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-ms); display: flex; flex-direction: column; gap: var(--space-xs); }
+.cmp.is-best { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cmp-head { display: flex; align-items: center; gap: var(--space-sm); }
+.cmp-name { font-size: var(--body-sm); font-weight: 600; line-height: 20px; flex: 1; }
+.cmp-name small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.kv { display: flex; justify-content: space-between; font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.kv b { color: var(--text1); font-weight: 700; }
+.kv b.big { font-size: var(--heading); letter-spacing: -0.01em; }
+.diff { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; text-align: right; }
+.calc { background: var(--surface2); border-radius: var(--radius-component); padding: var(--space-ms); display: flex; flex-direction: column; gap: var(--space-sm); }
+.calc-label { font-size: var(--caption); font-weight: 600; color: var(--text3); }
+.input-wrap { position: relative; }
+.input { width: 100%; height: 40px; border: 0; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible); padding: 0 44px 0 12px; text-align: right; font-family: inherit; font-size: var(--body-sm); font-weight: 600; color: var(--text1); outline: none; }
+.input.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.input-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: var(--body-sm); font-weight: 600; color: var(--text3); }
+.slider { position: relative; height: 4px; border-radius: var(--radius-pill); background: var(--surface3); margin: 8px 0 4px; }
+.slider i { position: absolute; left: 0; top: 0; height: 4px; width: 50%; background: var(--accent); border-radius: var(--radius-pill); }
+.slider b { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible), var(--shadow-1); transform: translateY(-50%); }
+.scale { display: flex; justify-content: space-between; font-size: var(--micro); color: var(--text4); line-height: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: var(--body-sm); font-weight: 600; line-height: 20px; transition: background var(--dur-fast) var(--ease), color var(--dur-color) var(--ease); }
+.btn--lg { height: 48px; font-size: 16px; width: 100%; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--neutral { background: var(--neutral-fill); color: var(--on-inverse); }
+.btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+.btn--sm { height: 32px; padding: 0 12px; }
+.btn-row { display: flex; gap: var(--space-sm); }
+.btn-row .btn { flex: 1; }
+.side-note { font-size: var(--micro); font-weight: 500; color: var(--text4); line-height: 16px; }
+.spacer { flex: 1; }
+.toast { position: absolute; left: 50%; bottom: var(--space-lg); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-radius: var(--radius-component); background: var(--inverse); color: var(--on-inverse); font-size: var(--body-sm); font-weight: 600; box-shadow: var(--shadow-3); white-space: nowrap; }
+.toast i { color: #5FD49A; font-size: 18px; }
+.toast b { color: var(--b-300); font-weight: 700; margin-left: 4px; }
+.main-wrap { position: relative; }
+
+.view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
+.view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: var(--label); font-weight: 600; color: var(--text3); }
+.view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="frame-bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="url"><i class="ph ph-lock-simple"></i>yeosinmoa.app/compare/credit</div>
+    <div class="frame-title">여신모아 · 신용대출 금리 비교</div>
+  </div>
+  <header class="gnb">
+    <a href="#" class="logo"><span class="mark"><i class="ph ph-chart-bar-horizontal"></i></span>여신모아</a>
+    <nav class="gnb-nav"><a href="#" class="on">금리 비교</a><a href="#">갈아타기</a><a href="#">계산기</a><a href="#">내 대출</a></nav>
+    <div class="search"><i class="ph ph-magnifying-glass"></i><input placeholder="금융사, 상품 검색"></div>
+    <button class="icon-btn" aria-label="알림"><i class="ph ph-bell"></i><span class="dot"></span></button>
+    <span class="avatar">김</span>
+  </header>
+
+  <div class="app">
+    <div class="main-wrap">
+    <main class="main">
+      <div class="crumb"><span>홈</span><i class="ph ph-caret-right"></i><span>금리 비교</span><i class="ph ph-caret-right"></i><span>신용대출</span></div>
+      <div class="page-head">
+        <div><h1 class="page-title">신용대출 금리 비교</h1><p class="page-sub">2026.12.10 09:00 조회 · 조회번호 <span class="mono">YM-20261210-0417</span></p></div>
+        <button class="btn btn--weak btn--sm"><i class="ph ph-arrow-clockwise"></i>다시 조회</button>
+      </div>
+
+      <div class="metrics">
+        <div class="metric"><span class="metric-label">내 조건 최저 금리<i class="ph ph-percent"></i></span><span class="metric-value">4.29<small>%</small></span><span class="delta"><span class="down">▼0.12%p</span> 지난주 대비</span></div>
+        <div class="metric"><span class="metric-label">최대 한도<i class="ph ph-wallet"></i></span><span class="metric-value">5,000<small>만원</small></span><span class="delta">가람은행 직장인 비상금</span></div>
+        <div class="metric"><span class="metric-label">월 상환액 (최저 금리)<i class="ph ph-calculator"></i></span><span class="metric-value">89<small>만 2,300원</small></span><span class="delta">3,000만원 · 36개월</span></div>
+        <div class="metric"><span class="metric-label">승인<i class="ph ph-check-circle"></i></span><span class="metric-value">12<small>/ 12곳 응답</small></span><div class="pb"><i></i></div></div>
+      </div>
+
+      <div class="alert"><i class="ph ph-hourglass-medium"></i>미르은행, 해람저축은행 2곳은 심사 중이에요. 영업일 1일 안에 결과가 나와요.<a href="#" class="link">알림 받기</a></div>
+
+      <section class="board">
+        <div class="board-head">
+          <div class="tabs"><span class="tab on">전체 12</span><span class="tab">승인 8</span><span class="tab">심사 중 2</span><span class="tab">거절 2</span></div>
+          <div class="seg"><span class="on">금리순</span><span>한도순</span><span>인하 폭순</span></div>
+        </div>
+        <div class="chips">
+          <span class="chip on">전체</span><span class="chip">1금융</span><span class="chip">2금융</span><span class="chip">카드</span><span class="chips-sep"></span>
+          <span class="chip on">비대면</span><span class="chip">중도상환 면제</span><span class="chip on">연 7% 이하<i class="ph ph-x-circle"></i></span><span class="chip brand">거절 상품 숨기기</span>
+        </div>
+        <table class="rt">
+          <thead><tr><th></th><th></th><th>금융사 · 상품</th><th class="r sorted">금리 <i class="ph ph-caret-up"></i></th><th class="r">지난주</th><th class="r">최대 한도</th><th class="r">월 상환액</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr class="is-selected"><td><span class="cb on"></span></td><td class="rank">1</td><td><div class="lender"><span class="avatar avatar--sm">가</span><div>직장인 비상금<small>가람은행</small></div></div></td><td class="r rate">4.29%</td><td class="r down">▼0.12%p</td><td class="r">5,000만원</td><td class="r">892,300원</td><td><span class="badge badge--brand">최저</span></td></tr>
+            <tr class="is-hover"><td><span class="cb"></span></td><td class="rank">2</td><td><div class="lender"><span class="avatar avatar--sm">미</span><div>우량 직장인<small>미르은행</small></div></div></td><td class="r rate cell-rel">4.55%<svg class="cursor" style="right:-6px;top:22px" viewBox="0 0 18 18"><path d="M2 1 L2 15 L6 11 L9 17 L11 16 L8 10 L14 10 Z" fill="#1B1E22" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/></svg></td><td class="r up">▲0.05%p</td><td class="r">4,000만원</td><td class="r">895,800원</td><td><span class="badge badge--wait">심사 중</span></td></tr>
+            <tr class="is-selected"><td><span class="cb on"></span></td><td class="rank">3</td><td><div class="lender"><span class="avatar avatar--sm">다</span><div>생활안정 신용<small>다온저축은행</small></div></div></td><td class="r rate">5.12%</td><td class="r down">▼0.20%p</td><td class="r">3,000만원</td><td class="r">899,700원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">4</td><td><div class="lender"><span class="avatar avatar--sm">라</span><div>장기카드대출<small>라온카드</small></div></div></td><td class="r rate">5.40%</td><td class="r dim">0.00%p</td><td class="r">2,000만원</td><td class="r">904,500원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">5</td><td><div class="lender"><span class="avatar avatar--sm">해</span><div>해람 직장인<small>해람저축은행</small></div></div></td><td class="r rate">5.48%</td><td class="r down">▼0.08%p</td><td class="r">3,500만원</td><td class="r">905,600원</td><td><span class="badge badge--wait">심사 중</span></td></tr>
+            <tr class="is-selected"><td><span class="cb on"></span></td><td class="rank">6</td><td><div class="lender"><span class="avatar avatar--sm">소</span><div>소담 비상금<small>소담저축은행</small></div></div></td><td class="r rate">5.73%</td><td class="r down">▼0.15%p</td><td class="r">2,500만원</td><td class="r">909,000원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">7</td><td><div class="lender"><span class="avatar avatar--sm">가</span><div>새희망 직장인<small>가람은행</small></div></div></td><td class="r rate">5.95%</td><td class="r up">▲0.10%p</td><td class="r">3,000만원</td><td class="r">912,100원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">8</td><td><div class="lender"><span class="avatar avatar--sm">미</span><div>모바일 간편<small>미르은행</small></div></div></td><td class="r rate">6.12%</td><td class="r dim">0.00%p</td><td class="r">1,500만원</td><td class="r">914,500원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">9</td><td><div class="lender"><span class="avatar avatar--sm">라</span><div>라온 프리미엄<small>라온카드</small></div></div></td><td class="r rate">6.48%</td><td class="r up">▲0.22%p</td><td class="r">2,000만원</td><td class="r">919,600원</td><td><span class="badge badge--up">금리 인상</span></td></tr>
+            <tr><td><span class="cb"></span></td><td class="rank">10</td><td><div class="lender"><span class="avatar avatar--sm">다</span><div>다온 중금리<small>다온저축은행</small></div></div></td><td class="r rate">6.77%</td><td class="r down">▼0.05%p</td><td class="r">2,000만원</td><td class="r">923,700원</td><td><span class="badge badge--ok">승인</span></td></tr>
+            <tr class="is-disabled"><td><span class="cb"></span></td><td class="rank">11</td><td><div class="lender"><span class="avatar avatar--sm">누</span><div>직장인 신용<small>누리캐피탈</small></div></div></td><td class="r rate">6.90%</td><td class="r up">▲0.15%p</td><td class="r">4,000만원</td><td class="r">925,500원</td><td><span class="badge badge--no">거절</span></td></tr>
+            <tr class="is-disabled"><td><span class="cb"></span></td><td class="rank">12</td><td><div class="lender"><span class="avatar avatar--sm">누</span><div>누리 비상금<small>누리캐피탈</small></div></div></td><td class="r rate">6.98%</td><td class="r dim">0.00%p</td><td class="r">1,000만원</td><td class="r">926,700원</td><td><span class="badge badge--n">조회 전</span></td></tr>
+          </tbody>
+        </table>
+        <div class="board-foot"><span>금리는 연 이율, 월 상환액은 3,000만원 · 36개월 원리금균등 기준</span><div class="pg"><span class="on">1</span><span>2</span></div></div>
+      </section>
+    </main>
+    <div class="toast"><i class="ph ph-check-circle"></i>비교함에 담았어요 (3/5)<b>비교하기</b></div>
+    </div>
+
+    <aside class="side">
+      <div class="side-head"><span class="side-title">비교함</span><span class="side-count">3 / 5</span></div>
+      <div class="cmp is-best">
+        <div class="cmp-head"><span class="avatar avatar--sm">가</span><div class="cmp-name">직장인 비상금<small>가람은행</small></div><span class="badge badge--brand">최저</span></div>
+        <div class="kv"><span>금리</span><b>4.29%</b></div>
+        <div class="kv"><span>월 상환액</span><b class="big">892,300원</b></div>
+        <div class="diff">총이자 2,122,800원</div>
+      </div>
+      <div class="cmp">
+        <div class="cmp-head"><span class="avatar avatar--sm">다</span><div class="cmp-name">생활안정 신용<small>다온저축은행</small></div></div>
+        <div class="kv"><span>금리</span><b>5.12%</b></div>
+        <div class="kv"><span>월 상환액</span><b class="big">899,700원</b></div>
+        <div class="diff">최저 대비 <span class="up">+7,400원 / 월</span></div>
+      </div>
+      <div class="cmp">
+        <div class="cmp-head"><span class="avatar avatar--sm">소</span><div class="cmp-name">소담 비상금<small>소담저축은행</small></div></div>
+        <div class="kv"><span>금리</span><b>5.73%</b></div>
+        <div class="kv"><span>월 상환액</span><b class="big">909,000원</b></div>
+        <div class="diff">최저 대비 <span class="up">+16,700원 / 월</span></div>
+      </div>
+      <div class="calc">
+        <span class="calc-label">대출 금액</span>
+        <div class="input-wrap"><input class="input is-focused" value="3,000"><span class="input-suffix">만원</span></div>
+        <span class="calc-label">기간 36개월</span>
+        <div class="slider"><i></i><b></b></div>
+        <div class="scale"><span>12개월</span><span>60개월</span></div>
+      </div>
+      <div class="spacer"></div>
+      <button class="btn btn--primary btn--lg">가람은행 한도 조회</button>
+      <div class="btn-row"><button class="btn btn--neutral">3곳 상세 비교</button><button class="btn btn--weak">상환표 받기</button></div>
+      <p class="side-note">한도 조회는 금융사 사이트로 이동해 진행돼요. 금리와 한도는 심사 결과에 따라 바뀔 수 있어요. 가상 데이터입니다.</p>
+    </aside>
+  </div>
+</div>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Components</a>
+  <a class="view-link" href="landing-page.html">Landing</a>
+  <a class="view-link on" href="app-screen.html">App</a>
+</nav>
+<script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
+</body>
+</html>

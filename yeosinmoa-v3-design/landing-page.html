@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여신모아 · 금리를 같은 줄에 세워 비교하세요</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
+  --b-200: #BCD8FE; --b-300: #8FBDFC; --b-500: #3182F6; --b-600: #1F6FE5; --b-700: #1B5BC4;
+  --background: var(--n-50); --bg: var(--background);
+  --surface1: var(--n-0); --surface2: var(--n-100); --surface3: var(--n-200);
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.05); --hairline-half: rgba(27,30,34,0.12);
+  --text1: var(--n-900); --text2: var(--n-700); --text3: var(--n-600); --text4: var(--n-500);
+  --accent: var(--b-500); --accent-hover: var(--b-600); --accent-text: var(--b-700); --accent-subtle: rgba(49,130,246,0.09); --on-accent: var(--n-0);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --inverse: var(--n-900); --on-inverse: var(--n-0);
+  --positive: #D8343F; --negative: #2D4BC2; --negative-weak: #EEF1FC;
+  --success-bg: #E8F6EF; --success-fg: #157A4B; --warning-bg: #FFF3E0; --warning-fg: #9A5200;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px; --radius-container: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20,24,40,0.06);
+  --shadow-2: 0 4px 16px rgba(20,24,40,0.08), inset 0 0 0 1px rgba(27,30,34,0.06);
+  --shadow-3: 0 12px 32px rgba(20,24,40,0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.45; background: var(--bg); color: var(--text1); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; }
+button { font-family: inherit; border: 0; background: transparent; cursor: pointer; color: inherit; }
+a { color: inherit; text-decoration: none; }
+.container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+/* Header */
+.lp-header { position: sticky; top: 0; z-index: 50; background: rgba(246,247,248,0.92); backdrop-filter: blur(12px); box-shadow: inset 0 -1px 0 var(--divider); }
+.lp-header .container { height: 56px; display: flex; align-items: center; gap: 24px; }
+.lp-logo { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; }
+.lp-mark { width: 28px; height: 28px; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.lp-nav { display: flex; gap: 16px; flex: 1; }
+.lp-nav a { font-size: 15px; font-weight: 700; color: var(--text3); }
+.lp-nav a.on { color: var(--text1); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; transition: background 200ms var(--ease); }
+.btn--sm { height: 32px; padding: 0 12px; }
+.btn--lg { height: 48px; padding: 0 20px; font-size: 16px; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+.btn--ghost { color: var(--text2); }
+.btn--outline { color: var(--text1); box-shadow: inset 0 0 0 1px var(--border-visible); }
+
+/* Hero */
+.lp-hero { padding: 72px 0 96px; }
+.hero-grid { display: grid; grid-template-columns: 1fr 520px; gap: 56px; align-items: center; }
+.hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: var(--radius-chip); background: var(--fill-weak); font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 20px; }
+.hero-eyebrow i { color: var(--success-fg); }
+.hero-title { font-size: clamp(40px, 5.4vw, 60px); font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero-title em { font-style: normal; color: var(--accent-text); }
+.hero-sub { font-size: 17px; font-weight: 500; color: var(--text2); max-width: 480px; margin-bottom: 32px; line-height: 1.55; }
+.hero-ctas { display: flex; gap: 8px; margin-bottom: 24px; }
+.hero-proof { display: flex; gap: 24px; font-size: 13px; font-weight: 600; color: var(--text3); }
+.hero-proof b { display: block; font-size: 20px; font-weight: 700; color: var(--text1); letter-spacing: -0.01em; }
+
+.panel { background: var(--surface1); border-radius: var(--radius-container); box-shadow: var(--shadow-2); padding: 16px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 12px; }
+.panel-title { font-size: 17px; font-weight: 700; }
+.panel-meta { font-size: 12px; font-weight: 500; color: var(--text3); }
+.chips { display: flex; gap: 4px; padding: 0 4px 12px; }
+.chip { height: 28px; padding: 0 8px; border-radius: var(--radius-chip); font-size: 13px; font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; }
+.chip.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.rt { width: 100%; border-collapse: collapse; font-size: 13px; font-weight: 600; }
+.rt th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text3); background: var(--surface2); padding: 8px 10px; }
+.rt th:first-child { border-radius: 8px 0 0 8px; } .rt th:last-child { border-radius: 0 8px 8px 0; }
+.rt td { height: 52px; padding: 0 10px; border-bottom: 1px solid var(--divider); }
+.rt tr:last-child td { border-bottom: 0; }
+.rt .r { text-align: right; }
+.rt .rank { color: var(--accent-text); text-align: center; width: 28px; }
+.rt .rate { font-size: 15px; font-weight: 700; }
+.rt tr.is-hover td { background: var(--hover); }
+.lender { display: flex; align-items: center; gap: 8px; }
+.logo { width: 28px; height: 28px; border-radius: 50%; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text2); flex-shrink: 0; }
+.lender small { display: block; font-size: 12px; font-weight: 500; color: var(--text3); line-height: 16px; }
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: 12px; font-weight: 600; }
+.badge--brand { background: var(--accent-subtle); color: var(--accent-text); }
+.badge--ok { background: var(--success-bg); color: var(--success-fg); }
+.badge--wait { background: var(--warning-bg); color: var(--warning-fg); }
+.panel-foot { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 0; }
+
+/* Features */
+.lp-feature { padding: 96px 0; }
+.lp-feature--tint { background: var(--surface1); box-shadow: inset 0 1px 0 var(--divider), inset 0 -1px 0 var(--divider); }
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.feature-grid--rev .feature-text { order: 2; }
+.feature-num { font-size: 13px; font-weight: 700; color: var(--accent-text); margin-bottom: 12px; }
+.feature-title { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 16px; }
+.feature-body { font-size: 17px; color: var(--text2); line-height: 1.6; margin-bottom: 24px; max-width: 440px; }
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.feature-list li { display: flex; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text1); }
+.feature-list i { color: var(--accent); font-size: 18px; margin-top: 1px; }
+
+.card { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 16px; }
+.lp-feature--tint .card { background: var(--bg); box-shadow: none; }
+.vis-stack { display: flex; flex-direction: column; gap: 8px; }
+.kv { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text3); padding: 6px 0; border-bottom: 1px solid var(--divider); }
+.kv:last-child { border-bottom: 0; }
+.kv b { color: var(--text1); font-weight: 700; }
+.kv b.big { font-size: 20px; }
+.cap { font-size: 12px; font-weight: 500; color: var(--text3); line-height: 16px; }
+.big-num { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--fill-weak); border-radius: var(--radius-control); margin-bottom: 12px; }
+.seg span { height: 28px; padding: 0 10px; border-radius: var(--radius-chip); font-size: 13px; font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; }
+.seg span.on { background: var(--surface1); color: var(--text1); box-shadow: var(--shadow-1); }
+.lp-feature--tint .seg span.on { background: var(--surface1); }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 96px; margin-top: 12px; }
+.bars i { flex: 1; border-radius: 3px 3px 0 0; background: var(--surface3); }
+.bars i.p { background: var(--accent); }
+.compare-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.compare-cell { border-radius: var(--radius-component); padding: 12px; background: var(--surface2); }
+.compare-cell.now { background: var(--negative-weak); }
+.arrow { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--negative); padding: 4px 0; }
+.alert { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius-component); background: var(--fill-weak); font-size: 13px; font-weight: 500; line-height: 20px; }
+.alert i { font-size: 20px; color: var(--text3); }
+
+/* Quote + fee */
+.lp-quote { padding: 96px 0; text-align: center; }
+.quote-text { font-size: clamp(24px, 3vw, 32px); font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; max-width: 760px; margin: 0 auto 20px; }
+.quote-by { font-size: 13px; font-weight: 600; color: var(--text3); }
+.lp-fee { padding: 0 0 96px; }
+.fee-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.fee-card { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 24px; }
+.fee-card.is-main { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.fee-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.fee-price { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 12px 0 4px; }
+.fee-price small { font-size: 15px; font-weight: 600; color: var(--text3); }
+.fee-list { list-style: none; margin-top: 16px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text2); }
+.fee-list li::before { content: '·'; margin-right: 6px; color: var(--text4); }
+
+/* Final CTA */
+.lp-final { padding: 0 0 96px; }
+.final-box { background: var(--inverse); color: var(--on-inverse); border-radius: var(--radius-container); padding: 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.final-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 8px; }
+.final-sub { font-size: 15px; color: rgba(255,255,255,0.72); }
+
+/* Footer */
+.lp-footer { padding: 40px 0 120px; box-shadow: inset 0 1px 0 var(--divider); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 32px; }
+.footer-col h4 { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.footer-col a { display: block; font-size: 13px; font-weight: 600; color: var(--text3); padding: 3px 0; }
+.footer-legal { font-size: 12px; font-weight: 500; color: var(--text4); line-height: 18px; }
+
+.view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
+.view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text3); }
+.view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+</style>
+</head>
+<body>
+<header class="lp-header">
+  <div class="container">
+    <a href="#" class="lp-logo"><span class="lp-mark"><i class="ph ph-chart-bar-horizontal"></i></span>여신모아</a>
+    <nav class="lp-nav"><a href="#" class="on">금리 비교</a><a href="#">갈아타기</a><a href="#">계산기</a><a href="#">내 대출</a></nav>
+    <a href="#" class="btn btn--ghost btn--sm">로그인</a>
+    <a href="#" class="btn btn--primary btn--sm">금리 조회</a>
+  </div>
+</header>
+
+<section class="lp-hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="hero-eyebrow"><i class="ph ph-shield-check"></i>조회해도 신용점수는 그대로</span>
+      <h1 class="hero-title">금리를 같은 줄에<br>세워 보면 <em>답이</em><br>보입니다</h1>
+      <p class="hero-sub">은행, 저축은행, 카드, 캐피탈 38곳의 신용대출 금리를 내 조건으로 한 번에 받아 소수점 둘째 자리까지 나란히 놓아 드려요.</p>
+      <div class="hero-ctas"><a href="#" class="btn btn--primary btn--lg">30초 만에 금리 조회</a><a href="#" class="btn btn--outline btn--lg">계산기 먼저 보기</a></div>
+      <div class="hero-proof"><div><b>38곳</b>제휴 금융사</div><div><b>평균 1.84%p</b>첫 조회 대비 인하 폭</div><div><b>27초</b>평균 조회 시간</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><span class="panel-title">내 조건 금리 순위</span><span class="panel-meta">2026.12.10 09:00 기준</span></div>
+      <div class="chips"><span class="chip on">전체</span><span class="chip">1금융</span><span class="chip">2금융</span><span class="chip on">비대면</span></div>
+      <table class="rt">
+        <thead><tr><th></th><th>금융사 · 상품</th><th class="r">금리</th><th class="r">지난주</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td class="rank">1</td><td><div class="lender"><span class="logo">가</span><div>직장인 비상금<small>가람은행</small></div></div></td><td class="r rate">4.29%</td><td class="r down">▼0.12%p</td><td><span class="badge badge--brand">최저</span></td></tr>
+          <tr class="is-hover"><td class="rank">2</td><td><div class="lender"><span class="logo">미</span><div>우량 직장인<small>미르은행</small></div></div></td><td class="r rate">4.55%</td><td class="r up">▲0.05%p</td><td><span class="badge badge--ok">승인</span></td></tr>
+          <tr><td class="rank">3</td><td><div class="lender"><span class="logo">다</span><div>생활안정 신용<small>다온저축은행</small></div></div></td><td class="r rate">5.12%</td><td class="r down">▼0.20%p</td><td><span class="badge badge--ok">승인</span></td></tr>
+          <tr><td class="rank">4</td><td><div class="lender"><span class="logo">해</span><div>해람 직장인<small>해람저축은행</small></div></div></td><td class="r rate">5.48%</td><td class="r down">▼0.08%p</td><td><span class="badge badge--wait">심사 중</span></td></tr>
+        </tbody>
+      </table>
+      <div class="panel-foot"><span class="cap">12곳 중 4곳 표시 · 금리는 심사 후 확정</span><a href="#" class="btn btn--weak btn--sm">전체 보기</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-feature lp-feature--tint">
+  <div class="container feature-grid">
+    <div class="feature-text">
+      <div class="feature-num">01 · 한 번에 조회</div>
+      <h2 class="feature-title">한 번 입력하면<br>38곳이 답합니다</h2>
+      <p class="feature-body">회사, 연소득, 희망 금액만 넣으면 금융사마다 따로 가입할 필요 없이 실제 승인 금리를 받아 와요. 조회 기록은 신용평가에 남지 않습니다.</p>
+      <ul class="feature-list">
+        <li><i class="ph ph-check-circle"></i>입력 항목 3개, 평균 27초</li>
+        <li><i class="ph ph-check-circle"></i>승인 결과는 7일 동안 그대로 유지</li>
+        <li><i class="ph ph-check-circle"></i>거절 사유까지 한 줄로 안내</li>
+      </ul>
+    </div>
+    <div class="vis-stack">
+      <div class="card">
+        <div class="kv"><span>재직 회사</span><b>주식회사 한빛물류</b></div>
+        <div class="kv"><span>연소득</span><b>4,800만원</b></div>
+        <div class="kv"><span>희망 금액</span><b>3,000만원</b></div>
+      </div>
+      <div class="card">
+        <div class="kv"><span>조회 진행</span><b>38 / 38곳 완료</b></div>
+        <div class="kv"><span>승인</span><b>12곳</b></div>
+        <div class="kv"><span>최저 금리</span><b class="big">4.29%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-feature">
+  <div class="container feature-grid feature-grid--rev">
+    <div class="feature-text">
+      <div class="feature-num">02 · 상환 계산</div>
+      <h2 class="feature-title">금리 0.1%p가<br>매달 얼마인지</h2>
+      <p class="feature-body">금리 차이는 작아 보여도 36개월이면 커집니다. 상환 방식을 바꿔 가며 월 상환액과 총이자를 원 단위까지 비교해 보세요.</p>
+      <ul class="feature-list">
+        <li><i class="ph ph-check-circle"></i>원리금균등, 원금균등, 만기일시</li>
+        <li><i class="ph ph-check-circle"></i>중도상환수수료까지 넣은 총비용</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="seg"><span class="on">원리금균등</span><span>원금균등</span><span>만기일시</span></div>
+      <div class="cap">3,000만원 · 36개월 · 연 4.29%</div>
+      <div class="big-num">월 89만 2,300원</div>
+      <div class="bars"><i class="p" style="height:100%"></i><i class="p" style="height:96%"></i><i class="p" style="height:92%"></i><i style="height:88%"></i><i style="height:84%"></i><i style="height:80%"></i><i style="height:76%"></i><i style="height:72%"></i><i style="height:68%"></i><i style="height:64%"></i><i style="height:60%"></i><i style="height:56%"></i></div>
+      <div class="kv" style="margin-top:12px"><span>총이자</span><b>2,122,800원</b></div>
+      <div class="kv"><span>연 4.55%였다면</span><b class="up">+128,400원</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-feature lp-feature--tint">
+  <div class="container feature-grid">
+    <div class="feature-text">
+      <div class="feature-num">03 · 갈아타기</div>
+      <h2 class="feature-title">더 낮은 금리가 나오면<br>먼저 알려 드려요</h2>
+      <p class="feature-body">지금 쓰는 대출을 등록해 두면 매주 월요일 다시 비교합니다. 내려간 폭이 수수료보다 클 때만 알림을 보내요.</p>
+      <ul class="feature-list">
+        <li><i class="ph ph-check-circle"></i>수수료를 뺀 실제 절약액 기준</li>
+        <li><i class="ph ph-check-circle"></i>알림은 주 1회, 끄기 한 번</li>
+      </ul>
+    </div>
+    <div class="vis-stack">
+      <div class="compare-row">
+        <div class="compare-cell"><div class="cap">지금 · 누리캐피탈</div><div class="big-num">6.90%</div><div class="cap">월 92만 5,100원</div></div>
+        <div class="compare-cell now"><div class="cap">갈아타면 · 다온저축은행</div><div class="big-num">5.12%</div><div class="cap">월 89만 9,700원</div></div>
+      </div>
+      <div class="arrow">▼1.78%p · 남은 기간 절약 약 61만원</div>
+      <div class="alert"><i class="ph ph-info"></i><span>중도상환수수료 0.7% (약 18만원)를 뺀 금액이에요.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-quote">
+  <div class="container">
+    <p class="quote-text">“세 군데 은행 앱을 오가며 메모장에 금리를 적던 일이 끝났어요. 같은 표에 줄 세워 보니 고민이 5분 만에 끝났습니다.”</p>
+    <p class="quote-by">물류회사 재직 7년 차 · 갈아타기로 연 1.78%p 인하</p>
+  </div>
+</section>
+
+<section class="lp-fee">
+  <div class="container">
+    <div class="fee-grid">
+      <div class="fee-card is-main"><div class="fee-name">금리 조회</div><div class="cap">신용대출, 카드론, 대환</div><div class="fee-price">0<small>원</small></div><ul class="fee-list"><li>38곳 동시 조회</li><li>신용점수 영향 없음</li><li>결과 7일 유지</li></ul></div>
+      <div class="fee-card"><div class="fee-name">상환 계산기</div><div class="cap">로그인 없이</div><div class="fee-price">0<small>원</small></div><ul class="fee-list"><li>3가지 상환 방식</li><li>총이자, 수수료 포함</li></ul></div>
+      <div class="fee-card"><div class="fee-name">갈아타기 알림</div><div class="cap">내 대출 등록 시</div><div class="fee-price">0<small>원</small></div><ul class="fee-list"><li>주 1회 재비교</li><li>절약액이 클 때만 알림</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-final">
+  <div class="container">
+    <div class="final-box">
+      <div><h2 class="final-title">오늘 내 금리를 확인해 보세요</h2><p class="final-sub">입력 3개, 평균 27초. 신용점수는 바뀌지 않아요.</p></div>
+      <a href="#" class="btn btn--primary btn--lg">금리 조회 시작</a>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col"><a href="#" class="lp-logo"><span class="lp-mark"><i class="ph ph-chart-bar-horizontal"></i></span>여신모아</a></div>
+      <div class="footer-col"><h4>서비스</h4><a href="#">금리 비교</a><a href="#">갈아타기</a><a href="#">계산기</a></div>
+      <div class="footer-col"><h4>안내</h4><a href="#">제휴 금융사</a><a href="#">금리 산정 방식</a><a href="#">자주 묻는 질문</a></div>
+      <div class="footer-col"><h4>정책</h4><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">대출 유의사항</a></div>
+    </div>
+    <p class="footer-legal">여신모아는 대출성 상품 비교, 중개 플랫폼이며 금융상품을 직접 판매하지 않습니다. 대출 금리와 한도는 금융사 심사 결과에 따라 달라질 수 있습니다. 과도한 빚은 당신에게 큰 불행을 안겨줄 수 있습니다. 중도상환수수료, 연체이자율은 상품설명서를 확인하세요. 이 화면의 금융사와 수치는 디자인 시안용 가상 데이터입니다.</p>
+  </div>
+</footer>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Components</a>
+  <a class="view-link on" href="landing-page.html">Landing</a>
+  <a class="view-link" href="app-screen.html">App</a>
+</nav>
+<script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
+</body>
+</html>

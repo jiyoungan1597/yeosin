@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여신모아 v3 미리보기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
+  --b-200: #BCD8FE; --b-300: #8FBDFC; --b-500: #3182F6; --b-600: #1F6FE5; --b-700: #1B5BC4;
+  --background: var(--n-50); --bg: var(--background);
+  --surface1: var(--n-0); --surface2: var(--n-100); --surface3: var(--n-200);
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.05); --hairline-half: rgba(27,30,34,0.12);
+  --text1: var(--n-900); --text2: var(--n-700); --text3: var(--n-600); --text4: var(--n-500);
+  --accent: var(--b-500); --accent-hover: var(--b-600); --accent-text: var(--b-700); --accent-subtle: rgba(49,130,246,0.09); --on-accent: var(--n-0);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --neutral-fill: var(--n-800); --inverse: var(--n-900); --on-inverse: var(--n-0);
+  --positive: #D8343F; --positive-weak: #FFF0F1; --negative: #2D4BC2; --negative-weak: #EEF1FC;
+  --success: #1E9E63; --success-bg: #E8F6EF; --success-fg: #157A4B;
+  --warning: #E57A00; --warning-bg: #FFF3E0; --warning-fg: #9A5200;
+  --error: #D8343F; --error-bg: #FFF0F1; --error-fg: #B0242E;
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px; --radius-container: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20,24,40,0.06); --shadow-3: 0 12px 32px rgba(20,24,40,0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+body { font-family: var(--font-body); font-size: 15px; font-weight: 500; line-height: 1.45; background: var(--bg); color: var(--text1); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; padding: 32px 32px 96px; }
+button { font-family: inherit; border: 0; background: transparent; cursor: pointer; color: inherit; }
+.head { max-width: 1200px; margin: 0 auto 16px; display: flex; align-items: flex-end; justify-content: space-between; }
+.head h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.head p { font-size: 13px; font-weight: 600; color: var(--text3); }
+.head-tag { height: 22px; padding: 0 6px; border-radius: var(--radius-element); background: var(--accent-subtle); color: var(--accent-text); font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; }
+.bento { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(176px, auto); gap: 12px; }
+.w { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 16px; display: flex; flex-direction: column; }
+.w--2 { grid-column: span 2; }
+.w--r2 { grid-row: span 2; }
+.w-label { font-size: 13px; font-weight: 600; color: var(--text3); display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.w-label i { font-size: 16px; color: var(--text4); }
+.num { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.num small { font-size: 15px; font-weight: 600; color: var(--text3); margin-left: 2px; letter-spacing: 0; }
+.cap { font-size: 12px; font-weight: 500; color: var(--text3); line-height: 16px; }
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+.spacer { flex: 1; }
+
+.kv { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; line-height: 20px; color: var(--text3); padding: 4px 0; }
+.kv b { color: var(--text1); font-weight: 700; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; font-weight: 600; }
+.tbl th { text-align: left; font-size: 12px; font-weight: 600; color: var(--text3); padding: 8px 12px; background: var(--surface2); }
+.tbl th:first-child { border-radius: 8px 0 0 8px; } .tbl th:last-child { border-radius: 0 8px 8px 0; }
+.tbl td { padding: 0 12px; height: 48px; border-bottom: 1px solid var(--divider); }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl .r { text-align: right; }
+.tbl .rank { color: var(--accent-text); width: 32px; text-align: center; }
+.tbl .rate { font-size: 15px; font-weight: 700; }
+.tbl tr.is-hover td { background: var(--hover); }
+.lender { display: flex; align-items: center; gap: 8px; }
+.logo { width: 28px; height: 28px; border-radius: 50%; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--text2); flex-shrink: 0; }
+.lender small { display: block; font-size: 12px; font-weight: 500; color: var(--text3); line-height: 16px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { height: 28px; padding: 0 8px; border-radius: var(--radius-chip); font-size: 13px; font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; }
+.chip.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.chip.brand { background: var(--fill-weak); color: var(--accent-text); }
+
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--fill-weak); border-radius: var(--radius-control); }
+.seg span { height: 28px; padding: 0 10px; border-radius: var(--radius-chip); font-size: 13px; font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; }
+.seg span.on { background: var(--surface1); color: var(--text1); box-shadow: var(--shadow-1); }
+
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 72px; margin-top: 8px; }
+.bars i { flex: 1; background: var(--surface3); border-radius: 3px 3px 0 0; }
+.bars i.cur { background: var(--accent); }
+.axis { display: flex; justify-content: space-between; margin-top: 4px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: 14px; font-weight: 600; line-height: 20px; transition: background 200ms var(--ease); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+.btn--outline { color: var(--text1); box-shadow: inset 0 0 0 1px var(--border-visible); }
+.btn-col { display: flex; flex-direction: column; gap: 8px; }
+.btn-col .btn { width: 100%; }
+
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: 12px; font-weight: 600; }
+.badge--ok { background: var(--success-bg); color: var(--success-fg); }
+.badge--wait { background: var(--warning-bg); color: var(--warning-fg); }
+.badge--no { background: var(--error-bg); color: var(--error-fg); }
+.badge--n { background: var(--fill-weak); color: var(--text3); }
+
+.pb { height: 4px; border-radius: var(--radius-pill); background: var(--surface3); overflow: hidden; margin: 8px 0 6px; }
+.pb i { display: block; height: 100%; width: 75%; background: var(--accent); border-radius: var(--radius-pill); }
+
+.sw-row { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; padding: 6px 0; }
+.sw { width: 40px; height: 24px; border-radius: var(--radius-pill); background: var(--surface3); position: relative; }
+.sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface1); box-shadow: var(--shadow-1); transition: transform 200ms var(--ease); }
+.sw.on { background: var(--accent); }
+.sw.on::after { transform: translateX(16px); }
+
+.tk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.tk div { height: 40px; border-radius: var(--radius-control); box-shadow: inset 0 0 0 1px var(--border); }
+.tk-cap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 4px; }
+
+.tip { display: inline-block; background: var(--inverse); color: var(--on-inverse); font-size: 13px; font-weight: 500; padding: 8px 12px; border-radius: var(--radius-control); margin-top: 8px; }
+
+.view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
+.view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text3); text-decoration: none; }
+.view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+</style>
+</head>
+<body>
+<div class="head">
+  <div><h1>여신모아 v3 · 숫자 정렬판</h1><p>라이트 단일 · Pretendard · 4px 그리드 · 2026.12.10 09:00 기준</p></div>
+  <span class="head-tag">hue preview</span>
+</div>
+
+<div class="bento">
+  <div class="w">
+    <div class="w-label">내 조건 최저 금리<i class="ph ph-info"></i></div>
+    <div class="num">4.29<small>%</small></div>
+    <div class="cap"><span class="down">▼0.12%p</span> 지난주 대비</div>
+    <div class="spacer"></div>
+    <div class="kv"><span>가람은행 직장인 비상금</span><b>5,000만원</b></div>
+  </div>
+  <div class="w">
+    <div class="w-label">월 상환액<i class="ph ph-calculator"></i></div>
+    <div class="num">89<small>만 2,300원</small></div>
+    <div class="cap">3,000만원 · 36개월 · 원리금균등</div>
+    <div class="spacer"></div>
+    <div class="seg"><span class="on">원리금</span><span>원금</span><span>만기</span></div>
+  </div>
+  <div class="w w--2 w--r2">
+    <div class="w-label">신용대출 금리 순위 · 12곳<span class="chips"><span class="chip on">금리순</span><span class="chip">한도순</span></span></div>
+    <table class="tbl">
+      <thead><tr><th></th><th>금융사 · 상품</th><th class="r">금리</th><th class="r">등락</th><th class="r">한도</th><th>상태</th></tr></thead>
+      <tbody>
+        <tr><td class="rank">1</td><td><div class="lender"><span class="logo">가</span><div>직장인 비상금<small>가람은행</small></div></div></td><td class="r rate">4.29%</td><td class="r down">▼0.12%p</td><td class="r">5,000만</td><td><span class="badge badge--ok">승인</span></td></tr>
+        <tr class="is-hover"><td class="rank">2</td><td><div class="lender"><span class="logo">미</span><div>우량 직장인<small>미르은행</small></div></div></td><td class="r rate">4.55%</td><td class="r up">▲0.05%p</td><td class="r">4,000만</td><td><span class="badge badge--wait">심사 중</span></td></tr>
+        <tr><td class="rank">3</td><td><div class="lender"><span class="logo">다</span><div>생활안정 신용<small>다온저축은행</small></div></div></td><td class="r rate">5.12%</td><td class="r down">▼0.20%p</td><td class="r">3,000만</td><td><span class="badge badge--ok">승인</span></td></tr>
+        <tr><td class="rank">4</td><td><div class="lender"><span class="logo">라</span><div>장기카드대출<small>라온카드</small></div></div></td><td class="r rate">5.40%</td><td class="r" style="color:var(--text3)">0.00%p</td><td class="r">2,000만</td><td><span class="badge badge--n">조회 전</span></td></tr>
+        <tr><td class="rank">5</td><td><div class="lender"><span class="logo">누</span><div>직장인 신용<small>누리캐피탈</small></div></div></td><td class="r rate">6.90%</td><td class="r up">▲0.15%p</td><td class="r">4,000만</td><td><span class="badge badge--no">거절</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="w">
+    <div class="w-label">조회 진행<i class="ph ph-clock"></i></div>
+    <div class="num">9<small>/ 12곳</small></div>
+    <div class="pb"><i></i></div>
+    <div class="cap">약 10초 남았어요 · 신용점수 영향 없음</div>
+  </div>
+  <div class="w">
+    <div class="w-label">바로 하기</div>
+    <div class="btn-col">
+      <button class="btn btn--primary">한도 조회하기</button>
+      <button class="btn btn--weak">비교함 담기 (2/5)</button>
+      <button class="btn btn--outline">조건 바꾸기</button>
+    </div>
+  </div>
+
+  <div class="w w--2">
+    <div class="w-label">기준금리와 내 최저 금리 · 12개월<span class="cap">단위 %</span></div>
+    <div class="bars"><i style="height:92%"></i><i style="height:90%"></i><i style="height:88%"></i><i style="height:86%"></i><i style="height:85%"></i><i style="height:82%"></i><i style="height:80%"></i><i style="height:78%"></i><i style="height:76%"></i><i style="height:74%"></i><i style="height:73%"></i><i class="cur" style="height:70%"></i></div>
+    <div class="axis cap"><span>2026.01 · 5.38%</span><span>2026.06</span><span>2026.12 · 4.29%</span></div>
+  </div>
+  <div class="w">
+    <div class="w-label">알림</div>
+    <div class="sw-row">금리 인하 알림<span class="sw on"></span></div>
+    <div class="sw-row">상환일 3일 전<span class="sw on"></span></div>
+    <div class="sw-row" style="color:var(--text3)">새 상품 소식<span class="sw"></span></div>
+  </div>
+  <div class="w">
+    <div class="w-label">Token Key</div>
+    <div class="tk"><div style="background:var(--bg)"></div><div style="background:var(--surface1)"></div><div style="background:var(--accent)"></div><div style="background:var(--neutral-fill)"></div></div>
+    <div class="tk-cap cap"><span>bg</span><span>surface1</span><span>accent</span><span>neutral</span></div>
+    <div class="spacer"></div>
+    <div class="cap"><span class="up">▲ 상승 #D8343F</span> · <span class="down">▼ 하락 #2D4BC2</span></div>
+  </div>
+  <div class="w w--2">
+    <div class="w-label">조건 필터</div>
+    <div class="chips">
+      <span class="chip on">전체</span><span class="chip">1금융</span><span class="chip">2금융</span><span class="chip on">비대면</span><span class="chip">중도상환 면제</span><span class="chip">당일 입금</span><span class="chip brand">조회 전 상품 숨기기</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="tip">금리는 금융사 심사 후 확정돼요</span>
+  </div>
+  <div class="w w--2">
+    <div class="w-label">다음 상환<i class="ph ph-calendar-blank"></i></div>
+    <div class="kv"><span>상환일</span><b>2026.12.25 (D-15)</b></div>
+    <div class="kv"><span>이번 달 상환액</span><b>89만 2,300원</b></div>
+    <div class="kv"><span>남은 원금</span><b>2,714만 8,000원</b></div>
+    <div class="kv"><span>출금 계좌</span><b>가람은행 1002-***-4821</b></div>
+  </div>
+</div>
+
+<nav class="view-bar">
+  <a class="view-link on" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Components</a>
+  <a class="view-link" href="landing-page.html">Landing</a>
+  <a class="view-link" href="app-screen.html">App</a>
+</nav>
+<script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
+</body>
+</html>

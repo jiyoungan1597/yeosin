@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여신모아 v3 컴포넌트 라이브러리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-300: #CDD2D8; --n-400: #A9B0B8;
+  --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
+  --b-50: #EEF5FF; --b-100: #DCEBFF; --b-200: #BCD8FE; --b-300: #8FBDFC; --b-400: #5C9DF9;
+  --b-500: #3182F6; --b-600: #1F6FE5; --b-700: #1B5BC4; --b-800: #1A4A9C; --b-900: #163A75;
+  --red-50: #FFF0F1; --red-500: #D8343F; --red-700: #B0242E;
+  --ind-50: #EEF1FC; --ind-500: #2D4BC2; --ind-700: #22398F;
+  --grn-50: #E8F6EF; --grn-500: #1E9E63; --grn-700: #157A4B;
+  --org-50: #FFF3E0; --org-500: #E57A00; --org-700: #9A5200;
+
+  --background: var(--n-50); --bg: var(--background);
+  --surface1: var(--n-0); --surface2: var(--n-100); --surface3: var(--n-200);
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.05); --hairline-half: rgba(27,30,34,0.12);
+  --text1: var(--n-900); --text2: var(--n-700); --text3: var(--n-600); --text4: var(--n-500);
+  --accent: var(--b-500); --accent-hover: var(--b-600); --accent-pressed: var(--b-700);
+  --accent-text: var(--b-700); --accent-subtle: rgba(49,130,246,0.09); --accent-subtle-hover: rgba(49,130,246,0.16);
+  --on-accent: var(--n-0);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --pressed: rgba(27,30,34,0.08);
+  --neutral-fill: var(--n-800); --inverse: var(--n-900); --on-inverse: var(--n-0);
+  --positive: var(--red-500); --positive-weak: var(--red-50); --negative: var(--ind-500); --negative-weak: var(--ind-50);
+  --success: var(--grn-500); --success-bg: var(--grn-50); --success-fg: var(--grn-700);
+  --warning: var(--org-500); --warning-bg: var(--org-50); --warning-fg: var(--org-700);
+  --error: var(--red-500); --error-bg: var(--red-50); --error-fg: var(--red-700);
+  --focus-ring: 0 0 0 3px rgba(49,130,246,0.09);
+  --scrim: rgba(27,30,34,0.40);
+
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --numeral: 28px; --display: 32px; --heading: 20px; --subheading: 17px; --body: 15px; --body-sm: 14px; --label: 13px; --caption: 12px; --micro: 11px;
+  --space-2xs: 2px; --space-xs: 4px; --space-sm: 8px; --space-ms: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 40px; --space-3xl: 64px;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px; --radius-container: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20,24,40,0.06);
+  --shadow-2: 0 4px 16px rgba(20,24,40,0.08), inset 0 0 0 1px rgba(27,30,34,0.06);
+  --shadow-3: 0 12px 32px rgba(20,24,40,0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1); --dur-color: 100ms; --dur-fast: 200ms; --dur-normal: 240ms;
+}
+html, body { font-family: var(--font-body); font-size: var(--body); font-weight: 500; line-height: 1.45; background: var(--bg); color: var(--text1); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; word-break: keep-all; }
+button { font-family: inherit; color: inherit; background: transparent; border: none; cursor: pointer; }
+input, textarea { font-family: inherit; }
+
+/* Layout */
+.cl-shell { display: flex; height: 100vh; }
+.cl-toc { width: 232px; flex-shrink: 0; height: 100vh; overflow-y: auto; padding: var(--space-lg) var(--space-ms); background: var(--surface1); box-shadow: inset -1px 0 0 var(--border); }
+.cl-toc-brand { display: flex; align-items: center; gap: 8px; padding: 0 8px; }
+.cl-toc-mark { width: 28px; height: 28px; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.cl-toc h1 { font-size: var(--subheading); font-weight: 700; }
+.cl-toc-ver { font-size: var(--caption); color: var(--text3); margin: 4px 8px 12px; line-height: 16px; }
+.cl-views { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 4px 8px; }
+.cl-view { height: 28px; padding: 0 8px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); text-decoration: none; display: inline-flex; align-items: center; }
+.cl-view.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.cl-toc nav { display: flex; flex-direction: column; }
+.cl-toc-category { font-size: var(--caption); font-weight: 600; color: var(--text4); padding: 16px 8px 4px; cursor: pointer; user-select: none; line-height: 16px; }
+.cl-toc-category.active { color: var(--text1); }
+.cl-toc-sub { font-size: var(--label); font-weight: 600; color: var(--text3); text-decoration: none; padding: 6px 8px; border-radius: var(--radius-control); line-height: 20px; transition: background var(--dur-fast) var(--ease), color var(--dur-color) var(--ease); }
+.cl-toc-sub:hover { background: var(--hover); }
+.cl-toc-sub.active { background: var(--accent-subtle); color: var(--accent-text); }
+
+.cl-main { flex: 1; overflow-y: auto; padding: var(--space-2xl) var(--space-2xl) 120px; }
+.cl-main-inner { max-width: 960px; }
+.cl-intro { margin-bottom: var(--space-2xl); }
+.cl-intro h2 { font-size: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 8px; }
+.cl-intro p { color: var(--text2); max-width: 680px; }
+.cl-note { margin-top: var(--space-md); padding: var(--space-ms) var(--space-md); border-radius: var(--radius-component); background: var(--warning-bg); font-size: var(--label); line-height: 20px; color: var(--text1); display: flex; gap: 8px; }
+.cl-note i { font-size: 20px; color: var(--warning); flex-shrink: 0; }
+.cl-note b { color: var(--warning-fg); }
+
+.cl-category-panel { display: none; }
+.cl-category-panel.active { display: block; }
+.cl-component-group { margin-bottom: var(--space-3xl); scroll-margin-top: var(--space-lg); }
+.cl-component-group h3 { font-size: var(--heading); font-weight: 700; letter-spacing: -0.01em; margin-bottom: 4px; }
+.cl-component-group > p { font-size: var(--label); font-weight: 600; line-height: 20px; color: var(--text3); margin-bottom: var(--space-md); }
+.cl-canvas { background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border); border-radius: var(--radius-component); padding: var(--space-lg); margin-bottom: var(--space-ms); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: flex-start; }
+.cl-canvas--col { flex-direction: column; }
+.cl-canvas--tint { background: var(--surface2); box-shadow: none; }
+.cl-row { display: flex; flex-wrap: wrap; gap: var(--space-ms); align-items: center; }
+.cl-variant { display: flex; flex-direction: column; gap: 8px; }
+.cl-variant-label { font-size: var(--micro); font-weight: 500; color: var(--text4); line-height: 16px; }
+.cl-spec-table { width: 100%; border-collapse: collapse; font-size: var(--label); font-weight: 600; background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.cl-spec-table th, .cl-spec-table td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--divider); vertical-align: top; line-height: 20px; }
+.cl-spec-table th { font-size: var(--caption); color: var(--text3); background: var(--surface2); }
+.cl-spec-table td { color: var(--text2); }
+.cl-spec-table tr:last-child td { border-bottom: 0; }
+.cl-spec-table .col-value { color: var(--text1); font-family: var(--font-mono); font-size: var(--caption); font-weight: 400; }
+
+/* Foundations */
+.sw-ramp { width: 100%; }
+.sw-ramp-name { font-size: var(--label); font-weight: 600; color: var(--text2); margin-bottom: 8px; }
+.sw-strip { display: grid; grid-template-columns: repeat(11, 1fr); border-radius: var(--radius-component); overflow: hidden; box-shadow: inset 0 0 0 1px var(--border); }
+.sw-strip--10 { grid-template-columns: repeat(10, 1fr); }
+.sw-strip--3 { grid-template-columns: repeat(3, 1fr); width: 220px; }
+.sw-chip { height: 56px; padding: 4px 6px; font-size: 10px; font-weight: 600; display: flex; align-items: flex-end; }
+.sw-chip.dk { color: var(--on-inverse); }
+.sw-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: 100%; }
+.sw-sem { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); }
+.sw-sem i { width: 32px; height: 32px; border-radius: var(--radius-control); flex-shrink: 0; box-shadow: inset 0 0 0 1px var(--border); }
+.sw-sem b { display: block; font-size: var(--label); font-weight: 600; line-height: 20px; }
+.sw-sem span { font-family: var(--font-mono); font-size: var(--micro); color: var(--text3); }
+.ty-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-md); align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--divider); width: 100%; }
+.ty-row:last-child { border-bottom: 0; }
+.ty-meta { font-family: var(--font-mono); font-size: var(--micro); color: var(--text3); }
+.t-numeral { font-size: var(--numeral); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.t-display { font-size: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.t-heading { font-size: var(--heading); font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; }
+.t-subheading { font-size: var(--subheading); font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; }
+.t-body { font-size: var(--body); font-weight: 500; }
+.t-body-sm { font-size: var(--body-sm); font-weight: 600; line-height: 20px; }
+.t-label { font-size: var(--label); font-weight: 600; line-height: 20px; }
+.t-caption { font-size: var(--caption); font-weight: 500; line-height: 16px; color: var(--text3); }
+.t-micro { font-size: var(--micro); font-weight: 500; line-height: 16px; color: var(--text3); }
+.ink-row { display: flex; flex-direction: column; gap: 4px; font-size: var(--body); font-weight: 600; }
+.rd-box { width: 88px; height: 56px; background: var(--accent-subtle); box-shadow: inset 0 0 0 1px var(--accent); }
+.el-card { width: 200px; height: 96px; background: var(--surface1); border-radius: var(--radius-component); padding: var(--space-ms); font-size: var(--label); font-weight: 600; color: var(--text3); }
+.sp-row { display: grid; grid-template-columns: 52px 44px 1fr; align-items: center; gap: var(--space-ms); width: 100%; font-size: var(--label); font-weight: 600; }
+.sp-bar { height: 12px; background: var(--accent); border-radius: 2px; }
+.sp-name { font-family: var(--font-mono); font-size: var(--caption); color: var(--text3); }
+.ic-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; }
+.ic-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--space-ms) 0; border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); color: var(--text2); }
+.ic-cell i { font-size: 24px; }
+.ic-cell span { font-size: var(--micro); color: var(--text3); }
+
+/* Button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: var(--body-sm); font-weight: 600; line-height: 20px; white-space: nowrap; transition: background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), color var(--dur-color) var(--ease); }
+.btn i { font-size: 18px; }
+.btn--sm { height: 32px; padding: 0 12px; }
+.btn--sm i { font-size: 16px; }
+.btn--lg { height: 48px; padding: 0 20px; font-size: 16px; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary.is-hover { background: var(--accent-hover); }
+.btn--primary.is-pressed { background: var(--accent-pressed); }
+.btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+.btn--weak.is-hover { background: var(--accent-subtle-hover); }
+.btn--neutral { background: var(--neutral-fill); color: var(--on-inverse); }
+.btn--neutral.is-hover { background: var(--n-700); }
+.btn--outline { color: var(--text1); box-shadow: inset 0 0 0 1px var(--border-visible); }
+.btn--outline.is-hover { background: var(--hover); }
+.btn--ghost { color: var(--text2); }
+.btn--ghost.is-hover { background: var(--hover); }
+.btn--ghost.is-pressed { background: var(--pressed); }
+.btn--danger { background: var(--error-bg); color: var(--error-fg); }
+.btn.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); }
+.btn.is-disabled { background: var(--surface3); color: var(--text4); box-shadow: none; cursor: not-allowed; }
+.btn--block { width: 100%; }
+.btn-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.4); border-top-color: var(--on-accent); animation: spin 0.8s linear infinite; }
+
+.icon-btn { width: 32px; height: 32px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text3); transition: background var(--dur-fast) var(--ease); }
+.icon-btn--lg { width: 40px; height: 40px; font-size: 20px; }
+.icon-btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+.icon-btn--outline { box-shadow: inset 0 0 0 1px var(--border-visible); color: var(--text1); }
+.icon-btn.is-hover { background: var(--hover); color: var(--text1); }
+.icon-btn.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); }
+.icon-btn.is-disabled { color: var(--text4); }
+
+.toggle-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; color: var(--text2); box-shadow: inset 0 0 0 1px var(--border-visible); }
+.toggle-btn i { font-size: 14px; }
+.toggle-btn.is-on { background: var(--accent-subtle); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent); }
+.toggle-btn.is-hover { background: var(--hover); }
+.toggle-btn.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); }
+.toggle-btn.is-disabled { color: var(--text4); box-shadow: inset 0 0 0 1px var(--border); }
+
+.seg { display: inline-flex; padding: 3px; gap: 2px; background: var(--fill-weak); border-radius: var(--radius-control); }
+.seg-item { height: 28px; padding: 0 12px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.seg-item.is-selected { background: var(--surface1); color: var(--text1); box-shadow: var(--shadow-1); }
+.seg-item.is-hover { color: var(--text1); }
+.seg-item.is-disabled { color: var(--text4); }
+
+.menu { width: 232px; background: var(--surface1); border-radius: var(--radius-component); box-shadow: var(--shadow-2); padding: 4px; }
+.menu-label { font-size: var(--caption); font-weight: 600; color: var(--text4); padding: 8px 10px 4px; line-height: 16px; }
+.menu-item { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; padding: 0 10px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; color: var(--text1); text-align: left; }
+.menu-item i { font-size: 16px; color: var(--text3); }
+.menu-item.is-hover { background: var(--hover); }
+.menu-item.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.menu-item.is-checked { color: var(--accent-text); }
+.menu-item.is-checked i { color: var(--accent-text); }
+.menu-item.is-disabled { color: var(--text4); }
+.menu-item--danger { color: var(--error-fg); }
+.menu-item--danger i { color: var(--error-fg); }
+.menu-check { margin-left: auto; }
+.menu-shortcut { margin-left: auto; font-family: var(--font-mono); font-size: var(--micro); color: var(--text4); }
+.menu-divider { height: 1px; background: var(--divider); margin: 4px 0; }
+
+/* Inputs */
+.field { display: flex; flex-direction: column; gap: 4px; width: 260px; }
+.field-label { font-size: var(--label); font-weight: 600; color: var(--text2); line-height: 20px; }
+.field-help { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.field-help.is-error { color: var(--error-fg); }
+.field-help.is-success { color: var(--success-fg); }
+.input-wrap { position: relative; }
+.input { width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible); color: var(--text1); font-size: var(--body-sm); font-weight: 600; outline: none; display: flex; align-items: center; transition: box-shadow var(--dur-fast) var(--ease); }
+.input::placeholder { color: var(--text4); font-weight: 500; }
+.input--icon { padding-left: 36px; }
+.input--suffix { padding-right: 44px; text-align: right; }
+.input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text4); }
+.input-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: var(--body-sm); font-weight: 600; color: var(--text3); }
+.input.is-hover { box-shadow: inset 0 0 0 1px rgba(27,30,34,0.32); }
+.input.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.input.is-disabled { background: var(--surface2); color: var(--text4); box-shadow: inset 0 0 0 1px var(--border); }
+.input.is-error { box-shadow: inset 0 0 0 1.5px var(--error); }
+.input.is-success { box-shadow: inset 0 0 0 1.5px var(--success); }
+.textarea { height: 96px; padding: 10px 12px; resize: none; align-items: flex-start; line-height: 20px; }
+.select-caret { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text3); }
+.select-placeholder { color: var(--text4); font-weight: 500; }
+.select-list { margin-top: 4px; background: var(--surface1); border-radius: var(--radius-component); box-shadow: var(--shadow-2); padding: 4px; }
+.list-item { display: flex; align-items: center; justify-content: space-between; height: 36px; padding: 0 10px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; }
+.list-item.is-hover { background: var(--hover); }
+.list-item.is-selected { color: var(--accent-text); }
+.list-item mark { background: var(--accent-subtle); color: var(--accent-text); border-radius: 2px; }
+.list-empty { padding: 16px 10px; font-size: var(--label); font-weight: 600; color: var(--text4); text-align: center; }
+
+.check-stack { display: flex; flex-direction: column; gap: 10px; }
+.check-row { display: inline-flex; align-items: center; gap: 8px; font-size: var(--label); font-weight: 600; line-height: 20px; }
+.check-row.is-disabled { color: var(--text4); }
+.check-row--child { padding-left: 28px; }
+.check-row--bold { font-size: var(--body-sm); font-weight: 700; }
+.cb { position: relative; width: 20px; height: 20px; border-radius: var(--radius-element); box-shadow: inset 0 0 0 1.5px var(--border-visible); background: var(--surface1); flex-shrink: 0; }
+.cb.is-checked, .cb.is-indeterminate { background: var(--accent); box-shadow: none; }
+.cb.is-checked::after { content: ''; position: absolute; left: 4px; top: 5px; width: 10px; height: 5px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); transform: rotate(-45deg); }
+.cb.is-indeterminate::after { content: ''; position: absolute; left: 5px; top: 9px; width: 10px; height: 2px; background: var(--on-accent); border-radius: 1px; }
+.cb.is-hover { box-shadow: inset 0 0 0 1.5px var(--text3); }
+.cb.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.cb.is-disabled { background: var(--surface2); box-shadow: inset 0 0 0 1.5px var(--border); }
+.radio { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--border-visible); background: var(--surface1); flex-shrink: 0; }
+.radio.is-checked { box-shadow: inset 0 0 0 6px var(--accent); }
+.radio.is-hover { box-shadow: inset 0 0 0 1.5px var(--text3); }
+.radio.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.radio.is-disabled { background: var(--surface2); box-shadow: inset 0 0 0 1.5px var(--border); }
+.switch { position: relative; width: 40px; height: 24px; border-radius: var(--radius-pill); background: var(--surface3); flex-shrink: 0; transition: background var(--dur-fast) var(--ease); }
+.switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface1); box-shadow: var(--shadow-1); transition: transform var(--dur-fast) var(--ease); }
+.switch.is-on { background: var(--accent); }
+.switch.is-on::after { transform: translateX(16px); }
+.switch.is-hover { background: var(--n-300); }
+.switch.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); }
+.switch.is-disabled { background: var(--surface2); }
+.switch.is-disabled::after { box-shadow: none; }
+.slider { position: relative; width: 280px; height: 4px; border-radius: var(--radius-pill); background: var(--surface3); margin: 10px 0; }
+.slider-fill { position: absolute; top: 0; height: 4px; border-radius: var(--radius-pill); background: var(--accent); }
+.slider-thumb { position: absolute; top: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible), var(--shadow-1); transform: translateY(-50%); }
+.slider-thumb.is-hover { box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow-1); }
+.slider-thumb.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.slider.is-disabled .slider-fill { background: var(--text4); }
+.slider-value { font-size: var(--body); font-weight: 700; }
+.slider-scale { display: flex; justify-content: space-between; width: 280px; font-size: var(--caption); color: var(--text4); line-height: 16px; }
+.cal { width: 288px; background: var(--surface1); border-radius: var(--radius-component); box-shadow: var(--shadow-2); padding: var(--space-ms); }
+.cal-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--body-sm); font-weight: 700; margin-bottom: 4px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+.cal-dow { font-size: var(--caption); font-weight: 600; color: var(--text4); padding: 4px 0; }
+.cal-day { height: 36px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; display: flex; align-items: center; justify-content: center; }
+.cal-day.is-muted { color: var(--text4); }
+.cal-day.is-today { box-shadow: inset 0 0 0 1px var(--border-visible); }
+.cal-day.is-in-range { background: var(--accent-subtle); border-radius: 0; }
+.cal-day.is-selected { background: var(--accent); color: var(--on-accent); }
+
+/* Data display */
+.card { width: 280px; background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-md); display: flex; flex-direction: column; gap: 4px; transition: background var(--dur-fast) var(--ease); }
+.card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.card-title { font-size: var(--body-sm); font-weight: 600; line-height: 20px; }
+.card-meta { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.card-rate { font-size: var(--numeral); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.card-kv { display: flex; justify-content: space-between; font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.card-kv b { color: var(--text1); }
+.card--interactive.is-hover { background: linear-gradient(var(--hover), var(--hover)), var(--surface1); }
+.card--interactive.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); }
+.card.is-selected { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.card--metric { width: 200px; }
+.up { color: var(--positive); }
+.down { color: var(--negative); }
+.flat { color: var(--text3); }
+.delta { font-size: var(--caption); font-weight: 500; line-height: 16px; }
+
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: var(--caption); font-weight: 700; color: var(--text2); flex-shrink: 0; position: relative; }
+.avatar--sm { width: 24px; height: 24px; font-size: 10px; }
+.avatar--lg { width: 40px; height: 40px; font-size: var(--label); }
+.avatar--brand { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.avatar-status { position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 2px var(--surface1); }
+.avatar-group { display: flex; }
+.avatar-group .avatar { box-shadow: 0 0 0 2px var(--surface1); }
+.avatar-group .avatar + .avatar { margin-left: -8px; }
+
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: var(--caption); font-weight: 600; white-space: nowrap; }
+.badge--neutral { background: var(--fill-weak); color: var(--text3); }
+.badge--success { background: var(--success-bg); color: var(--success-fg); }
+.badge--warning { background: var(--warning-bg); color: var(--warning-fg); }
+.badge--error { background: var(--error-bg); color: var(--error-fg); }
+.badge--up { background: var(--positive-weak); color: var(--positive); }
+.badge--down { background: var(--negative-weak); color: var(--negative); }
+.badge--brand { background: var(--accent-subtle); color: var(--accent-text); }
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 8px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); transition: background var(--dur-fast) var(--ease), color var(--dur-color) var(--ease); }
+.chip i { font-size: 12px; }
+.chip.is-selected { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.chip--brand { background: var(--fill-weak); color: var(--accent-text); }
+.chip.is-hover { background: var(--hover); }
+.chip.is-disabled { color: var(--text4); }
+
+.dt { width: 100%; border-collapse: collapse; font-size: var(--label); font-weight: 600; }
+.dt th { text-align: left; font-size: var(--caption); font-weight: 600; color: var(--text3); background: var(--surface2); padding: 8px 12px; white-space: nowrap; }
+.dt th.is-sorted { color: var(--text1); }
+.dt th i { font-size: 10px; }
+.dt td { height: 52px; padding: 0 12px; border-bottom: 1px solid var(--divider); }
+.dt .num { text-align: right; }
+.dt .rate { font-size: var(--body); font-weight: 700; }
+.dt .rank { color: var(--accent-text); text-align: center; width: 36px; }
+.dt tr.is-hover td { background: var(--hover); }
+.dt tr.is-selected td { background: var(--accent-subtle); }
+.dt-lender { display: flex; align-items: center; gap: 8px; }
+.dt-lender small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+
+.sk { background: linear-gradient(90deg, var(--surface2) 25%, var(--surface1) 50%, var(--surface2) 75%); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; border-radius: var(--radius-element); }
+.sk-row { display: flex; align-items: center; gap: 8px; width: 420px; padding: 0 12px; height: 52px; box-shadow: inset 0 -1px 0 var(--divider); }
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* Navigation */
+.tabs { display: flex; gap: 16px; box-shadow: inset 0 -1px 0 var(--divider); width: 100%; }
+.tab { height: 40px; font-size: var(--subheading); font-weight: 700; color: var(--text4); line-height: 1; transition: color var(--dur-color) var(--ease); }
+.tab.is-active { color: var(--text1); box-shadow: inset 0 -2px 0 var(--text1); }
+.tab.is-hover { color: var(--text3); }
+.tab.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); border-radius: 4px; }
+.crumb { display: flex; align-items: center; gap: 4px; font-size: var(--label); font-weight: 600; color: var(--text3); }
+.crumb a { color: var(--text3); text-decoration: none; }
+.crumb a.is-hover { color: var(--text1); }
+.crumb i { font-size: 12px; color: var(--text4); }
+.crumb-current { color: var(--text1); }
+.pg { display: flex; gap: 2px; }
+.pg-btn { min-width: 32px; height: 32px; padding: 0 6px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; justify-content: center; }
+.pg-btn.is-hover { background: var(--hover); color: var(--text1); }
+.pg-btn.is-active { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+.pg-btn.is-disabled { color: var(--text4); }
+.gnb { display: flex; align-items: center; gap: var(--space-lg); width: 100%; height: 56px; padding: 0 var(--space-md); background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); }
+.gnb-logo { display: flex; align-items: center; gap: 6px; font-size: var(--subheading); font-weight: 700; }
+.gnb-items { display: flex; gap: var(--space-md); flex: 1; }
+.gnb-item { font-size: var(--body); font-weight: 700; color: var(--text3); text-decoration: none; }
+.gnb-item.is-active { color: var(--text1); }
+.gnb-item.is-hover { color: var(--text2); }
+.gnb-search { width: 200px; }
+.link { color: var(--accent-text); font-weight: 600; text-decoration: none; }
+.link.is-hover { text-decoration: underline; text-underline-offset: 3px; }
+.link.is-focused { box-shadow: inset 0 0 0 2px var(--accent), var(--focus-ring); border-radius: 2px; }
+.link.is-visited { color: var(--b-800); }
+.link--more { display: inline-flex; align-items: center; gap: 2px; font-size: var(--label); }
+
+/* Feedback */
+.alert { width: 100%; display: flex; gap: 10px; padding: var(--space-ms) var(--space-md); border-radius: var(--radius-component); font-size: var(--label); font-weight: 500; line-height: 20px; }
+.alert > i { font-size: 20px; flex-shrink: 0; }
+.alert-title { font-size: var(--body-sm); font-weight: 700; }
+.alert-body { flex: 1; }
+.alert--info { background: var(--fill-weak); color: var(--text1); }
+.alert--info > i { color: var(--text3); }
+.alert--success { background: var(--success-bg); color: var(--success-fg); }
+.alert--warning { background: var(--warning-bg); color: var(--warning-fg); }
+.alert--error { background: var(--error-bg); color: var(--error-fg); }
+.toast { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: var(--radius-component); background: var(--inverse); color: var(--on-inverse); font-size: var(--body-sm); font-weight: 600; box-shadow: var(--shadow-3); }
+.toast > i { font-size: 18px; }
+.toast-ok { color: #5FD49A; }
+.toast-warn { color: #FFB65C; }
+.toast-err { color: #FF8A92; }
+.toast-action { color: var(--b-300); font-weight: 700; margin-left: 8px; }
+.pb { width: 280px; height: 4px; border-radius: var(--radius-pill); background: var(--surface3); overflow: hidden; position: relative; }
+.pb-fill { height: 100%; border-radius: var(--radius-pill); background: var(--accent); }
+.pb--indeterminate .pb-fill { width: 40%; position: absolute; animation: indet 1.2s var(--ease) infinite; }
+@keyframes indet { 0% { left: -40%; } 100% { left: 100%; } }
+.pb-meta { display: flex; justify-content: space-between; width: 280px; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.ring circle { fill: none; stroke-width: 6; }
+.ring-track { stroke: var(--surface3); }
+.ring-value { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.ring-wrap { position: relative; width: 64px; height: 64px; }
+.ring-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: var(--label); font-weight: 700; }
+.spin { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--surface3); border-top-color: var(--accent); animation: spin 0.8s linear infinite; }
+.spin--sm { width: 14px; height: 14px; }
+.spin--lg { width: 28px; height: 28px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: var(--space-2xl) var(--space-md); text-align: center; }
+.empty > i { font-size: 24px; color: var(--text4); }
+.empty-title { font-size: var(--body); font-weight: 600; color: var(--text2); }
+
+/* Overlays */
+.modal-stage { position: relative; width: 100%; height: 300px; border-radius: var(--radius-component); overflow: hidden; background: var(--bg); display: flex; align-items: center; justify-content: center; }
+.modal-stage--sheet { align-items: flex-end; }
+.scrim { position: absolute; inset: 0; background: var(--scrim); }
+.modal { position: relative; width: 400px; background: var(--surface1); border-radius: var(--radius-container); box-shadow: var(--shadow-3); padding: var(--space-lg); }
+.modal-title { font-size: var(--heading); font-weight: 700; margin-bottom: 4px; }
+.modal-desc { font-size: var(--body); color: var(--text2); margin-bottom: var(--space-lg); }
+.modal-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.sheet { position: relative; width: 375px; background: var(--surface1); border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-3); padding: 8px var(--space-md) var(--space-md); }
+.sheet-handle { width: 36px; height: 4px; border-radius: var(--radius-pill); background: var(--surface3); margin: 0 auto 12px; }
+.sheet-title { font-size: var(--subheading); font-weight: 700; margin-bottom: 8px; }
+.popover { position: relative; width: 280px; background: var(--surface1); border-radius: var(--radius-component); box-shadow: var(--shadow-2); padding: var(--space-md); margin-top: 8px; }
+.popover-title { font-size: var(--body-sm); font-weight: 700; margin-bottom: 4px; }
+.popover-desc { font-size: var(--label); font-weight: 500; color: var(--text2); line-height: 20px; margin-bottom: 8px; }
+.coach { position: relative; max-width: 280px; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-component); padding: 14px 16px; font-size: var(--label); font-weight: 500; line-height: 20px; }
+.coach b { display: block; font-size: var(--body-sm); font-weight: 700; margin-bottom: 2px; }
+.tt-stage { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); width: 100%; }
+.tt-cell { position: relative; height: 110px; display: flex; align-items: center; justify-content: center; }
+.tooltip { position: absolute; padding: 8px 12px; border-radius: var(--radius-control); background: var(--inverse); color: var(--on-inverse); font-size: var(--label); font-weight: 500; line-height: 1; white-space: nowrap; }
+.tooltip--top { bottom: calc(50% + 24px); left: 50%; translate: -50% 0; }
+.tooltip--bottom { top: calc(50% + 24px); left: 50%; translate: -50% 0; }
+.tooltip--right { left: calc(50% + 24px); top: 50%; translate: 0 -50%; }
+.tooltip--left { right: calc(50% + 24px); top: 50%; translate: 0 -50%; }
+.acc { width: 100%; background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.acc-head { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 var(--space-md); font-size: var(--body); font-weight: 600; text-align: left; box-shadow: inset 0 -1px 0 var(--divider); }
+.acc-head i { font-size: 16px; color: var(--text3); transition: transform var(--dur-fast) var(--ease); }
+.acc-item.is-open .acc-head i { transform: rotate(180deg); }
+.acc-head.is-hover { background: var(--hover); }
+.acc-head.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.acc-item.is-disabled .acc-head { color: var(--text4); }
+.acc-body { padding: 4px var(--space-md) var(--space-md); font-size: var(--label); font-weight: 500; color: var(--text2); line-height: 20px; box-shadow: inset 0 -1px 0 var(--divider); }
+</style>
+</head>
+<body>
+<div class="cl-shell">
+  <aside class="cl-toc">
+    <div class="cl-toc-brand"><span class="cl-toc-mark"><i class="ph ph-chart-bar-horizontal"></i></span><h1>여신모아 v3</h1></div>
+    <div class="cl-toc-ver">Component Library · 숫자 정렬판</div>
+    <div class="cl-views">
+      <a class="cl-view" href="preview.html">Preview</a>
+      <a class="cl-view on" href="component-library.html">Components</a>
+      <a class="cl-view" href="landing-page.html">Landing</a>
+      <a class="cl-view" href="app-screen.html">App</a>
+    </div>
+    <nav>
+      <div class="cl-toc-category active" data-cat="foundations">Foundations</div>
+      <a class="cl-toc-sub" href="#colors" data-cat="foundations">Colors</a>
+      <a class="cl-toc-sub" href="#updown" data-cat="foundations">Up / Down</a>
+      <a class="cl-toc-sub" href="#typography" data-cat="foundations">Typography</a>
+      <a class="cl-toc-sub" href="#radii" data-cat="foundations">Radii</a>
+      <a class="cl-toc-sub" href="#elevation" data-cat="foundations">Elevation</a>
+      <a class="cl-toc-sub" href="#spacing" data-cat="foundations">Spacing</a>
+      <a class="cl-toc-sub" href="#iconography" data-cat="foundations">Iconography</a>
+      <div class="cl-toc-category" data-cat="actions">Actions</div>
+      <a class="cl-toc-sub" href="#button" data-cat="actions">Button</a>
+      <a class="cl-toc-sub" href="#icon-button" data-cat="actions">Icon Button</a>
+      <a class="cl-toc-sub" href="#toggle-button" data-cat="actions">Toggle Button</a>
+      <a class="cl-toc-sub" href="#segmented-control" data-cat="actions">Segmented Control</a>
+      <a class="cl-toc-sub" href="#dropdown-menu" data-cat="actions">Dropdown Menu</a>
+      <div class="cl-toc-category" data-cat="inputs">Inputs</div>
+      <a class="cl-toc-sub" href="#text-input" data-cat="inputs">Text Input</a>
+      <a class="cl-toc-sub" href="#textarea" data-cat="inputs">Textarea</a>
+      <a class="cl-toc-sub" href="#select" data-cat="inputs">Select</a>
+      <a class="cl-toc-sub" href="#checkbox" data-cat="inputs">Checkbox</a>
+      <a class="cl-toc-sub" href="#radio-group" data-cat="inputs">Radio Group</a>
+      <a class="cl-toc-sub" href="#switch" data-cat="inputs">Switch</a>
+      <a class="cl-toc-sub" href="#slider" data-cat="inputs">Slider</a>
+      <a class="cl-toc-sub" href="#date-picker" data-cat="inputs">Date Picker</a>
+      <a class="cl-toc-sub" href="#combobox" data-cat="inputs">Combobox</a>
+      <div class="cl-toc-category" data-cat="data-display">Data Display</div>
+      <a class="cl-toc-sub" href="#card" data-cat="data-display">Card</a>
+      <a class="cl-toc-sub" href="#avatar" data-cat="data-display">Lender Logo</a>
+      <a class="cl-toc-sub" href="#badge" data-cat="data-display">Badge</a>
+      <a class="cl-toc-sub" href="#chip" data-cat="data-display">Chip</a>
+      <a class="cl-toc-sub" href="#data-table" data-cat="data-display">Rate Table</a>
+      <a class="cl-toc-sub" href="#skeleton" data-cat="data-display">Skeleton</a>
+      <div class="cl-toc-category" data-cat="navigation">Navigation</div>
+      <a class="cl-toc-sub" href="#tabs" data-cat="navigation">Tabs</a>
+      <a class="cl-toc-sub" href="#breadcrumb" data-cat="navigation">Breadcrumb</a>
+      <a class="cl-toc-sub" href="#pagination" data-cat="navigation">Pagination</a>
+      <a class="cl-toc-sub" href="#nav-menu" data-cat="navigation">GNB</a>
+      <a class="cl-toc-sub" href="#link" data-cat="navigation">Link</a>
+      <div class="cl-toc-category" data-cat="feedback">Feedback</div>
+      <a class="cl-toc-sub" href="#alert" data-cat="feedback">Alert</a>
+      <a class="cl-toc-sub" href="#toast" data-cat="feedback">Toast</a>
+      <a class="cl-toc-sub" href="#progress" data-cat="feedback">Progress</a>
+      <a class="cl-toc-sub" href="#spinner" data-cat="feedback">Spinner</a>
+      <a class="cl-toc-sub" href="#empty-state" data-cat="feedback">Empty State</a>
+      <div class="cl-toc-category" data-cat="overlays">Overlays</div>
+      <a class="cl-toc-sub" href="#modal" data-cat="overlays">Modal · Sheet</a>
+      <a class="cl-toc-sub" href="#popover" data-cat="overlays">Popover · Coach</a>
+      <a class="cl-toc-sub" href="#tooltip" data-cat="overlays">Tooltip</a>
+      <a class="cl-toc-sub" href="#accordion" data-cat="overlays">Accordion</a>
+    </nav>
+  </aside>
+
+  <main class="cl-main">
+   <div class="cl-main-inner">
+    <div class="cl-intro">
+      <h2>여신모아 v3 · 숫자 정렬판</h2>
+      <p>무채색 판 위에 숫자를 세로로 세우고, 위계는 잉크 농도로 만든다. 블루는 누를 곳에만, 빨강과 남색은 금리가 오르고 내릴 때만.</p>
+      <div class="cl-note"><i class="ph ph-warning-circle"></i><span><b>출처와 유의.</b> 토큰 층 구조, 상태 체계, 4px 그리드, 헤어라인, tabular-nums 원칙은 토스증권 웹 비공식 분석 가이드에서 가져왔습니다. 서체는 Pretendard, 아이콘은 Phosphor Regular 로 대체했고, 브랜드 블루 #3182F6 은 요청에 따라 같은 값을 씁니다. 라이트 단일 모드입니다.</span></div>
+    </div>
+
+    <!-- FOUNDATIONS -->
+    <section id="cat-foundations" class="cl-category-panel active">
+      <div id="colors" class="cl-component-group">
+        <h3>Colors</h3>
+        <p>쿨 그레이 램프, 브랜드 블루 램프, 의미색 4종. 회색 글자와 선은 반투명 잉크로 칠합니다.</p>
+        <div class="cl-canvas cl-canvas--col">
+          <div class="sw-ramp"><div class="sw-ramp-name">Neutral 0 ~ 900</div><div class="sw-strip">
+            <div class="sw-chip" style="background:var(--n-0)">0</div><div class="sw-chip" style="background:var(--n-50)">50</div><div class="sw-chip" style="background:var(--n-100)">100</div><div class="sw-chip" style="background:var(--n-200)">200</div><div class="sw-chip" style="background:var(--n-300)">300</div><div class="sw-chip" style="background:var(--n-400)">400</div><div class="sw-chip dk" style="background:var(--n-500)">500</div><div class="sw-chip dk" style="background:var(--n-600)">600</div><div class="sw-chip dk" style="background:var(--n-700)">700</div><div class="sw-chip dk" style="background:var(--n-800)">800</div><div class="sw-chip dk" style="background:var(--n-900)">900</div>
+          </div></div>
+          <div class="sw-ramp"><div class="sw-ramp-name">Brand Blue 50 ~ 900 (500 = fill, 700 = text)</div><div class="sw-strip sw-strip--10">
+            <div class="sw-chip" style="background:var(--b-50)">50</div><div class="sw-chip" style="background:var(--b-100)">100</div><div class="sw-chip" style="background:var(--b-200)">200</div><div class="sw-chip" style="background:var(--b-300)">300</div><div class="sw-chip dk" style="background:var(--b-400)">400</div><div class="sw-chip dk" style="background:var(--b-500)">500</div><div class="sw-chip dk" style="background:var(--b-600)">600</div><div class="sw-chip dk" style="background:var(--b-700)">700</div><div class="sw-chip dk" style="background:var(--b-800)">800</div><div class="sw-chip dk" style="background:var(--b-900)">900</div>
+          </div></div>
+          <div class="cl-row" style="gap:var(--space-lg);align-items:flex-start">
+            <div><div class="sw-ramp-name">Red · positive, error</div><div class="sw-strip sw-strip--3"><div class="sw-chip" style="background:var(--red-50)">50</div><div class="sw-chip dk" style="background:var(--red-500)">500</div><div class="sw-chip dk" style="background:var(--red-700)">700</div></div></div>
+            <div><div class="sw-ramp-name">Indigo · negative</div><div class="sw-strip sw-strip--3"><div class="sw-chip" style="background:var(--ind-50)">50</div><div class="sw-chip dk" style="background:var(--ind-500)">500</div><div class="sw-chip dk" style="background:var(--ind-700)">700</div></div></div>
+            <div><div class="sw-ramp-name">Green · success</div><div class="sw-strip sw-strip--3"><div class="sw-chip" style="background:var(--grn-50)">50</div><div class="sw-chip dk" style="background:var(--grn-500)">500</div><div class="sw-chip dk" style="background:var(--grn-700)">700</div></div></div>
+            <div><div class="sw-ramp-name">Orange · warning</div><div class="sw-strip sw-strip--3"><div class="sw-chip" style="background:var(--org-50)">50</div><div class="sw-chip dk" style="background:var(--org-500)">500</div><div class="sw-chip dk" style="background:var(--org-700)">700</div></div></div>
+          </div>
+        </div>
+        <div class="cl-canvas">
+          <div class="sw-grid">
+            <div class="sw-sem"><i style="background:var(--background)"></i><div><b>background</b><span>#F6F7F8</span></div></div>
+            <div class="sw-sem"><i style="background:var(--surface1)"></i><div><b>surface1</b><span>#FFFFFF</span></div></div>
+            <div class="sw-sem"><i style="background:var(--surface2)"></i><div><b>surface2</b><span>#EFF1F3</span></div></div>
+            <div class="sw-sem"><i style="background:var(--surface3)"></i><div><b>surface3</b><span>#E3E6EA</span></div></div>
+            <div class="sw-sem"><i style="background:var(--accent)"></i><div><b>accent</b><span>#3182F6</span></div></div>
+            <div class="sw-sem"><i style="background:var(--accent-text)"></i><div><b>accent-text</b><span>#1B5BC4</span></div></div>
+            <div class="sw-sem"><i style="background:var(--accent-subtle)"></i><div><b>accent-subtle</b><span>blue 9%</span></div></div>
+            <div class="sw-sem"><i style="background:var(--neutral-fill)"></i><div><b>neutral-fill</b><span>#2F343A</span></div></div>
+            <div class="sw-sem"><i style="background:var(--border)"></i><div><b>border</b><span>ink 8%</span></div></div>
+            <div class="sw-sem"><i style="background:var(--border-visible)"></i><div><b>border-visible</b><span>ink 20%</span></div></div>
+            <div class="sw-sem"><i style="background:var(--fill-weak)"></i><div><b>fill-weak / hover</b><span>ink 5%</span></div></div>
+            <div class="sw-sem"><i style="background:var(--inverse)"></i><div><b>inverse</b><span>#1B1E22</span></div></div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Token</th><th>Value</th><th>Role</th></tr>
+          <tr><td>--text1 / 2 / 3 / 4</td><td class="col-value">#1B1E22 / #474D55 / #646B74 / #848B94</td><td>primary, secondary, tertiary, quaternary</td></tr>
+          <tr><td>--accent / hover / pressed</td><td class="col-value">#3182F6 / #1F6FE5 / #1B5BC4</td><td>fill-brand 상태 3단계</td></tr>
+          <tr><td>--accent-subtle / hover</td><td class="col-value">rgba(49,130,246,.09) / .16</td><td>fill-brand-weak 상태</td></tr>
+          <tr><td>--hover / --pressed</td><td class="col-value">rgba(27,30,34,.05) / .08</td><td>ghost 상호작용 레이어</td></tr>
+          <tr><td>--success / bg / fg</td><td class="col-value">#1E9E63 / #E8F6EF / #157A4B</td><td>승인</td></tr>
+          <tr><td>--warning / bg / fg</td><td class="col-value">#E57A00 / #FFF3E0 / #9A5200</td><td>심사 중, 유의</td></tr>
+          <tr><td>--error / bg / fg</td><td class="col-value">#D8343F / #FFF0F1 / #B0242E</td><td>거절, 오류</td></tr>
+        </table>
+      </div>
+
+      <div id="updown" class="cl-component-group">
+        <h3>Up / Down</h3>
+        <p>금리 등락은 의미 이름으로. 상승 빨강, 하락 남색, 보합 회색. 기호 ▲▼ 와 %p 단위가 항상 붙습니다.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">positive · 상승</span><span class="delta up" style="font-size:15px;font-weight:700">▲0.12%p</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">negative · 하락</span><span class="delta down" style="font-size:15px;font-weight:700">▼0.20%p</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">flat · 보합</span><span class="delta flat" style="font-size:15px;font-weight:700">0.00%p</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">badge</span><div class="cl-row" style="gap:4px"><span class="badge badge--up">금리 인상</span><span class="badge badge--down">금리 인하</span></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">충돌 회피 · 블루는 금리 열 밖</span><div class="cl-row" style="gap:8px"><span class="badge badge--brand">최저</span><b>4.29%</b><span class="delta down">▼0.12%p</span></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Role</th><th>Text</th><th>Weak bg</th><th>Rule</th></tr>
+          <tr><td>positive</td><td class="col-value">#D8343F</td><td class="col-value">#FFF0F1</td><td>▲ 동반</td></tr>
+          <tr><td>negative</td><td class="col-value">#2D4BC2</td><td class="col-value">#EEF1FC</td><td>▼ 동반. 브랜드 블루와 겹치지 않도록 남색으로 이동</td></tr>
+          <tr><td>flat</td><td class="col-value">var(--text3)</td><td class="col-value">none</td><td>기호 없음</td></tr>
+        </table>
+      </div>
+
+      <div id="typography" class="cl-component-group">
+        <h3>Typography</h3>
+        <p>Pretendard, 굵기 500 / 600 / 700. 기본 텍스트는 13px / 600, 모든 숫자는 tabular-nums.</p>
+        <div class="cl-canvas cl-canvas--col" style="gap:0">
+          <div class="ty-row"><span class="ty-meta">display 32/700</span><span class="t-display">신용대출 금리 비교</span></div>
+          <div class="ty-row"><span class="ty-meta">numeral 28/700</span><span class="t-numeral">4.29%</span></div>
+          <div class="ty-row"><span class="ty-meta">heading 20/700</span><span class="t-heading">비교 결과 12곳</span></div>
+          <div class="ty-row"><span class="ty-meta">subheading 17/700</span><span class="t-subheading">상환 계산</span></div>
+          <div class="ty-row"><span class="ty-meta">body 15/500</span><span class="t-body">조회만으로는 신용점수가 바뀌지 않아요.</span></div>
+          <div class="ty-row"><span class="ty-meta">body-sm 14/600/20</span><span class="t-body-sm">가람은행 직장인 비상금</span></div>
+          <div class="ty-row"><span class="ty-meta">label 13/600/20</span><span class="t-label">최대 한도 5,000만원 · 최대 60개월</span></div>
+          <div class="ty-row"><span class="ty-meta">caption 12/500/16</span><span class="t-caption">2026.12.10 09:00 기준 · 금융사 공시</span></div>
+          <div class="ty-row"><span class="ty-meta">micro 11/500/16</span><span class="t-micro">지연 금리 · 영업일 기준</span></div>
+        </div>
+        <div class="cl-canvas">
+          <div class="ink-row"><span style="color:var(--text1)">text1 · 금리, 상품명</span><span style="color:var(--text2)">text2 · 보조 본문</span><span style="color:var(--text3)">text3 · 라벨, 비선택 칩</span><span style="color:var(--text4)">text4 · 비활성, 보조 캡션</span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Token</th><th>Size / LH</th><th>Weight / Tracking</th></tr>
+          <tr><td>--numeral / --display</td><td class="col-value">28 / 1.3, 32 / 1.3</td><td class="col-value">700 / -0.02em</td></tr>
+          <tr><td>--heading / --subheading</td><td class="col-value">20 / 1.45, 17 / 1.45</td><td class="col-value">700 / -0.01em</td></tr>
+          <tr><td>--body</td><td class="col-value">15 / 1.45</td><td class="col-value">500 / -0.005em</td></tr>
+          <tr><td>--body-sm / --label</td><td class="col-value">14 / 20px, 13 / 20px</td><td class="col-value">600 / 0</td></tr>
+          <tr><td>--caption / --micro</td><td class="col-value">12 / 16px, 11 / 16px</td><td class="col-value">500 / 0</td></tr>
+        </table>
+      </div>
+
+      <div id="radii" class="cl-component-group">
+        <h3>Radii</h3>
+        <p>작은 컨트롤 중심이라 대부분 8px 이하. 버튼은 pill 이 아닙니다.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">element 4</span><div class="rd-box" style="border-radius:var(--radius-element)"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">chip 6</span><div class="rd-box" style="border-radius:var(--radius-chip)"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">control 8</span><div class="rd-box" style="border-radius:var(--radius-control)"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">component 12</span><div class="rd-box" style="border-radius:var(--radius-component)"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">container 16</span><div class="rd-box" style="border-radius:var(--radius-container)"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">pill 999</span><div class="rd-box" style="border-radius:var(--radius-pill)"></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+          <tr><td>--radius-element</td><td class="col-value">4px</td><td>배지, 체크박스</td></tr>
+          <tr><td>--radius-chip</td><td class="col-value">6px</td><td>필터 칩, 세그먼트 항목</td></tr>
+          <tr><td>--radius-control</td><td class="col-value">8px</td><td>버튼, 입력, 메뉴 항목, 툴팁</td></tr>
+          <tr><td>--radius-component</td><td class="col-value">12px</td><td>카드, 표, 드롭다운</td></tr>
+          <tr><td>--radius-container</td><td class="col-value">16px</td><td>패널, 모달, 시트</td></tr>
+          <tr><td>--radius-pill</td><td class="col-value">999px</td><td>스위치, 진행 바</td></tr>
+        </table>
+      </div>
+
+      <div id="elevation" class="cl-component-group">
+        <h3>Elevation</h3>
+        <p>카드는 흰 면과 헤어라인. 그림자는 떠 있는 레이어에만 3단계.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="cl-variant"><span class="cl-variant-label">0 · hairline</span><div class="el-card" style="box-shadow:inset 0 0 0 1px var(--border)">카드, 표, 입력</div></div>
+          <div class="cl-variant"><span class="cl-variant-label">shadow-1</span><div class="el-card" style="box-shadow:var(--shadow-1)">세그먼트 선택, 고정 헤더</div></div>
+          <div class="cl-variant"><span class="cl-variant-label">shadow-2</span><div class="el-card" style="box-shadow:var(--shadow-2)">드롭다운, 팝오버</div></div>
+          <div class="cl-variant"><span class="cl-variant-label">shadow-3</span><div class="el-card" style="box-shadow:var(--shadow-3)">모달, 토스트</div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Level</th><th>Value</th></tr>
+          <tr><td>hairline</td><td class="col-value">inset 0 0 0 1px rgba(27,30,34,.08)</td></tr>
+          <tr><td>--shadow-1</td><td class="col-value">0 1px 2px rgba(20,24,40,.06)</td></tr>
+          <tr><td>--shadow-2</td><td class="col-value">0 4px 16px rgba(20,24,40,.08), inset hairline .06</td></tr>
+          <tr><td>--shadow-3</td><td class="col-value">0 12px 32px rgba(20,24,40,.14)</td></tr>
+        </table>
+      </div>
+
+      <div id="spacing" class="cl-component-group">
+        <h3>Spacing</h3>
+        <p>4px 그리드. 패딩 기본 8, gap 기본 4, 리스트 가로 12, 섹션 사이 40.</p>
+        <div class="cl-canvas cl-canvas--col" style="gap:8px">
+          <div class="sp-row"><span class="sp-name">2xs</span><span>2</span><div class="sp-bar" style="width:2px"></div></div>
+          <div class="sp-row"><span class="sp-name">xs</span><span>4</span><div class="sp-bar" style="width:4px"></div></div>
+          <div class="sp-row"><span class="sp-name">sm</span><span>8</span><div class="sp-bar" style="width:8px"></div></div>
+          <div class="sp-row"><span class="sp-name">ms</span><span>12</span><div class="sp-bar" style="width:12px"></div></div>
+          <div class="sp-row"><span class="sp-name">md</span><span>16</span><div class="sp-bar" style="width:16px"></div></div>
+          <div class="sp-row"><span class="sp-name">lg</span><span>24</span><div class="sp-bar" style="width:24px"></div></div>
+          <div class="sp-row"><span class="sp-name">xl</span><span>32</span><div class="sp-bar" style="width:32px"></div></div>
+          <div class="sp-row"><span class="sp-name">2xl</span><span>40</span><div class="sp-bar" style="width:40px"></div></div>
+          <div class="sp-row"><span class="sp-name">3xl</span><span>64</span><div class="sp-bar" style="width:64px"></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Token</th><th>Use</th></tr>
+          <tr><td>--space-xs 4</td><td>기본 gap, 칩 사이</td></tr>
+          <tr><td>--space-sm 8</td><td>기본 패딩, 칩 가로</td></tr>
+          <tr><td>--space-ms 12</td><td>리스트 행 가로, 버튼 가로(sm)</td></tr>
+          <tr><td>--space-md 16</td><td>카드 내부</td></tr>
+          <tr><td>--space-2xl 40</td><td>섹션 사이</td></tr>
+        </table>
+      </div>
+
+      <div id="iconography" class="cl-component-group">
+        <h3>Iconography</h3>
+        <p>Phosphor Regular 라인 아이콘. v0.1 과 같은 킷, 약 1.5px 선, 둥근 끝. 토스 아이콘은 쓰지 않습니다.</p>
+        <div class="cl-canvas">
+          <div class="ic-grid">
+            <div class="ic-cell"><i class="ph ph-bank"></i><span>bank</span></div>
+            <div class="ic-cell"><i class="ph ph-percent"></i><span>percent</span></div>
+            <div class="ic-cell"><i class="ph ph-calculator"></i><span>calculator</span></div>
+            <div class="ic-cell"><i class="ph ph-house-line"></i><span>house-line</span></div>
+            <div class="ic-cell"><i class="ph ph-briefcase"></i><span>briefcase</span></div>
+            <div class="ic-cell"><i class="ph ph-wallet"></i><span>wallet</span></div>
+            <div class="ic-cell"><i class="ph ph-shield-check"></i><span>shield-check</span></div>
+            <div class="ic-cell"><i class="ph ph-chart-line-down"></i><span>chart-line-down</span></div>
+            <div class="ic-cell"><i class="ph ph-arrows-left-right"></i><span>arrows-left-right</span></div>
+            <div class="ic-cell"><i class="ph ph-bell"></i><span>bell</span></div>
+            <div class="ic-cell"><i class="ph ph-funnel"></i><span>funnel</span></div>
+            <div class="ic-cell"><i class="ph ph-magnifying-glass"></i><span>search</span></div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Kit</td><td class="col-value">Phosphor regular, class "ph ph-*"</td></tr>
+          <tr><td>Sizes</td><td class="col-value">16 표·칩 · 20 버튼·입력 · 24 GNB·빈 상태</td></tr>
+          <tr><td>Color</td><td class="col-value">currentColor, 기본 var(--text3)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- ACTIONS -->
+    <section id="cat-actions" class="cl-category-panel">
+      <div id="button" class="cl-component-group">
+        <h3>Button</h3>
+        <p>8px 모서리. 상태는 한 단계씩 진해지고, 눌러도 크기가 변하지 않습니다.</p>
+        <div class="cl-canvas cl-canvas--col">
+          <div class="cl-row">
+            <div class="cl-variant"><span class="cl-variant-label">Primary</span><button class="btn btn--primary">한도 조회하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Weak</span><button class="btn btn--weak">비교함 담기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Neutral</span><button class="btn btn--neutral">갈아타기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Outline</span><button class="btn btn--outline">조건 바꾸기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Ghost</span><button class="btn btn--ghost">자세히</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Danger</span><button class="btn btn--danger">신청 취소</button></div>
+          </div>
+          <div class="cl-row">
+            <div class="cl-variant"><span class="cl-variant-label">sm 32</span><button class="btn btn--primary btn--sm">신청</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">md 40</span><button class="btn btn--primary">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">lg 48</span><button class="btn btn--primary btn--lg">가람은행 신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">With icon</span><button class="btn btn--outline"><i class="ph ph-calculator"></i>상환 계산</button></div>
+          </div>
+          <div class="cl-row">
+            <div class="cl-variant"><span class="cl-variant-label">Default</span><button class="btn btn--primary">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Hover</span><button class="btn btn--primary is-hover">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Pressed</span><button class="btn btn--primary is-pressed">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Focus</span><button class="btn btn--primary is-focused">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Disabled</span><button class="btn btn--primary is-disabled">신청하기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Loading</span><button class="btn btn--primary"><span class="btn-spinner"></span>조회 중</button></div>
+          </div>
+          <div class="cl-row">
+            <div class="cl-variant"><span class="cl-variant-label">Weak hover</span><button class="btn btn--weak is-hover">비교함 담기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Neutral hover</span><button class="btn btn--neutral is-hover">갈아타기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Outline hover</span><button class="btn btn--outline is-hover">조건 바꾸기</button></div>
+            <div class="cl-variant"><span class="cl-variant-label">Ghost pressed</span><button class="btn btn--ghost is-pressed">자세히</button></div>
+          </div>
+          <div class="cl-variant" style="width:340px"><span class="cl-variant-label">Block · 우측 패널 CTA</span><button class="btn btn--primary btn--lg btn--block">3곳 한 번에 신청하기</button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Height sm / md / lg</td><td class="col-value">32 / 40 / 48px, padding x 12 / 16 / 20</td></tr>
+          <tr><td>Radius / font</td><td class="col-value">8px / 14px 600 (lg 16px)</td></tr>
+          <tr><td>Primary</td><td class="col-value">#3182F6 → hover #1F6FE5 → pressed #1B5BC4</td></tr>
+          <tr><td>Weak</td><td class="col-value">rgba(49,130,246,.09) → .16, text #1B5BC4</td></tr>
+          <tr><td>Transition</td><td class="col-value">background 200ms, box-shadow 200ms, color 100ms</td></tr>
+          <tr><td>Focus</td><td class="col-value">inset 2px #3182F6 + 0 0 0 3px rgba(49,130,246,0.09)</td></tr>
+        </table>
+      </div>
+
+      <div id="icon-button" class="cl-component-group">
+        <h3>Icon Button</h3>
+        <p>8px 모서리 정사각. aria-label 필수.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">Ghost</span><button class="icon-btn" aria-label="더보기"><i class="ph ph-dots-three-outline"></i></button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Weak</span><button class="icon-btn icon-btn--weak" aria-label="찜"><i class="ph ph-heart"></i></button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Outline lg</span><button class="icon-btn icon-btn--outline icon-btn--lg" aria-label="공유"><i class="ph ph-share-network"></i></button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Hover</span><button class="icon-btn is-hover" aria-label="필터"><i class="ph ph-funnel"></i></button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Focus</span><button class="icon-btn is-focused" aria-label="알림"><i class="ph ph-bell"></i></button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Disabled</span><button class="icon-btn is-disabled" aria-label="삭제"><i class="ph ph-trash"></i></button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td class="col-value">32 (icon 18) / 40 (icon 20)</td></tr>
+          <tr><td>Hover</td><td class="col-value">var(--hover) + var(--text1)</td></tr>
+        </table>
+      </div>
+
+      <div id="toggle-button" class="cl-component-group">
+        <h3>Toggle Button</h3>
+        <p>켜짐은 브랜드 약한 채움 + 1px 블루 외곽.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">Off</span><button class="toggle-btn">고정금리</button></div>
+          <div class="cl-variant"><span class="cl-variant-label">On</span><button class="toggle-btn is-on"><i class="ph ph-check-circle"></i>고정금리</button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Hover</span><button class="toggle-btn is-hover">중도상환 면제</button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Focus</span><button class="toggle-btn is-focused">비대면</button></div>
+          <div class="cl-variant"><span class="cl-variant-label">Disabled</span><button class="toggle-btn is-disabled">당일 입금</button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Height / radius</td><td class="col-value">32px / 8px, 13px 600</td></tr>
+          <tr><td>On</td><td class="col-value">var(--accent-subtle) + inset 1px var(--accent)</td></tr>
+        </table>
+      </div>
+
+      <div id="segmented-control" class="cl-component-group">
+        <h3>Segmented Control</h3>
+        <p>회색 트랙 위에 흰 칸이 떠오릅니다.</p>
+        <div class="cl-canvas cl-canvas--col">
+          <div class="seg"><button class="seg-item is-selected">원리금균등</button><button class="seg-item">원금균등</button><button class="seg-item">만기일시</button></div>
+          <div class="seg"><button class="seg-item is-selected">금리순</button><button class="seg-item is-hover">한도순</button><button class="seg-item">조회순</button><button class="seg-item is-disabled">맞춤순</button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Track</td><td class="col-value">var(--fill-weak), padding 3px, radius 8px</td></tr>
+          <tr><td>Item / selected</td><td class="col-value">28px radius 6px / var(--surface1) + var(--shadow-1)</td></tr>
+        </table>
+      </div>
+
+      <div id="dropdown-menu" class="cl-component-group">
+        <h3>Dropdown Menu</h3>
+        <p>36px 항목, 선택은 블루 글자.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="menu">
+            <div class="menu-label">정렬</div>
+            <button class="menu-item is-checked"><i class="ph ph-percent"></i>낮은 금리순<i class="ph ph-check menu-check"></i></button>
+            <button class="menu-item is-hover"><i class="ph ph-wallet"></i>높은 한도순</button>
+            <button class="menu-item is-focused"><i class="ph ph-chart-line-down"></i>금리 인하 폭순</button>
+            <div class="menu-divider"></div>
+            <button class="menu-item"><i class="ph ph-link"></i>링크 복사<span class="menu-shortcut">Ctrl C</span></button>
+            <button class="menu-item is-disabled"><i class="ph ph-file-text"></i>상품설명서 (준비 중)</button>
+            <button class="menu-item menu-item--danger"><i class="ph ph-trash"></i>비교함에서 빼기</button>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Container</td><td class="col-value">radius 12px, var(--shadow-2), padding 4px</td></tr>
+          <tr><td>Item</td><td class="col-value">36px, radius 8px, 13px 600, hover var(--hover)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- INPUTS -->
+    <section id="cat-inputs" class="cl-category-panel">
+      <div id="text-input" class="cl-component-group">
+        <h3>Text Input</h3>
+        <p>흰 바탕에 1px 헤어라인. 포커스는 1.5px 블루 + 연한 링. 금액은 오른쪽 정렬.</p>
+        <div class="cl-canvas">
+          <div class="field"><span class="field-label">기본</span><input class="input" placeholder="회사 이름"><span class="field-help">재직 중인 회사 기준</span></div>
+          <div class="field"><span class="field-label">아이콘</span><div class="input-wrap"><i class="ph ph-magnifying-glass input-icon"></i><input class="input input--icon" placeholder="금융사, 상품 검색"></div></div>
+          <div class="field"><span class="field-label">Hover</span><input class="input is-hover" placeholder="연소득"></div>
+          <div class="field"><span class="field-label">Focus · 금액</span><div class="input-wrap"><input class="input input--suffix is-focused" value="4,800"><span class="input-suffix">만원</span></div></div>
+          <div class="field"><span class="field-label">Disabled</span><input class="input is-disabled" value="본인인증 후 입력" disabled></div>
+          <div class="field"><span class="field-label">Error</span><div class="input-wrap"><input class="input input--suffix is-error" value="12,000"><span class="input-suffix">만원</span></div><span class="field-help is-error">연소득의 2배까지 조회할 수 있어요</span></div>
+          <div class="field"><span class="field-label">Success</span><input class="input is-success" value="010-1234-5678"><span class="field-help is-success">인증됐어요</span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Height / radius</td><td class="col-value">40px / 8px, 14px 600</td></tr>
+          <tr><td>Default / hover</td><td class="col-value">inset 1px ink 20% / ink 32%</td></tr>
+          <tr><td>Focus</td><td class="col-value">inset 1.5px #3182F6 + 0 0 0 3px rgba(49,130,246,0.09)</td></tr>
+          <tr><td>Error / success</td><td class="col-value">inset 1.5px var(--error) / var(--success)</td></tr>
+        </table>
+      </div>
+
+      <div id="textarea" class="cl-component-group">
+        <h3>Textarea</h3>
+        <p>상담 메모. 상태는 Text Input 과 같습니다.</p>
+        <div class="cl-canvas">
+          <div class="field"><span class="field-label">Default</span><textarea class="input textarea" placeholder="상담 때 알려줄 내용"></textarea><span class="field-help">0 / 300</span></div>
+          <div class="field"><span class="field-label">Focus</span><textarea class="input textarea is-focused">대출 두 건을 하나로 합치고 싶어요.</textarea><span class="field-help">20 / 300</span></div>
+          <div class="field"><span class="field-label">Error</span><textarea class="input textarea is-error"></textarea><span class="field-help is-error">내용을 입력해 주세요</span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Min height / padding</td><td class="col-value">96px / 10px 12px, line-height 20px</td></tr>
+        </table>
+      </div>
+
+      <div id="select" class="cl-component-group">
+        <h3>Select</h3>
+        <p>입력과 같은 외형 + caret. 열리면 드롭다운.</p>
+        <div class="cl-canvas">
+          <div class="field"><span class="field-label">Default</span><div class="input-wrap"><div class="input"><span class="select-placeholder">직업 선택</span></div><i class="ph ph-caret-down select-caret"></i></div></div>
+          <div class="field"><span class="field-label">Open</span><div class="input-wrap"><div class="input is-focused">직장인 (4대보험)</div><i class="ph ph-caret-up select-caret"></i></div>
+            <div class="select-list"><div class="list-item is-selected">직장인 (4대보험)<i class="ph ph-check"></i></div><div class="list-item is-hover">개인사업자</div><div class="list-item">프리랜서</div><div class="list-item">공무원</div></div></div>
+          <div class="field"><span class="field-label">Disabled</span><div class="input-wrap"><div class="input is-disabled">60개월</div><i class="ph ph-caret-down select-caret"></i></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>List</td><td class="col-value">radius 12px, var(--shadow-2), item 36px</td></tr>
+        </table>
+      </div>
+
+      <div id="checkbox" class="cl-component-group">
+        <h3>Checkbox</h3>
+        <p>4px 모서리, 체크는 블루 채움.</p>
+        <div class="cl-canvas">
+          <div class="check-stack">
+            <label class="check-row"><span class="cb"></span>선택 안 함</label>
+            <label class="check-row"><span class="cb is-checked"></span>선택</label>
+            <label class="check-row"><span class="cb is-indeterminate"></span>일부 선택</label>
+            <label class="check-row"><span class="cb is-hover"></span>Hover</label>
+            <label class="check-row"><span class="cb is-focused"></span>Focus</label>
+            <label class="check-row is-disabled"><span class="cb is-disabled"></span>Disabled</label>
+          </div>
+          <div class="check-stack">
+            <label class="check-row check-row--bold"><span class="cb is-indeterminate"></span>약관 전체 동의</label>
+            <label class="check-row check-row--child"><span class="cb is-checked"></span>(필수) 개인신용정보 조회</label>
+            <label class="check-row check-row--child"><span class="cb is-checked"></span>(필수) 개인정보 제3자 제공</label>
+            <label class="check-row check-row--child"><span class="cb"></span>(선택) 금리 알림 받기</label>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Box</td><td class="col-value">20px, radius 4px, inset 1.5px ink 20%</td></tr>
+          <tr><td>Checked</td><td class="col-value">var(--accent) + 흰 체크 2px</td></tr>
+        </table>
+      </div>
+
+      <div id="radio-group" class="cl-component-group">
+        <h3>Radio Group</h3>
+        <p>항상 세로, 기본값 하나 선택.</p>
+        <div class="cl-canvas">
+          <div class="check-stack">
+            <label class="check-row"><span class="radio is-checked"></span>자가</label>
+            <label class="check-row"><span class="radio is-hover"></span>전세 (Hover)</label>
+            <label class="check-row"><span class="radio is-focused"></span>월세 (Focus)</label>
+            <label class="check-row is-disabled"><span class="radio is-disabled"></span>기타 (Disabled)</label>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Selected</td><td class="col-value">inset 6px var(--accent)</td></tr>
+        </table>
+      </div>
+
+      <div id="switch" class="cl-component-group">
+        <h3>Switch</h3>
+        <p>즉시 반영되는 설정. 튕김 없이 200ms.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">Off</span><label class="check-row"><span class="switch"></span>금리 인하 알림</label></div>
+          <div class="cl-variant"><span class="cl-variant-label">On</span><label class="check-row"><span class="switch is-on"></span>금리 인하 알림</label></div>
+          <div class="cl-variant"><span class="cl-variant-label">Hover</span><span class="switch is-hover"></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Focus</span><span class="switch is-on is-focused"></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Disabled</span><span class="switch is-disabled"></span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Track / thumb</td><td class="col-value">40x24 pill, off var(--surface3), on var(--accent) / 20px white</td></tr>
+        </table>
+      </div>
+
+      <div id="slider" class="cl-component-group">
+        <h3>Slider</h3>
+        <p>4px 트랙, 흰 썸.</p>
+        <div class="cl-canvas cl-canvas--col">
+          <div class="cl-variant"><span class="cl-variant-label">희망 금액</span><span class="slider-value">3,000만원</span>
+            <div class="slider"><div class="slider-fill" style="left:0;width:30%"></div><div class="slider-thumb is-hover" style="left:30%"></div></div>
+            <div class="slider-scale"><span>100만</span><span>1억</span></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">금리 범위 4.0 ~ 7.5%</span>
+            <div class="slider"><div class="slider-fill" style="left:10%;width:35%"></div><div class="slider-thumb" style="left:10%"></div><div class="slider-thumb is-focused" style="left:45%"></div></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">Disabled</span>
+            <div class="slider is-disabled"><div class="slider-fill" style="left:0;width:50%"></div><div class="slider-thumb" style="left:50%"></div></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Track / thumb</td><td class="col-value">4px pill / 18px white + inset hairline + shadow-1</td></tr>
+        </table>
+      </div>
+
+      <div id="date-picker" class="cl-component-group">
+        <h3>Date Picker</h3>
+        <p>상환일, 상담 예약. 8px 모서리 칸.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="cal">
+            <div class="cal-head"><button class="icon-btn" aria-label="이전 달"><i class="ph ph-caret-left"></i></button>2026년 12월<button class="icon-btn" aria-label="다음 달"><i class="ph ph-caret-right"></i></button></div>
+            <div class="cal-grid">
+              <span class="cal-dow">일</span><span class="cal-dow">월</span><span class="cal-dow">화</span><span class="cal-dow">수</span><span class="cal-dow">목</span><span class="cal-dow">금</span><span class="cal-dow">토</span>
+              <span class="cal-day is-muted">30</span><span class="cal-day">1</span><span class="cal-day">2</span><span class="cal-day">3</span><span class="cal-day">4</span><span class="cal-day">5</span><span class="cal-day is-muted">6</span>
+              <span class="cal-day is-muted">7</span><span class="cal-day">8</span><span class="cal-day">9</span><span class="cal-day is-today">10</span><span class="cal-day">11</span><span class="cal-day">12</span><span class="cal-day is-muted">13</span>
+              <span class="cal-day is-muted">14</span><span class="cal-day is-selected">15</span><span class="cal-day is-in-range">16</span><span class="cal-day is-in-range">17</span><span class="cal-day is-in-range">18</span><span class="cal-day is-selected">19</span><span class="cal-day is-muted">20</span>
+              <span class="cal-day is-muted">21</span><span class="cal-day">22</span><span class="cal-day">23</span><span class="cal-day">24</span><span class="cal-day is-muted">25</span><span class="cal-day">26</span><span class="cal-day is-muted">27</span>
+            </div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Today / selected / range</td><td class="col-value">inset 1px ink 20% / var(--accent) / var(--accent-subtle)</td></tr>
+        </table>
+      </div>
+
+      <div id="combobox" class="cl-component-group">
+        <h3>Combobox</h3>
+        <p>금융사 검색. 일치 글자는 약한 블루.</p>
+        <div class="cl-canvas">
+          <div class="field"><span class="field-label">Filtering</span><div class="input-wrap"><i class="ph ph-magnifying-glass input-icon"></i><input class="input input--icon is-focused" value="저축"></div>
+            <div class="select-list"><div class="list-item is-hover">다온<mark>저축</mark>은행</div><div class="list-item">해람<mark>저축</mark>은행</div><div class="list-item">소담<mark>저축</mark>은행</div></div></div>
+          <div class="field"><span class="field-label">Empty</span><div class="input-wrap"><i class="ph ph-magnifying-glass input-icon"></i><input class="input input--icon is-focused" value="가나다캐피탈"></div>
+            <div class="select-list"><div class="list-empty">찾는 금융사가 없어요</div></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Match</td><td class="col-value">var(--accent-subtle) + var(--accent-text)</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- DATA DISPLAY -->
+    <section id="cat-data-display" class="cl-category-panel">
+      <div id="card" class="cl-component-group">
+        <h3>Card</h3>
+        <p>흰 면 + 헤어라인. 강조 카드도 색 면을 쓰지 않고 외곽선만 바뀝니다.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="card card--metric"><span class="card-meta">내 조건 최저 금리</span><span class="card-rate">4.29%</span><span class="delta down">▼0.12%p 지난주 대비</span></div>
+          <div class="card card--metric"><span class="card-meta">월 상환액</span><span class="card-rate">89만원</span><span class="delta flat">36개월 · 원리금균등</span></div>
+          <div class="card card--interactive">
+            <div class="card-head"><span class="avatar">가</span><div><div class="card-title">직장인 비상금</div><div class="card-meta">가람은행</div></div><span class="badge badge--brand" style="margin-left:auto">최저</span></div>
+            <div class="card-kv"><span>금리</span><b>4.29%</b></div>
+            <div class="card-kv"><span>최대 한도</span><b>5,000만원</b></div>
+          </div>
+          <div class="card card--interactive is-hover"><div class="card-title">Hover</div><div class="card-meta">ink 5% 레이어 한 겹</div></div>
+          <div class="card card--interactive is-focused"><div class="card-title">Focus</div><div class="card-meta">안쪽 2px 블루 + 포커스 링</div></div>
+          <div class="card is-selected"><div class="card-head"><span class="card-title">비교함 선택</span><span class="cb is-checked" style="margin-left:auto"></span></div><div class="card-meta">라온카드 · 5.40%</div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Container</td><td class="col-value">var(--surface1), inset 1px ink 8%, radius 12px, padding 16px</td></tr>
+          <tr><td>Metric</td><td class="col-value">label 12/500 text3, value 28/700, delta 12/500</td></tr>
+          <tr><td>Selected</td><td class="col-value">inset 1.5px var(--accent)</td></tr>
+        </table>
+      </div>
+
+      <div id="avatar" class="cl-component-group">
+        <h3>Lender Logo</h3>
+        <p>금융사 로고 자리. 원형, 실제 로고가 없을 때는 이니셜.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">24 / 32 / 40</span><div class="cl-row"><span class="avatar avatar--sm">가</span><span class="avatar">누</span><span class="avatar avatar--lg">다</span></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">Brand</span><span class="avatar avatar--brand">여</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Icon</span><span class="avatar"><i class="ph ph-bank"></i></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Status</span><span class="avatar">라<span class="avatar-status"></span></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Group</span><div class="avatar-group"><span class="avatar">가</span><span class="avatar">다</span><span class="avatar">라</span><span class="avatar">+9</span></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Fill</td><td class="col-value">var(--surface2) + inset 1px ink 8%, 12px 700 text2</td></tr>
+        </table>
+      </div>
+
+      <div id="badge" class="cl-component-group">
+        <h3>Badge</h3>
+        <p>22px, 4px 모서리. 상태와 등락을 약한 면으로.</p>
+        <div class="cl-canvas">
+          <span class="badge badge--neutral">조회 전</span>
+          <span class="badge badge--success">승인</span>
+          <span class="badge badge--warning">심사 중</span>
+          <span class="badge badge--error">거절</span>
+          <span class="badge badge--up">금리 인상</span>
+          <span class="badge badge--down">금리 인하</span>
+          <span class="badge badge--brand">최저</span>
+          <span class="badge badge--success"><span class="badge-dot"></span>승인 7일 유지</span>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Label</th><th>bg / fg</th></tr>
+          <tr><td>조회 전</td><td class="col-value">var(--fill-weak) / var(--text3)</td></tr>
+          <tr><td>승인 · 심사 중 · 거절</td><td class="col-value">var(--*-bg) / var(--*-fg)</td></tr>
+          <tr><td>금리 인상 · 인하</td><td class="col-value">var(--positive-weak) / var(--positive), var(--negative-weak) / var(--negative)</td></tr>
+          <tr><td>최저</td><td class="col-value">var(--accent-subtle) / var(--accent-text)</td></tr>
+        </table>
+      </div>
+
+      <div id="chip" class="cl-component-group">
+        <h3>Chip</h3>
+        <p>배경 없는 회색 글자, 선택되면 약한 회색 면 + 0.5px 헤어라인.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">Default</span><span class="chip">1금융</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Selected</span><span class="chip is-selected">전체</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Brand</span><span class="chip chip--brand">조회 전 상품 숨기기</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Hover</span><span class="chip is-hover">중도상환 면제</span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Removable</span><span class="chip is-selected">연 5% 이하<i class="ph ph-x-circle"></i></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Disabled</span><span class="chip is-disabled">당일 입금</span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Size</td><td class="col-value">28px, padding 0 8px, radius 6px, 13px 600</td></tr>
+          <tr><td>Selected</td><td class="col-value">var(--fill-weak) + inset 0.5px ink 12%</td></tr>
+        </table>
+      </div>
+
+      <div id="data-table" class="cl-component-group">
+        <h3>Rate Table</h3>
+        <p>이 시스템의 중심 컴포넌트. 순위는 블루, 금리는 잉크, 등락은 기호와 색.</p>
+        <div class="cl-canvas" style="padding:var(--space-ms)">
+          <table class="dt">
+            <thead><tr><th></th><th>금융사 · 상품</th><th class="num is-sorted">금리 <i class="ph ph-caret-up"></i></th><th class="num">지난주</th><th class="num">최대 한도</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr class="is-selected"><td class="rank">1</td><td><div class="dt-lender"><span class="avatar">가</span><div>직장인 비상금<small>가람은행</small></div></div></td><td class="num rate">4.29%</td><td class="num down">▼0.12%p</td><td class="num">5,000만원</td><td><span class="badge badge--success">승인</span></td></tr>
+              <tr class="is-hover"><td class="rank">2</td><td><div class="dt-lender"><span class="avatar">미</span><div>우량 직장인<small>미르은행</small></div></div></td><td class="num rate">4.55%</td><td class="num up">▲0.05%p</td><td class="num">4,000만원</td><td><span class="badge badge--warning">심사 중</span></td></tr>
+              <tr><td class="rank">3</td><td><div class="dt-lender"><span class="avatar">다</span><div>생활안정 신용<small>다온저축은행</small></div></div></td><td class="num rate">5.12%</td><td class="num down">▼0.20%p</td><td class="num">3,000만원</td><td><span class="badge badge--success">승인</span></td></tr>
+              <tr><td class="rank">4</td><td><div class="dt-lender"><span class="avatar">라</span><div>장기카드대출<small>라온카드</small></div></div></td><td class="num rate">5.40%</td><td class="num flat">0.00%p</td><td class="num">2,000만원</td><td><span class="badge badge--neutral">조회 전</span></td></tr>
+              <tr><td class="rank">5</td><td><div class="dt-lender"><span class="avatar">누</span><div>직장인 신용<small>누리캐피탈</small></div></div></td><td class="num rate">6.90%</td><td class="num up">▲0.15%p</td><td class="num">4,000만원</td><td><span class="badge badge--error">거절</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Header</td><td class="col-value">var(--surface2), 12px 600 text3</td></tr>
+          <tr><td>Row</td><td class="col-value">52px, 1px var(--divider), 13px 600</td></tr>
+          <tr><td>Rank / rate</td><td class="col-value">var(--accent-text) / 15px 700 text1, right, tabular-nums</td></tr>
+          <tr><td>Hover / selected</td><td class="col-value">var(--hover) / var(--accent-subtle)</td></tr>
+        </table>
+      </div>
+
+      <div id="skeleton" class="cl-component-group">
+        <h3>Skeleton</h3>
+        <p>금리 행 모양 그대로. 600ms 이상 걸릴 때만.</p>
+        <div class="cl-canvas cl-canvas--col" style="gap:0">
+          <div class="sk-row"><div class="sk" style="width:24px;height:12px"></div><div class="sk" style="width:32px;height:32px;border-radius:50%"></div><div class="sk" style="width:140px;height:12px"></div><div style="flex:1"></div><div class="sk" style="width:48px;height:14px"></div></div>
+          <div class="sk-row"><div class="sk" style="width:24px;height:12px"></div><div class="sk" style="width:32px;height:32px;border-radius:50%"></div><div class="sk" style="width:110px;height:12px"></div><div style="flex:1"></div><div class="sk" style="width:48px;height:14px"></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Gradient</td><td class="col-value">var(--surface2) → var(--surface1), 1.2s linear, radius 4px</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section id="cat-navigation" class="cl-category-panel">
+      <div id="tabs" class="cl-component-group">
+        <h3>Tabs</h3>
+        <p>17px / 700, 상태는 농도로. 활성만 2px 잉크 선.</p>
+        <div class="cl-canvas">
+          <div class="tabs"><button class="tab is-active">금리 비교</button><button class="tab is-hover">상환 계산</button><button class="tab is-focused">갈아타기</button><button class="tab">유의사항</button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Inactive / hover / active</td><td class="col-value">text4 / text3 / text1 + inset 0 -2px 0 text1</td></tr>
+        </table>
+      </div>
+
+      <div id="breadcrumb" class="cl-component-group">
+        <h3>Breadcrumb</h3>
+        <p>PC 상세 화면 상단.</p>
+        <div class="cl-canvas">
+          <nav class="crumb"><a href="#">홈</a><i class="ph ph-caret-right"></i><a href="#" class="is-hover">신용대출</a><i class="ph ph-caret-right"></i><span class="crumb-current">가람은행 직장인 비상금</span></nav>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Link / current</td><td class="col-value">13px 600 text3 / text1</td></tr>
+        </table>
+      </div>
+
+      <div id="pagination" class="cl-component-group">
+        <h3>Pagination</h3>
+        <p>현재 페이지는 선택 칩과 같은 처리.</p>
+        <div class="cl-canvas">
+          <div class="pg"><button class="pg-btn is-disabled" aria-label="이전"><i class="ph ph-caret-left"></i></button><button class="pg-btn is-active">1</button><button class="pg-btn is-hover">2</button><button class="pg-btn">3</button><span class="pg-btn">…</span><button class="pg-btn">8</button><button class="pg-btn" aria-label="다음"><i class="ph ph-caret-right"></i></button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Button</td><td class="col-value">32px, radius 8px, 13px 600</td></tr>
+        </table>
+      </div>
+
+      <div id="nav-menu" class="cl-component-group">
+        <h3>GNB</h3>
+        <p>56px 헤더. 메뉴는 15px / 700, 활성은 농도로만.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <nav class="gnb">
+            <span class="gnb-logo"><span class="cl-toc-mark"><i class="ph ph-chart-bar-horizontal"></i></span>여신모아</span>
+            <div class="gnb-items"><a href="#" class="gnb-item is-active">금리 비교</a><a href="#" class="gnb-item is-hover">갈아타기</a><a href="#" class="gnb-item">계산기</a><a href="#" class="gnb-item">내 대출</a></div>
+            <div class="input-wrap gnb-search"><i class="ph ph-magnifying-glass input-icon"></i><input class="input input--icon" placeholder="금융사, 상품 검색"></div>
+            <button class="btn btn--primary btn--sm">로그인</button>
+          </nav>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">56px, var(--surface1), hairline</td></tr>
+          <tr><td>Item</td><td class="col-value">15px 700, text3 / active text1</td></tr>
+        </table>
+      </div>
+
+      <div id="link" class="cl-component-group">
+        <h3>Link</h3>
+        <p>블루 글자는 #1B5BC4. 밑줄은 hover 에만.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">Inline</span><p class="t-label">자세한 조건은 <a href="#" class="link">상품설명서</a>에서 볼 수 있어요.</p></div>
+          <div class="cl-variant"><span class="cl-variant-label">Hover</span><a href="#" class="link is-hover">금리 산정 방식</a></div>
+          <div class="cl-variant"><span class="cl-variant-label">Focus</span><a href="#" class="link is-focused">약관 보기</a></div>
+          <div class="cl-variant"><span class="cl-variant-label">Visited</span><a href="#" class="link is-visited">본 상품</a></div>
+          <div class="cl-variant"><span class="cl-variant-label">More</span><a href="#" class="link link--more">전체 12곳 보기<i class="ph ph-caret-right"></i></a></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Color</td><td class="col-value">#1B5BC4 (6.4:1), visited #1A4A9C</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section id="cat-feedback" class="cl-category-panel">
+      <div id="alert" class="cl-component-group">
+        <h3>Alert</h3>
+        <p>화면 안 고정 안내. 정보는 회색 약한 면.</p>
+        <div class="cl-canvas cl-canvas--col" style="gap:8px">
+          <div class="alert alert--info"><i class="ph ph-info"></i><div class="alert-body"><div class="alert-title">조회해도 신용점수는 그대로예요</div>여러 곳을 한 번에 조회해도 신용평가에 반영되지 않아요.</div></div>
+          <div class="alert alert--success"><i class="ph ph-check-circle"></i><div class="alert-body"><div class="alert-title">3곳에서 승인됐어요</div>결과는 7일 동안 유지돼요.</div></div>
+          <div class="alert alert--warning"><i class="ph ph-hourglass-medium"></i><div class="alert-body"><div class="alert-title">심사 중인 상품이 있어요</div>영업일 1~2일 안에 알려드릴게요.</div></div>
+          <div class="alert alert--error"><i class="ph ph-warning-circle"></i><div class="alert-body"><div class="alert-title">연체하면 불이익이 있어요</div>상환일이 지나면 연체이자가 붙고 신용점수가 내려갈 수 있어요.</div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Padding / radius</td><td class="col-value">12px 16px / 12px</td></tr>
+          <tr><td>Info / status</td><td class="col-value">var(--fill-weak) / var(--*-bg) + var(--*-fg)</td></tr>
+        </table>
+      </div>
+
+      <div id="toast" class="cl-component-group">
+        <h3>Toast</h3>
+        <p>잉크 바탕, 12px 모서리, 3초. 상태는 아이콘 색으로만.</p>
+        <div class="cl-canvas cl-canvas--col" style="gap:8px">
+          <div class="toast"><i class="ph ph-check-circle toast-ok"></i>비교함에 담았어요 (3/5)<span class="toast-action">비교하기</span></div>
+          <div class="toast"><i class="ph ph-warning toast-warn"></i>비교함은 5개까지 담을 수 있어요</div>
+          <div class="toast"><i class="ph ph-x-circle toast-err"></i>조회하지 못했어요<span class="toast-action">다시 조회</span></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Container</td><td class="col-value">48px, var(--inverse), radius 12px, var(--shadow-3)</td></tr>
+          <tr><td>Action</td><td class="col-value">#8FBDFC 700 (잉크 바탕 대비 8.6:1)</td></tr>
+        </table>
+      </div>
+
+      <div id="progress" class="cl-component-group">
+        <h3>Progress</h3>
+        <p>4px 바, 둥근 끝.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">조회 9/12</span><div class="pb"><div class="pb-fill" style="width:75%"></div></div><div class="pb-meta"><span>9곳 완료</span><span>75%</span></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">Indeterminate</span><div class="pb pb--indeterminate"><div class="pb-fill"></div></div><div class="pb-meta"><span>금융사에 묻는 중</span><span>약 10초</span></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">Ring · 상환율</span><div class="ring-wrap"><svg class="ring" width="64" height="64" viewBox="0 0 64 64"><circle class="ring-track" cx="32" cy="32" r="26"/><circle class="ring-value" cx="32" cy="32" r="26" stroke-dasharray="163.4" stroke-dashoffset="60.5"/></svg><span class="ring-label">63%</span></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">4px pill, track var(--surface3), fill var(--accent)</td></tr>
+          <tr><td>Ring</td><td class="col-value">64px, stroke 6, linecap round</td></tr>
+        </table>
+      </div>
+
+      <div id="spinner" class="cl-component-group">
+        <h3>Spinner</h3>
+        <p>버튼 안, 짧은 대기.</p>
+        <div class="cl-canvas">
+          <div class="cl-variant"><span class="cl-variant-label">14</span><div class="spin spin--sm"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">20</span><div class="spin"></div></div>
+          <div class="cl-variant"><span class="cl-variant-label">28</span><div class="spin spin--lg"></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Track / head</td><td class="col-value">var(--surface3) / var(--accent), 0.8s linear</td></tr>
+        </table>
+      </div>
+
+      <div id="empty-state" class="cl-component-group">
+        <h3>Empty State</h3>
+        <p>무엇이 없는지 한 줄 + 할 일 버튼 하나.</p>
+        <div class="cl-canvas">
+          <div class="empty"><i class="ph ph-funnel"></i><div class="empty-title">조건에 맞는 상품이 없어요</div><div class="t-caption">금리 상한을 연 7%로 올리면 9개를 더 볼 수 있어요</div><button class="btn btn--outline btn--sm">조건 넓히기</button></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Icon / title</td><td class="col-value">24px text4 / 15px 600 text2</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- OVERLAYS -->
+    <section id="cat-overlays" class="cl-category-panel">
+      <div id="modal" class="cl-component-group">
+        <h3>Modal · Bottom Sheet</h3>
+        <p>버튼은 오른쪽 정렬. 모바일에서는 우측 패널이 바텀시트가 됩니다.</p>
+        <div class="cl-canvas cl-canvas--col">
+          <div class="modal-stage"><div class="scrim"></div><div class="modal">
+            <div class="modal-title">12곳에 한 번에 조회할까요?</div>
+            <p class="modal-desc">신용점수는 그대로예요. 30초쯤 걸려요.</p>
+            <div class="modal-foot"><button class="btn btn--outline">나중에</button><button class="btn btn--primary">조회하기</button></div>
+          </div></div>
+          <div class="modal-stage modal-stage--sheet"><div class="scrim"></div><div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-title">정렬</div>
+            <div class="list-item is-selected">낮은 금리순<i class="ph ph-check"></i></div>
+            <div class="list-item">높은 한도순</div>
+            <div class="list-item">금리 인하 폭순</div>
+          </div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Modal</td><td class="col-value">400px, radius 16px, padding 24px, var(--shadow-3)</td></tr>
+          <tr><td>Scrim</td><td class="col-value">rgba(27,30,34,.40)</td></tr>
+        </table>
+      </div>
+
+      <div id="popover" class="cl-component-group">
+        <h3>Popover · Coach Mark</h3>
+        <p>용어 풀이는 흰 팝오버, 새 기능 안내는 블루 코치마크(한 번만).</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="popover"><div class="popover-title">DSR (총부채원리금상환비율)</div><div class="popover-desc">1년 동안 갚을 모든 대출 원리금이 연소득에서 차지하는 비율이에요.</div><a href="#" class="link link--more">더 알아보기<i class="ph ph-caret-right"></i></a></div>
+          <div class="coach"><b>금리 옆 ▼ 를 눌러 보세요</b>지난주보다 얼마나 내렸는지 금융사별로 볼 수 있어요.</div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Popover</td><td class="col-value">280px, radius 12px, var(--shadow-2), padding 16px</td></tr>
+          <tr><td>Coach</td><td class="col-value">var(--accent) + white, radius 12px, max 280px</td></tr>
+        </table>
+      </div>
+
+      <div id="tooltip" class="cl-component-group">
+        <h3>Tooltip</h3>
+        <p>잉크 바탕, 8px 모서리.</p>
+        <div class="cl-canvas">
+          <div class="tt-stage">
+            <div class="tt-cell"><span class="tooltip tooltip--top">찜하기</span><button class="icon-btn icon-btn--outline" aria-label="찜"><i class="ph ph-heart"></i></button></div>
+            <div class="tt-cell"><span class="tooltip tooltip--right">공유</span><button class="icon-btn icon-btn--outline" aria-label="공유"><i class="ph ph-share-network"></i></button></div>
+            <div class="tt-cell"><span class="tooltip tooltip--bottom">알림 설정</span><button class="icon-btn icon-btn--outline" aria-label="알림"><i class="ph ph-bell"></i></button></div>
+            <div class="tt-cell"><span class="tooltip tooltip--left">계산기</span><button class="icon-btn icon-btn--outline" aria-label="계산기"><i class="ph ph-calculator"></i></button></div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Container</td><td class="col-value">var(--inverse), padding 8px 12px, radius 8px, 13px 500</td></tr>
+        </table>
+      </div>
+
+      <div id="accordion" class="cl-component-group">
+        <h3>Accordion</h3>
+        <p>자주 묻는 질문. 한 판 안에 행으로.</p>
+        <div class="cl-canvas" style="padding:0;box-shadow:none;background:transparent">
+          <div class="acc">
+            <div class="acc-item is-open"><button class="acc-head">중도상환수수료가 있나요?<i class="ph ph-caret-down"></i></button><div class="acc-body">3년 안에 갚으면 갚는 금액의 0.7%가 붙고, 3년이 지나면 없어요.</div></div>
+            <div class="acc-item"><button class="acc-head is-hover">금리는 언제 확정되나요?<i class="ph ph-caret-down"></i></button></div>
+            <div class="acc-item"><button class="acc-head is-focused">입금까지 얼마나 걸려요?<i class="ph ph-caret-down"></i></button></div>
+            <div class="acc-item is-disabled"><button class="acc-head">추가 서류 (해당 없음)<i class="ph ph-caret-down"></i></button></div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Row</td><td class="col-value">48px, 15px 600, divider 1px</td></tr>
+          <tr><td>Motion</td><td class="col-value">caret 180deg, 200ms</td></tr>
+        </table>
+      </div>
+    </section>
+   </div>
+  </main>
+</div>
+<script>
+function switchCategory(cat) {
+  document.querySelectorAll('.cl-category-panel').forEach(p => p.classList.toggle('active', p.id === 'cat-' + cat));
+  document.querySelectorAll('.cl-toc-category').forEach(h => h.classList.toggle('active', h.dataset.cat === cat));
+  document.querySelector('.cl-main').scrollTop = 0;
+  document.querySelectorAll('.cl-toc-sub').forEach(a => a.classList.remove('active'));
+}
+document.querySelectorAll('.cl-toc-category').forEach(h => h.addEventListener('click', () => switchCategory(h.dataset.cat)));
+document.querySelectorAll('.cl-toc-sub').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault(); switchCategory(a.dataset.cat);
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: 'smooth' }));
+}));
+const mainEl = document.querySelector('.cl-main');
+mainEl.addEventListener('scroll', () => {
+  let id = null;
+  document.querySelectorAll('.cl-category-panel.active .cl-component-group').forEach(g => { if (g.offsetTop - 120 <= mainEl.scrollTop) id = g.id; });
+  document.querySelectorAll('.cl-toc-sub').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+}, { passive: true });
+document.querySelectorAll('a').forEach(a => { if (!a.closest('.cl-toc')) a.addEventListener('click', e => e.preventDefault()); });
+</script>
+</body>
+</html>
