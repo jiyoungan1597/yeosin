@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여신모아 v3 모바일 화면</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-300: #CDD2D8; --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
+  --b-300: #8FBDFC; --b-500: #3182F6; --b-600: #1F6FE5; --b-700: #1B5BC4;
+  --background: var(--n-50); --bg: var(--background);
+  --surface1: var(--n-0); --surface2: var(--n-100); --surface3: var(--n-200);
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.05); --hairline-half: rgba(27,30,34,0.12);
+  --text1: var(--n-900); --text2: var(--n-700); --text3: var(--n-600); --text4: var(--n-500);
+  --accent: var(--b-500); --accent-hover: var(--b-600); --accent-pressed: var(--b-700); --accent-text: var(--b-700);
+  --accent-subtle: rgba(49,130,246,0.09); --accent-subtle-hover: rgba(49,130,246,0.16); --on-accent: var(--n-0);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --pressed: rgba(27,30,34,0.08);
+  --neutral-fill: var(--n-800); --inverse: var(--n-900); --on-inverse: var(--n-0);
+  --success: #1E9E63; --success-bg: #E8F6EF; --success-fg: #157A4B;
+  --warning: #E57A00; --warning-bg: #FFF3E0; --warning-fg: #9A5200;
+  --error: #D8343F; --error-bg: #FFF0F1; --error-fg: #B0242E;
+  --focus-ring: 0 0 0 3px rgba(49,130,246,0.09);
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --numeral: 28px; --heading: 20px; --subheading: 17px; --body: 15px; --body-sm: 14px; --label: 13px; --caption: 12px; --micro: 11px;
+  --space-2xs: 2px; --space-xs: 4px; --space-sm: 8px; --space-ms: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 32px; --space-2xl: 40px;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px; --radius-container: 16px; --radius-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(20,24,40,0.06);
+  --shadow-3: 0 12px 32px rgba(20,24,40,0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --touch-min: 44px; --appbar-h: 52px; --tabbar-h: 56px;
+}
+body { font-family: var(--font-body); font-size: var(--body); font-weight: 500; line-height: 1.45; background: var(--surface3); color: var(--text1); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; padding: var(--space-xl) var(--space-xl) 96px; }
+button, input, textarea { font-family: inherit; color: inherit; }
+button { border: 0; background: transparent; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+/* 시연용 머리말과 휴대폰 틀 (실제 화면 아님) */
+.stage-head { max-width: 1200px; margin: 0 auto var(--space-lg); display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-md); }
+.stage-head h1 { font-size: var(--heading); font-weight: 700; letter-spacing: -0.01em; }
+.stage-head p { font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.switch { display: none; }
+.stage { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-lg); max-width: 1200px; margin: 0 auto; }
+.phone-wrap { display: flex; flex-direction: column; gap: var(--space-sm); }
+.phone-label { font-size: var(--label); font-weight: 600; color: var(--text3); display: flex; justify-content: space-between; }
+.phone-label b { color: var(--text1); font-weight: 700; }
+.phone { width: 375px; height: 780px; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-radius: var(--radius-container); box-shadow: var(--shadow-3), inset 0 0 0 1px var(--border); display: flex; flex-direction: column; scrollbar-width: none; transition: box-shadow 200ms var(--ease); }
+.phone::-webkit-scrollbar { display: none; }
+.phone.is-flash { box-shadow: var(--shadow-3), inset 0 0 0 2px var(--accent); }
+
+/* 앱바 */
+.appbar { position: sticky; top: 0; z-index: 10; height: var(--appbar-h); flex-shrink: 0; display: flex; align-items: center; gap: var(--space-xs); padding: 0 var(--space-sm); background: var(--surface1); box-shadow: inset 0 -1px 0 var(--border); }
+.appbar-title { flex: 1; font-size: var(--subheading); font-weight: 700; padding-left: var(--space-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand { display: flex; align-items: center; gap: 6px; }
+.mark { width: 28px; height: 28px; border-radius: var(--radius-control); background: var(--accent); color: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 16px; }
+.ib { position: relative; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text2); }
+.ib::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+.ib:active { background: var(--pressed); }
+.ib .dot { position: absolute; top: 5px; right: 5px; width: 6px; height: 6px; border-radius: 50%; background: var(--error); box-shadow: 0 0 0 2px var(--surface1); }
+
+/* 본문 */
+.content { flex: 1; padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+.sec-title { font-size: var(--body); font-weight: 700; margin: var(--space-md) 0 0; display: flex; align-items: center; justify-content: space-between; }
+.sec-title small { font-size: var(--caption); font-weight: 500; color: var(--text3); }
+.card { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-sm); }
+.cap { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.num { font-size: var(--numeral); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.num small { font-size: var(--body); font-weight: 600; color: var(--text3); letter-spacing: 0; }
+.kv { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-ms); min-height: 32px; padding: 6px 0; font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; box-shadow: inset 0 -1px 0 var(--divider); }
+.kv:last-child { box-shadow: none; }
+.kv b { color: var(--text1); font-weight: 700; text-align: right; }
+.pb { height: 4px; border-radius: var(--radius-pill); background: var(--surface3); overflow: hidden; position: relative; }
+.pb i { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
+.pb .ghost { position: absolute; top: 0; height: 100%; background: var(--accent-subtle-hover); }
+.badge { display: inline-flex; align-items: center; height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: var(--caption); font-weight: 600; white-space: nowrap; }
+.badge--n { background: var(--fill-weak); color: var(--text3); }
+.badge--ok { background: var(--success-bg); color: var(--success-fg); }
+.badge--wait { background: var(--warning-bg); color: var(--warning-fg); }
+.badge--brand { background: var(--accent-subtle); color: var(--accent-text); }
+.badges { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--surface2); box-shadow: inset 0 0 0 1px var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: var(--caption); font-weight: 700; color: var(--text2); flex-shrink: 0; }
+.alert { display: flex; gap: 10px; align-items: flex-start; padding: var(--space-ms) var(--space-md); border-radius: var(--radius-component); background: var(--fill-weak); font-size: var(--label); font-weight: 500; line-height: 20px; }
+.alert i { font-size: 20px; color: var(--text3); flex-shrink: 0; }
+.alert b { font-weight: 700; }
+.alert--warn { background: var(--warning-bg); color: var(--warning-fg); }
+.alert--warn i { color: var(--warning); }
+.link { color: var(--accent-text); font-weight: 600; }
+
+/* 지표 2x2 */
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+.metric { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: var(--space-ms); display: flex; flex-direction: column; gap: 2px; }
+
+/* 칩 한 줄 가로 스크롤 */
+.chips { display: flex; gap: var(--space-xs); overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--space-md) * -1); padding: 0 var(--space-md); }
+.chips::-webkit-scrollbar { display: none; }
+.chip { height: 32px; flex-shrink: 0; padding: 0 10px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.chip i { font-size: 14px; }
+.chip.on { background: var(--surface1); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half), var(--shadow-1); }
+.chip:active { background: var(--pressed); }
+.list-head { display: flex; align-items: center; justify-content: space-between; font-size: var(--label); font-weight: 600; color: var(--text3); padding: var(--space-xs) 0; }
+.list-head b { color: var(--text1); }
+.sort { display: inline-flex; align-items: center; gap: 2px; height: 32px; padding: 0 6px; border-radius: var(--radius-control); color: var(--text2); }
+
+/* 카드 행 (SKILL.md 2.8) */
+.crd { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 14px var(--space-md); min-height: 72px; display: flex; flex-direction: column; gap: var(--space-sm); text-align: left; width: 100%; cursor: pointer; transition: background 200ms var(--ease); }
+.crd:active { background: var(--pressed); }
+.crd-top { display: flex; align-items: center; gap: var(--space-sm); }
+.crd-name { flex: 1; min-width: 0; font-size: var(--body-sm); font-weight: 600; line-height: 20px; }
+.crd-name small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crd-num { font-size: var(--subheading); font-weight: 700; text-align: right; line-height: 1.3; }
+.crd-num small { display: block; font-size: var(--micro); font-weight: 500; color: var(--text3); line-height: 16px; }
+.crd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-ms); font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.crd-meta b { font-weight: 600; color: var(--text1); margin-left: 2px; }
+.crd-meta .badge { margin-left: auto; }
+.crd.is-done .crd-num { color: var(--text3); }
+
+/* 상세 */
+.hero { background: var(--surface1); margin: calc(var(--space-md) * -1) calc(var(--space-md) * -1) 0; padding: var(--space-md); box-shadow: inset 0 -1px 0 var(--border); display: flex; flex-direction: column; gap: var(--space-sm); }
+.hero h2 { font-size: var(--heading); font-weight: 700; letter-spacing: -0.01em; line-height: 1.35; }
+.raise { display: flex; align-items: baseline; justify-content: space-between; }
+.raise-rate { font-size: var(--subheading); font-weight: 700; }
+.file { display: flex; align-items: center; gap: var(--space-ms); min-height: 56px; padding: var(--space-sm) 0; box-shadow: inset 0 -1px 0 var(--divider); }
+.file:last-child { box-shadow: none; }
+.file > i { width: 36px; height: 36px; border-radius: var(--radius-control); background: var(--surface2); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; color: var(--text2); flex-shrink: 0; }
+.file div { flex: 1; font-size: var(--body-sm); font-weight: 600; line-height: 20px; }
+.file small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.mini { width: 100%; border-collapse: collapse; font-size: var(--label); font-weight: 600; }
+.mini th { text-align: left; font-size: var(--caption); font-weight: 600; color: var(--text3); background: var(--surface2); padding: 6px 10px; }
+.mini th:first-child { border-radius: 8px 0 0 8px; } .mini th:last-child { border-radius: 0 8px 8px 0; }
+.mini td { height: 44px; padding: 0 10px; border-bottom: 1px solid var(--divider); }
+.mini tr:last-child td { border-bottom: 0; }
+.mini .r { text-align: right; }
+.mini .me td { background: var(--accent-subtle); }
+
+/* 입력 */
+.field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.field-label { font-size: var(--label); font-weight: 600; color: var(--text2); }
+.input-wrap { position: relative; }
+.input { width: 100%; height: 48px; border: 0; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible); padding: 0 52px 0 12px; text-align: right; font-size: 16px; font-weight: 600; color: var(--text1); outline: none; transition: box-shadow 200ms var(--ease); }
+.input:focus, .input.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent), var(--focus-ring); }
+.input.is-error { box-shadow: inset 0 0 0 1.5px var(--error); }
+.input-suffix { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; font-weight: 600; color: var(--text3); }
+.help { font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.help.is-error { color: var(--error-fg); }
+.quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-sm); }
+.quick button { height: 44px; border-radius: var(--radius-control); font-size: var(--label); font-weight: 600; color: var(--text2); box-shadow: inset 0 0 0 1px var(--border-visible); background: var(--surface1); }
+.quick button:active { background: var(--pressed); }
+.quick button.on { background: var(--accent-subtle); color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent); }
+.textarea { width: 100%; min-height: 96px; border: 0; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible); padding: 10px 12px; font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--text1); outline: none; resize: vertical; }
+.textarea::placeholder { color: var(--text4); }
+.agree { display: flex; gap: var(--space-ms); align-items: flex-start; min-height: 44px; padding: var(--space-ms); border-radius: var(--radius-component); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border); font-size: var(--label); font-weight: 600; line-height: 20px; cursor: pointer; }
+.cb { position: relative; flex-shrink: 0; width: 20px; height: 20px; border-radius: var(--radius-element); box-shadow: inset 0 0 0 1.5px var(--border-visible); background: var(--surface1); }
+.agree.on .cb { background: var(--accent); box-shadow: none; }
+.agree.on .cb::after { content: ''; position: absolute; left: 5px; top: 5px; width: 10px; height: 5px; border-left: 2px solid var(--on-accent); border-bottom: 2px solid var(--on-accent); transform: rotate(-45deg); }
+.agree small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; margin-top: 2px; }
+
+/* 버튼 */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; border-radius: var(--radius-control); font-size: var(--body-sm); font-weight: 600; line-height: 20px; white-space: nowrap; transition: background 200ms var(--ease); }
+.btn--lg { height: 48px; font-size: 16px; }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:active { background: var(--accent-pressed); }
+.btn--primary:disabled { background: var(--surface3); color: var(--text4); cursor: not-allowed; }
+.btn--outline { color: var(--text1); box-shadow: inset 0 0 0 1px var(--border-visible); background: var(--surface1); }
+.btn--outline:active { background: var(--pressed); }
+.btn--weak { background: var(--accent-subtle); color: var(--accent-text); }
+
+/* 하단 탭바, 하단 버튼 바 (sticky: 휴대폰 틀 안과 실제 화면 모두에서 아래에 붙는다) */
+.tabbar { position: sticky; bottom: 0; z-index: 10; flex-shrink: 0; display: flex; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.tabbar a { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--micro); font-weight: 600; line-height: 16px; color: var(--text4); }
+.tabbar a i { font-size: 24px; }
+.tabbar a.on { color: var(--text1); }
+.tabbar a:active { background: var(--pressed); }
+.tabbar .dot { position: absolute; top: 8px; left: calc(50% + 8px); width: 6px; height: 6px; border-radius: 50%; background: var(--error); box-shadow: 0 0 0 2px var(--surface1); }
+.ctabar { position: sticky; bottom: 0; z-index: 10; flex-shrink: 0; display: flex; gap: var(--space-sm); padding: var(--space-ms) var(--space-md) calc(var(--space-ms) + env(safe-area-inset-bottom)); background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.ctabar .btn--outline { flex: 1; }
+.ctabar .btn--primary { flex: 2; }
+
+/* 토스트 */
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 16px); opacity: 0; pointer-events: none; z-index: 100; display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border-radius: var(--radius-component); background: var(--inverse); color: var(--on-inverse); font-size: var(--body-sm); font-weight: 600; box-shadow: var(--shadow-3); white-space: nowrap; transition: opacity 240ms var(--ease), transform 240ms var(--ease); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast i { color: #5FD49A; font-size: 18px; }
+
+.view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 90; }
+.view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: var(--label); font-weight: 600; color: var(--text3); }
+.view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+
+@media (hover: hover) {
+  .crd:hover, .ib:hover, .chip:hover { background: var(--hover); }
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--outline:hover { background: var(--hover); }
+}
+
+/* tablet */
+@media (max-width: 1023px) {
+  body { padding: var(--space-lg) var(--space-lg) 96px; }
+  .stage-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* mobile: 휴대폰 틀을 없애고 실제 화면처럼 한 장씩 보여 준다 */
+@media (max-width: 767px) {
+  body { padding: 0; background: var(--bg); }
+  .stage-head { display: none; }
+  .switch { display: flex; gap: 2px; padding: 3px; margin: var(--space-sm) var(--space-md); background: var(--fill-weak); border-radius: var(--radius-control); }
+  .switch button { flex: 1; height: 36px; border-radius: var(--radius-chip); font-size: var(--label); font-weight: 600; color: var(--text3); }
+  .switch button.on { background: var(--surface1); color: var(--text1); box-shadow: var(--shadow-1); }
+  .stage { display: block; }
+  .phone-wrap { display: none; }
+  .phone-wrap.is-active { display: block; }
+  .phone-label { display: none; }
+  .phone { width: 100%; height: auto; min-height: calc(100vh - 52px); overflow: visible; border-radius: 0; box-shadow: none; }
+  .phone.is-flash { box-shadow: none; }
+  .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 12px); }
+  .view-bar { position: static; transform: none; margin: var(--space-lg) auto; width: max-content; max-width: calc(100% - 16px); overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="stage-head">
+  <div><h1>여신모아 v3 · 모바일 견본</h1><p>기준 폭 375px · 대출 물건 목록 → 물건 상세 → 참여 의향 입력. 카드와 버튼을 누르면 다음 화면으로 이동합니다.</p></div>
+  <span class="badge badge--brand">가상 데이터</span>
+</div>
+
+<!-- 모바일에서만 보이는 화면 전환 (시연용) -->
+<div class="switch" role="tablist">
+  <button class="on" data-go="list">물건 목록</button>
+  <button data-go="detail">물건 상세</button>
+  <button data-go="intent">참여 의향</button>
+</div>
+
+<div class="stage">
+
+  <!-- 1. 대출 물건 목록 -->
+  <div class="phone-wrap is-active" data-screen="list">
+    <div class="phone-label"><b>01 · 대출 물건 목록</b><span>탭바 화면</span></div>
+    <div class="phone">
+      <header class="appbar">
+        <span class="appbar-title brand"><span class="mark"><i class="ph ph-buildings"></i></span>여신모아</span>
+        <button class="ib" aria-label="검색"><i class="ph ph-magnifying-glass"></i></button>
+        <button class="ib" aria-label="알림"><i class="ph ph-bell"></i><span class="dot"></span></button>
+      </header>
+      <main class="content">
+        <div class="alert"><i class="ph ph-map-pin"></i><span><b>서울 영등포구</b> 인근에 새 물건 2건이 올라왔어요. <a href="#" class="link">보기</a></span></div>
+        <div class="metrics">
+          <div class="metric"><span class="cap">모집 중 물건</span><span class="num">12<small>건</small></span><span class="cap">이번 주 신규 3건</span></div>
+          <div class="metric"><span class="cap">우리 기관 잔여 한도</span><span class="num">150<small>억</small></span><span class="cap">한도 200억 중</span></div>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip on">전체 지역</span><span class="chip">내 지역</span><span class="chip">100억 이상</span><span class="chip">금리 6% 이상</span><span class="chip">오피스</span><span class="chip">물류</span><span class="chip">만기 일시</span><span class="chip"><i class="ph ph-sliders-horizontal"></i>필터</span>
+        </div>
+        <div class="list-head"><span>물건 <b>12</b>건</span><button class="sort">마감 임박순<i class="ph ph-caret-down"></i></button></div>
+
+        <button class="crd" data-go="detail">
+          <div class="crd-top"><span class="avatar">여</span><div class="crd-name">여의도 오피스 빌딩 담보<small>서울 영등포구 · 한빛자산운용</small></div><div class="crd-num">72%<small>모집률</small></div></div>
+          <div class="pb"><i style="width:72%"></i></div>
+          <div class="crd-meta"><span>총액<b>500억</b></span><span>금리<b>연 6.0%</b></span><span>기간<b>3년</b></span><span class="badge badge--n">D-12</span></div>
+        </button>
+        <button class="crd" data-go="detail">
+          <div class="crd-top"><span class="avatar">판</span><div class="crd-name">판교 데이터센터 담보<small>경기 성남시 분당구 · 누리대출주선</small></div><div class="crd-num">90%<small>모집률</small></div></div>
+          <div class="pb"><i style="width:90%"></i></div>
+          <div class="crd-meta"><span>총액<b>300억</b></span><span>금리<b>연 5.8%</b></span><span>기간<b>4년</b></span><span class="badge badge--wait">마감 D-2</span></div>
+        </button>
+        <button class="crd" data-go="detail">
+          <div class="crd-top"><span class="avatar">해</span><div class="crd-name">해운대 물류센터 담보<small>부산 해운대구 · 바다대출주선</small></div><div class="crd-num">35%<small>모집률</small></div></div>
+          <div class="pb"><i style="width:35%"></i></div>
+          <div class="crd-meta"><span>총액<b>320억</b></span><span>금리<b>연 6.4%</b></span><span>기간<b>2년</b></span><span class="badge badge--n">D-20</span></div>
+        </button>
+        <button class="crd is-done" data-go="detail">
+          <div class="crd-top"><span class="avatar">청</span><div class="crd-name">청주 산업단지 공장 담보<small>충북 청주시 흥덕구 · 한빛자산운용</small></div><div class="crd-num">100%<small>모집률</small></div></div>
+          <div class="pb"><i style="width:100%;background:var(--success)"></i></div>
+          <div class="crd-meta"><span>총액<b>180억</b></span><span>금리<b>연 6.8%</b></span><span>기간<b>3년</b></span><span class="badge badge--ok">모집 완료</span></div>
+        </button>
+      </main>
+      <nav class="tabbar" aria-label="하단 메뉴">
+        <a href="#" class="on"><i class="ph ph-buildings"></i>물건</a>
+        <a href="#"><i class="ph ph-hand-coins"></i>내 참여</a>
+        <a href="#"><i class="ph ph-map-pin"></i>지역 알림<span class="dot"></span></a>
+        <a href="#"><i class="ph ph-user"></i>내 정보</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 2. 물건 상세 -->
+  <div class="phone-wrap" data-screen="detail">
+    <div class="phone-label"><b>02 · 물건 상세</b><span>하단 버튼 바 화면</span></div>
+    <div class="phone">
+      <header class="appbar">
+        <button class="ib" aria-label="뒤로" data-go="list"><i class="ph ph-caret-left"></i></button>
+        <span class="appbar-title">물건 상세</span>
+        <button class="ib" aria-label="공유"><i class="ph ph-share-network"></i></button>
+        <button class="ib" aria-label="관심 물건"><i class="ph ph-bookmark-simple"></i></button>
+      </header>
+      <main class="content">
+        <div class="hero">
+          <div class="badges"><span class="badge badge--brand">모집 중</span><span class="badge badge--n">서울 영등포구</span><span class="badge badge--n">오피스</span></div>
+          <h2>여의도 오피스 빌딩 담보대출</h2>
+          <span class="cap">한빛자산운용 등록 · 2026.12.08 · 물건번호 LM-2026-0412</span>
+        </div>
+
+        <div class="sec-title">모집 현황<small>2026.12.15 09:00 기준</small></div>
+        <div class="card">
+          <div class="raise"><span class="num">360<small>억 / 500억</small></span><span class="raise-rate">72%</span></div>
+          <div class="pb"><i style="width:72%"></i></div>
+          <div class="crd-meta"><span>참여 기관<b>7곳</b></span><span>남은 금액<b>140억</b></span><span>마감<b>12.27 (D-12)</b></span></div>
+        </div>
+
+        <div class="sec-title">대출 조건</div>
+        <div class="card" style="gap:0;padding-top:6px;padding-bottom:6px">
+          <div class="kv"><span>필요 대출 총액</span><b>500억원</b></div>
+          <div class="kv"><span>예상 금리</span><b>연 6.0%</b></div>
+          <div class="kv"><span>기간</span><b>3년</b></div>
+          <div class="kv"><span>상환 방식</span><b>만기 일시</b></div>
+          <div class="kv"><span>상환 재원</span><b>임대 운영 수익</b></div>
+          <div class="kv"><span>담보 감정가 · LTV</span><b>910억 · 55%</b></div>
+        </div>
+
+        <div class="sec-title">차주 정보</div>
+        <div class="card" style="gap:0;padding-top:6px;padding-bottom:6px">
+          <div class="kv"><span>차주</span><b>(주)여의도프라퍼티</b></div>
+          <div class="kv"><span>업종 · 설립</span><b>부동산 임대 · 2019년</b></div>
+          <div class="kv"><span>임대율</span><b>94%</b></div>
+        </div>
+
+        <div class="sec-title">재무 자료 · IM</div>
+        <div class="card" style="gap:0;padding-top:4px;padding-bottom:4px">
+          <a href="#" class="file"><i class="ph ph-file-pdf"></i><div>투자설명자료 (IM)<small>PDF · 4.2MB · 열람 기록이 남아요</small></div><i class="ph ph-caret-right" style="width:auto;height:auto;background:none;font-size:16px;color:var(--text4)"></i></a>
+          <a href="#" class="file"><i class="ph ph-chart-line"></i><div>재무제표 2023~2025<small>PDF · 1.8MB</small></div><i class="ph ph-caret-right" style="width:auto;height:auto;background:none;font-size:16px;color:var(--text4)"></i></a>
+        </div>
+
+        <div class="sec-title">참여 기관<small>7곳 · 금액순</small></div>
+        <div class="card" style="padding:8px">
+          <table class="mini">
+            <thead><tr><th>기관</th><th>지역</th><th class="r">참여 의향</th></tr></thead>
+            <tbody>
+              <tr><td>마포신협</td><td>서울 마포구</td><td class="r">80억</td></tr>
+              <tr><td>영등포새마을금고</td><td>서울 영등포구</td><td class="r">70억</td></tr>
+              <tr><td>강서농협</td><td>서울 강서구</td><td class="r">60억</td></tr>
+              <tr><td>외 4곳</td><td></td><td class="r">150억</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap" style="margin-top:8px">참여 의향은 실제 약정이 아닙니다. 실사와 약정은 등록자와 별도로 진행합니다. 가상 데이터입니다.</p>
+      </main>
+      <div class="ctabar">
+        <button class="btn btn--outline btn--lg">IM 보기</button>
+        <button class="btn btn--primary btn--lg" data-go="intent">참여 의향 입력</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 참여 의향 입력 -->
+  <div class="phone-wrap" data-screen="intent">
+    <div class="phone-label"><b>03 · 참여 의향 입력</b><span>입력 화면</span></div>
+    <div class="phone">
+      <header class="appbar">
+        <button class="ib" aria-label="뒤로" data-go="detail"><i class="ph ph-caret-left"></i></button>
+        <span class="appbar-title">참여 의향 입력</span>
+      </header>
+      <main class="content">
+        <div class="card" style="flex-direction:row;align-items:center;gap:8px">
+          <span class="avatar">여</span>
+          <div class="crd-name">여의도 오피스 빌딩 담보<small>남은 모집 금액 140억 · 마감 D-12</small></div>
+        </div>
+
+        <div class="sec-title">우리 기관 한도</div>
+        <div class="card">
+          <div class="kv" style="padding-top:0"><span>소속 기관</span><b>서울영등포농협</b></div>
+          <div class="raise"><span class="num">150<small>억 남음</small></span><span class="cap">한도 200억 · 다른 물건 50억 참여 중</span></div>
+          <div class="pb"><i style="width:25%;background:var(--text3)"></i></div>
+        </div>
+
+        <div class="sec-title">참여 희망 금액</div>
+        <div class="field">
+          <div class="input-wrap"><input class="input is-focused" id="amt" value="50" inputmode="numeric" aria-label="참여 희망 금액"><span class="input-suffix">억원</span></div>
+          <span class="help" id="amt-help">잔여 한도 150억, 남은 모집 금액 140억 안에서 입력해 주세요</span>
+        </div>
+        <div class="quick">
+          <button data-v="10">10억</button><button data-v="30">30억</button><button data-v="50" class="on">50억</button><button data-v="100">100억</button>
+        </div>
+
+        <div class="card">
+          <span class="cap">참여하면 모집률이 이렇게 바뀌어요</span>
+          <div class="raise"><span class="num" id="after-amt">410<small>억 / 500억</small></span><span class="raise-rate" id="after-rate">82%</span></div>
+          <div class="pb"><i style="width:72%"></i><span class="ghost" id="after-bar" style="left:72%;width:10%"></span></div>
+          <span class="cap">현재 72% · 우리 기관 몫 <b id="after-share" style="color:var(--text1)">+10%p</b></span>
+        </div>
+
+        <div class="field" style="margin-top:8px">
+          <label class="field-label" for="memo">등록자에게 남길 말 (선택)</label>
+          <textarea class="textarea" id="memo" placeholder="예: 실사 일정과 담보 감정 평가서를 받아 보고 싶어요"></textarea>
+        </div>
+
+        <div class="agree on" id="agree" role="checkbox" aria-checked="true" tabindex="0">
+          <span class="cb"></span>
+          <span>참여 의향은 약정이 아님을 확인했어요<small>보낸 뒤에도 마감 전까지 금액을 바꾸거나 취소할 수 있어요</small></span>
+        </div>
+      </main>
+      <div class="ctabar">
+        <button class="btn btn--primary btn--lg" id="submit" style="flex:1">50억 참여 의향 보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ph ph-check-circle"></i>참여 의향을 보냈어요. 등록자에게 알림이 갔어요</div>
+
+<nav class="view-bar">
+  <a class="view-link" href="preview.html">Preview</a>
+  <a class="view-link" href="component-library.html">Components</a>
+  <a class="view-link" href="landing-page.html">Landing</a>
+  <a class="view-link" href="app-screen.html">App</a>
+  <a class="view-link on" href="mobile-screen.html">Mobile</a>
+</nav>
+
+<script>
+document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// 화면 이동: 모바일은 한 장씩 바꾸고, PC는 해당 휴대폰 틀을 보여 주며 테두리로 표시한다
+const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+function go(name) {
+  document.querySelectorAll('.switch button').forEach(b => b.classList.toggle('on', b.dataset.go === name));
+  document.querySelectorAll('.phone-wrap').forEach(w => w.classList.toggle('is-active', w.dataset.screen === name));
+  const target = document.querySelector('.phone-wrap[data-screen="' + name + '"]');
+  if (isMobile()) { window.scrollTo(0, 0); return; }
+  const phone = target.querySelector('.phone');
+  phone.scrollTop = 0;
+  target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  phone.classList.add('is-flash');
+  setTimeout(() => phone.classList.remove('is-flash'), 900);
+}
+document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => go(el.dataset.go)));
+
+// 참여 금액 → 예상 모집률 계산 (총액 500억, 현재 360억, 잔여 한도 150억, 남은 모집 140억)
+const TOTAL = 500, NOW = 360, LIMIT = 150, LEFT = TOTAL - NOW;
+const amt = document.getElementById('amt'), help = document.getElementById('amt-help'), submit = document.getElementById('submit');
+const agree = document.getElementById('agree');
+function update() {
+  const v = parseInt(amt.value.replace(/[^0-9]/g, ''), 10) || 0;
+  const max = Math.min(LIMIT, LEFT);
+  const bad = v <= 0 || v > max;
+  amt.classList.toggle('is-error', bad);
+  amt.classList.toggle('is-focused', !bad);
+  help.classList.toggle('is-error', bad);
+  help.textContent = v > max ? '최대 ' + max + '억까지 입력할 수 있어요 (남은 모집 금액 ' + LEFT + '억)' : '잔여 한도 150억, 남은 모집 금액 140억 안에서 입력해 주세요';
+  const after = NOW + Math.min(v, max);
+  document.getElementById('after-amt').innerHTML = after + '<small>억 / ' + TOTAL + '억</small>';
+  document.getElementById('after-rate').textContent = Math.round(after / TOTAL * 100) + '%';
+  document.getElementById('after-bar').style.width = (Math.min(v, max) / TOTAL * 100) + '%';
+  document.getElementById('after-share').textContent = '+' + Math.round(Math.min(v, max) / TOTAL * 100) + '%p';
+  document.querySelectorAll('.quick button').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+  submit.disabled = bad || !agree.classList.contains('on');
+  submit.textContent = bad ? '금액을 확인해 주세요' : v + '억 참여 의향 보내기';
+}
+amt.addEventListener('input', update);
+document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => { amt.value = b.dataset.v; update(); }));
+const toggleAgree = () => { agree.classList.toggle('on'); agree.setAttribute('aria-checked', agree.classList.contains('on')); update(); };
+agree.addEventListener('click', toggleAgree);
+agree.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleAgree(); } });
+submit.addEventListener('click', () => {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => { t.classList.remove('show'); go('list'); }, 1800);
+});
+</script>
+</body>
+</html>

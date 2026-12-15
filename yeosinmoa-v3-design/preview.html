@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>여신모아 v3 미리보기</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
@@ -106,6 +106,35 @@ button { font-family: inherit; border: 0; background: transparent; cursor: point
 .view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
 .view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text3); text-decoration: none; }
 .view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+
+/* ===== Responsive (SKILL.md 2.7) ===== */
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--outline:hover { background: var(--hover); }
+  .tbl tbody tr:hover td { background: var(--hover); }
+}
+/* tablet: 4열 → 2열 */
+@media (max-width: 1023px) {
+  body { padding: 24px 24px 96px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* mobile: 1열, 여백 16px */
+@media (max-width: 767px) {
+  body { padding: 16px 16px 24px; }
+  .head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .bento { grid-template-columns: minmax(0, 1fr); gap: 8px; grid-auto-rows: auto; }
+  .w { min-width: 0; overflow-x: auto; }
+  .w--2, .w--r2 { grid-column: auto; grid-row: auto; }
+  .w { min-height: 160px; }
+  .w-label { flex-wrap: wrap; gap: 8px; }
+  .tbl th:nth-child(5), .tbl td:nth-child(5), .tbl th:nth-child(6), .tbl td:nth-child(6) { display: none; }   /* 6열 → 4열 */
+  .tbl th, .tbl td { padding-left: 8px; padding-right: 8px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chip { height: 32px; flex-shrink: 0; }
+  .btn { height: 48px; }
+  .sw-row { min-height: 44px; }
+  .view-bar { position: static; transform: none; margin: 24px auto 0; width: max-content; max-width: 100%; overflow-x: auto; }
+}
 </style>
 </head>
 <body>
@@ -198,6 +227,7 @@ button { font-family: inherit; border: 0; background: transparent; cursor: point
   <a class="view-link" href="component-library.html">Components</a>
   <a class="view-link" href="landing-page.html">Landing</a>
   <a class="view-link" href="app-screen.html">App</a>
+  <a class="view-link" href="mobile-screen.html">Mobile</a>
 </nav>
 <script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
 </body>

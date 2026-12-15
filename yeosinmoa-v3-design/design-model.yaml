@@ -13,7 +13,7 @@ reference_source:
   borrowed_by_user_decision: ["브랜드 블루 500 = #3182F6 (사용자 요청). 참고 가이드는 색 값을 토스 브랜드 자산으로 분류하므로 출시 전 법무·브랜드 검토 권장"]
 primary_mode: "light"
 modes: ["light"]          # 다크 모드 제외 (사용자 결정 2026-12-09). adaptive 층은 이름 체계만 유지.
-brand_domain: "여신(대출) 상품 금리 비교, 모아보기. 웹(PC) 우선"   # ASSUMPTION (v0.1, v2 와 동일한 서비스 가정)
+brand_domain: "여신(대출) 상품 금리 비교, 모아보기. 모바일 우선 반응형 (PC 함께 지원)"   # 2026-12-15 변경: 웹(PC) 우선 → 모바일 우선 (프로젝트 CLAUDE.md, PRD 접근성 요구)
 audience: "대출 조건을 여러 곳 비교하는 30~50대 직장인, 개인사업자"   # ASSUMPTION: 고밀도 비교 화면에 맞춰 조정
 voice: ["정확하게", "짧게", "근거와 함께"]
 brand_type: "ui-rich"
@@ -203,10 +203,45 @@ components:
   badge:           { source: "derived-from-reference", height: "22px", padding: "0 6px", radius: "{radii.element}", font: "12px/600" }
   tooltip:         { source: "derived-from-reference", background: "{inverse}", color: "{on_inverse}", radius: "{radii.control}", font: "13px/500" }
   coach_mark:      { source: "derived-from-reference", background: "{accent}", color: "{on_accent}", radius: "{radii.component}" }
+  # 모바일 전용 (2026-12-15 추가, source: derived)
+  app_bar:         { source: "derived", height: "52px", background: "{surface1}", border: "inset 0 -1px 0 {border}", title: "17px/700", icon_button: "보이는 32px, 터치 44px" }
+  tab_bar:         { source: "derived", height: "56px + safe-area", background: "{surface1}", border: "inset 0 1px 0 {border}", item: "icon 24px + label 11px/600", active: "{text1}", inactive: "{text4}" }
+  bottom_cta_bar:  { source: "derived", background: "{surface1}", border: "inset 0 1px 0 {border}", padding: "12px 16px + safe-area", button: "button_primary lg, full width" }
+  card_row:        { source: "derived", background: "{surface1}", border: "{elevation.hairline}", radius: "{radii.component}", padding: "14px 16px", min_height: "72px", gap: "8px", primary_number: "17px/700 right tabular-nums", meta: "12px/500 {text3}", pressed: "{pressed}" }
+  bottom_sheet:    { source: "derived", background: "{surface1}", radius: "16px 16px 0 0", handle: "36x4 {surface3}", max_height: "85vh", padding: "8px 16px 16px + safe-area", scrim: "rgba(27,30,34,0.40)" }
+  summary_bar:     { source: "derived", height: "64px + safe-area", background: "{surface1}", border: "inset 0 1px 0 {border}", content: "요약 1줄 + 버튼 1개", note: "우측 패널의 접힌 상태" }
 
 layout:
+  # 2026-12-15 보강: 모바일 우선 반응형 (프로젝트 CLAUDE.md "모바일 우선", PRD 접근성 요구 반영)
+  approach: "mobile-first. 설계 기준 폭 375px, 넓어질수록 단을 늘린다. 토큰(색, 글꼴, 간격, 모서리)은 모든 구간 공통"
+  breakpoints:
+    mobile:  { range: "0-767px",    design_width: 375, min_width: 360, media: "(max-width: 767px)" }
+    tablet:  { range: "768-1023px", media: "(max-width: 1023px)" }
+    desktop: { range: "1024px+" }
   desktop: "GNB 56px / 메인 가변 / 우측 비교 패널 340px. 메인 최대 폭 1040px"
-  mobile: "한 열, 우측 패널은 하단 시트로 전환"
+  tablet: "GNB 56px 유지(메뉴는 아이콘 버튼으로 접음) / 한 열 / 우측 패널은 메인 아래로. 페이지 여백 24px"
+  mobile:
+    summary: "한 열, 우측 패널은 하단 시트로 전환"
+    page_padding: "16px"
+    card_gap: "8px"
+    section_gap: "24px"
+    app_bar: { height: "52px", background: "{surface1}", border: "inset 0 -1px 0 {border}", title: "17px/700", actions: "아이콘 버튼 최대 2개" }
+    tab_bar: { height: "56px + env(safe-area-inset-bottom)", items: "4~5", icon: "24px", label: "11px/600", active: "{text1}", inactive: "{text4}", note: "활성에 블루를 쓰지 않는다" }
+    bottom_cta_bar: { padding: "12px 16px + env(safe-area-inset-bottom)", button: "lg 48px full width", max_buttons: 2, note: "상세, 입력 화면에서 탭바 대신" }
+    page_title: "{typography.heading} (display 32px 는 desktop 전용)"
+    metrics: "4열 → 2x2 격자"
+    chips: "한 줄 가로 스크롤, 높이 32px, 끝 흐림 금지"
+    table: "5열 이상 → 카드 리스트(card_row), 4열 이하 → 표 컨테이너 가로 스크롤 + 첫 열 고정"
+    side_panel: "하단 요약 바 → 바텀시트(최대 85vh)"
+    modal: "바텀시트로 전환, 버튼 가로 2분할 꽉 채움"
+    toast: "탭바 또는 버튼 바 위 12px"
+    horizontal_scroll: "본문 금지. 칩 줄, 표 컨테이너만 허용"
+  touch:
+    min_target: "44x44px (보이는 크기가 작으면 누르는 영역만 확장)"
+    min_gap: "8px"
+    input: { height: "48px", font: "16px/600", note: "iOS 자동 확대 방지. 글자 크기 4종 규칙의 유일한 예외" }
+    hover: "@media (hover: hover) 안에서만. 터치는 pressed 만"
+    safe_area: "viewport-fit=cover + env(safe-area-inset-*)"
 
 app_screen:
   archetype: "list-detail"

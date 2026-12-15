@@ -147,6 +147,23 @@ Pretendard 를 고른 이유: 한글과 숫자의 굵기 균형이 좋고 13px /
 | `--space-3xl` | 64px | 랜딩 섹션 |
 | `--space-4xl` | 96px | 랜딩 히어로 |
 
+### Responsive (2026-12-15 추가)
+
+| 구간 | 폭 | 페이지 여백 | 섹션 사이 |
+|---|---|---|---|
+| mobile | 0 ~ 767px (기준 375) | 16px | 24px |
+| tablet | 768 ~ 1023px | 24px | 32px |
+| desktop | 1024px 이상 | 32px | 40px |
+
+CSS 변수는 media query 안에서 쓸 수 없으므로 구간 값은 `@media (max-width: 767px)`, `@media (max-width: 1023px)` 로 직접 쓴다.
+
+| Token | Value | Use |
+|---|---|---|
+| `--touch-min` | 44px | 최소 터치 영역 |
+| `--appbar-h` | 52px | 모바일 상단 앱바 |
+| `--tabbar-h` | 56px | 모바일 하단 탭바 (safe-area 별도) |
+| `--input-h-mobile` | 48px | 모바일 입력 높이, 글자 16px |
+
 ---
 
 ## 4. BORDERS & RADII

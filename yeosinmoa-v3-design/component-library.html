@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>여신모아 v3 컴포넌트 라이브러리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -415,6 +415,88 @@ input, textarea { font-family: inherit; }
 .acc-head.is-focused { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .acc-item.is-disabled .acc-head { color: var(--text4); }
 .acc-body { padding: 4px var(--space-md) var(--space-md); font-size: var(--label); font-weight: 500; color: var(--text2); line-height: 20px; box-shadow: inset 0 -1px 0 var(--divider); }
+
+/* Mobile components (SKILL.md 2.7, components.md 27~31) */
+.m-phone { width: 375px; max-width: 100%; background: var(--bg); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); overflow: hidden; }
+.m-appbar { height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--surface1); box-shadow: inset 0 -1px 0 var(--border); }
+.m-appbar-title { flex: 1; font-size: var(--subheading); font-weight: 700; padding-left: 4px; }
+.m-ib { position: relative; width: 32px; height: 32px; border-radius: var(--radius-control); display: inline-flex; align-items: center; justify-content: center; font-size: 22px; color: var(--text2); }
+.m-ib::before { content: ''; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.m-ib.show-target::before { box-shadow: inset 0 0 0 1px var(--accent); border-radius: var(--radius-control); background: var(--accent-subtle); }
+.m-tabbar { height: 56px; display: flex; background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.m-tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--micro); font-weight: 600; line-height: 16px; color: var(--text4); text-decoration: none; position: relative; }
+.m-tabbar a i { font-size: 24px; }
+.m-tabbar a.is-active { color: var(--text1); }
+.m-tabbar a.is-pressed { background: var(--pressed); }
+.m-tabbar .m-dot { position: absolute; top: 8px; left: calc(50% + 8px); width: 6px; height: 6px; border-radius: 50%; background: var(--error); box-shadow: 0 0 0 2px var(--surface1); }
+.m-ctabar { display: flex; gap: 8px; padding: 12px 16px; background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.m-ctabar .btn { height: 48px; font-size: 16px; }
+.m-ctabar .btn--outline { flex: 1; }
+.m-ctabar .btn--primary { flex: 2; }
+.m-cards { display: flex; flex-direction: column; gap: 8px; padding: 16px; }
+.m-card { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 14px 16px; min-height: 72px; display: flex; flex-direction: column; gap: 8px; }
+.m-card.is-pressed { background: var(--pressed); }
+.m-card.is-selected { background: var(--accent-subtle); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.m-card-top { display: flex; align-items: center; gap: 8px; }
+.m-card-name { flex: 1; min-width: 0; font-size: var(--body-sm); font-weight: 600; line-height: 20px; }
+.m-card-name small { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.m-card-num { font-size: var(--subheading); font-weight: 700; text-align: right; }
+.m-card-num small { display: block; font-size: var(--micro); font-weight: 500; color: var(--text3); line-height: 16px; }
+.m-card-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+.m-card-meta b { font-weight: 600; color: var(--text1); margin-left: 2px; }
+.m-summary { height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.m-summary-text { flex: 1; font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+.m-summary-text b { display: block; font-size: var(--body-sm); color: var(--text1); }
+.m-input { width: 100%; height: 48px; border: 0; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border-visible); padding: 0 48px 0 12px; text-align: right; font-size: 16px; font-weight: 600; color: var(--text1); outline: none; }
+.m-bp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.m-bp div { border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 12px; font-size: var(--label); font-weight: 600; line-height: 20px; }
+.m-bp b { display: block; font-size: var(--subheading); }
+.m-bp span { display: block; font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; }
+
+/* ===== Responsive layout (SKILL.md 2.7) ===== */
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--outline:hover, .btn--ghost:hover, .icon-btn:hover { background: var(--hover); }
+}
+/* tablet + mobile: 왼쪽 목차 → 상단 가로 카테고리 */
+@media (max-width: 1023px) {
+  .cl-shell { flex-direction: column; height: auto; min-height: 100vh; }
+  .cl-toc { width: 100%; height: auto; position: sticky; top: 0; z-index: 20; padding: var(--space-ms) var(--space-md) 0; box-shadow: inset 0 -1px 0 var(--border); overflow: visible; }
+  .cl-toc-brand { padding: 0; }
+  .cl-toc-ver { margin: 2px 0 8px; }
+  .cl-views { margin: 0 0 8px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .cl-view { flex-shrink: 0; height: 32px; }
+  .cl-toc nav { flex-direction: row; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 8px; }
+  .cl-toc nav::-webkit-scrollbar, .cl-views::-webkit-scrollbar { display: none; }
+  .cl-toc-sub { display: none; }
+  .cl-toc-category { flex-shrink: 0; height: 36px; padding: 0 12px; display: inline-flex; align-items: center; border-radius: var(--radius-chip); font-size: var(--label); color: var(--text3); }
+  .cl-toc-category.active { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+  .cl-main { overflow: visible; padding: var(--space-lg) var(--space-lg) 64px; }
+  .sw-grid { grid-template-columns: repeat(2, 1fr); }
+  .ic-grid { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 767px) {
+  .cl-main { padding: var(--space-md) var(--space-md) 48px; }
+  .cl-intro { margin-bottom: var(--space-lg); }
+  .cl-intro h2 { font-size: var(--heading); }
+  .cl-component-group { margin-bottom: var(--space-2xl); }
+  .cl-canvas { padding: var(--space-md); gap: var(--space-md); }
+  .cl-spec-table { display: block; overflow-x: auto; }
+  .sw-grid { grid-template-columns: 1fr; }
+  .sw-strip { grid-template-columns: repeat(6, 1fr); }
+  .sw-chip { height: 44px; }
+  .sw-strip--3 { width: 100%; grid-template-columns: repeat(3, 1fr); }
+  .ty-row { grid-template-columns: 1fr; gap: 4px; }
+  .ic-grid { grid-template-columns: repeat(3, 1fr); }
+  .tt-stage { grid-template-columns: repeat(2, 1fr); }
+  .modal { width: calc(100% - 32px); }
+  .modal-foot .btn { flex: 1; height: 48px; }
+  .sheet { width: 100%; }
+  .m-bp { grid-template-columns: 1fr; }
+  .gnb { flex-wrap: wrap; height: auto; padding: var(--space-ms); gap: var(--space-sm); }
+  .gnb-items { overflow-x: auto; }
+  .gnb-search { display: none; }
+}
 </style>
 </head>
 <body>
@@ -427,6 +509,7 @@ input, textarea { font-family: inherit; }
       <a class="cl-view on" href="component-library.html">Components</a>
       <a class="cl-view" href="landing-page.html">Landing</a>
       <a class="cl-view" href="app-screen.html">App</a>
+      <a class="cl-view" href="mobile-screen.html">Mobile</a>
     </div>
     <nav>
       <div class="cl-toc-category active" data-cat="foundations">Foundations</div>
@@ -477,6 +560,14 @@ input, textarea { font-family: inherit; }
       <a class="cl-toc-sub" href="#popover" data-cat="overlays">Popover · Coach</a>
       <a class="cl-toc-sub" href="#tooltip" data-cat="overlays">Tooltip</a>
       <a class="cl-toc-sub" href="#accordion" data-cat="overlays">Accordion</a>
+      <div class="cl-toc-category" data-cat="mobile">Mobile</div>
+      <a class="cl-toc-sub" href="#breakpoints" data-cat="mobile">Breakpoints</a>
+      <a class="cl-toc-sub" href="#app-bar" data-cat="mobile">App Bar</a>
+      <a class="cl-toc-sub" href="#tab-bar" data-cat="mobile">Tab Bar</a>
+      <a class="cl-toc-sub" href="#cta-bar" data-cat="mobile">Bottom CTA Bar</a>
+      <a class="cl-toc-sub" href="#card-row" data-cat="mobile">Card Row</a>
+      <a class="cl-toc-sub" href="#summary-bar" data-cat="mobile">Summary Bar</a>
+      <a class="cl-toc-sub" href="#touch" data-cat="mobile">Touch Target</a>
     </nav>
   </aside>
 
@@ -1299,6 +1390,127 @@ input, textarea { font-family: inherit; }
         </table>
       </div>
     </section>
+
+    <!-- MOBILE (2026-12-15 추가) -->
+    <section id="cat-mobile" class="cl-category-panel">
+      <div id="breakpoints" class="cl-component-group">
+        <h3>Breakpoints</h3>
+        <p>모바일 우선. 설계 기준 375px, 넓어질수록 단을 늘린다. 토큰은 모든 구간이 같다.</p>
+        <div class="cl-canvas">
+          <div class="m-bp">
+            <div><span>mobile</span><b>0 ~ 767px</b><span>한 열 · 앱바 52 + 탭바 56 · 여백 16 · 우측 패널은 바텀시트</span></div>
+            <div><span>tablet</span><b>768 ~ 1023px</b><span>한 열 · GNB 56 (메뉴 접음) · 여백 24 · 우측 패널은 메인 아래</span></div>
+            <div><span>desktop</span><b>1024px 이상</b><span>3단 · GNB 56 · 메인 최대 1040 · 우측 패널 340</span></div>
+          </div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Media query</td><td class="col-value">@media (max-width: 1023px), @media (max-width: 767px)</td></tr>
+          <tr><td>Hover</td><td class="col-value">@media (hover: hover) 안에서만. 터치는 pressed 만</td></tr>
+          <tr><td>Viewport</td><td class="col-value">width=device-width, initial-scale=1, viewport-fit=cover</td></tr>
+        </table>
+      </div>
+
+      <div id="app-bar" class="cl-component-group">
+        <h3>App Bar</h3>
+        <p>모바일 상단 52px. 뒤로가기 또는 로고 + 제목 + 아이콘 버튼 최대 2개.</p>
+        <div class="cl-canvas cl-canvas--tint cl-canvas--col">
+          <div class="m-phone"><div class="m-appbar"><span class="m-ib"><i class="ph ph-caret-left"></i></span><span class="m-appbar-title">물건 상세</span><span class="m-ib"><i class="ph ph-share-network"></i></span><span class="m-ib"><i class="ph ph-bookmark-simple"></i></span></div></div>
+          <div class="m-phone"><div class="m-appbar"><span class="m-appbar-title" style="display:flex;align-items:center;gap:6px"><span class="cl-toc-mark"><i class="ph ph-chart-bar-horizontal"></i></span>여신모아</span><span class="m-ib"><i class="ph ph-magnifying-glass"></i></span><span class="m-ib"><i class="ph ph-bell"></i></span></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">52px, var(--surface1), inset 0 -1px 0 var(--border), sticky top</td></tr>
+          <tr><td>Title / icon</td><td class="col-value">17px 700 / 보이는 32px, 터치 44px</td></tr>
+        </table>
+      </div>
+
+      <div id="tab-bar" class="cl-component-group">
+        <h3>Tab Bar</h3>
+        <p>하단 고정 56px + safe-area. 활성은 농도로만, 블루를 쓰지 않는다.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="m-phone"><nav class="m-tabbar">
+            <a href="#" class="is-active"><i class="ph ph-buildings"></i>물건</a>
+            <a href="#" class="is-pressed"><i class="ph ph-hand-coins"></i>내 참여</a>
+            <a href="#"><i class="ph ph-map-pin"></i>지역 알림<span class="m-dot"></span></a>
+            <a href="#"><i class="ph ph-user"></i>내 정보</a>
+          </nav></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">56px + env(safe-area-inset-bottom), inset 0 1px 0 var(--border)</td></tr>
+          <tr><td>Item</td><td class="col-value">icon 24px + label 11px 600, gap 2px</td></tr>
+          <tr><td>Inactive / active / pressed</td><td class="col-value">text4 / text1 / var(--pressed)</td></tr>
+        </table>
+      </div>
+
+      <div id="cta-bar" class="cl-component-group">
+        <h3>Bottom CTA Bar</h3>
+        <p>상세, 입력 화면에서 탭바 대신. 주요 버튼 하나를 꽉 채운다.</p>
+        <div class="cl-canvas cl-canvas--tint cl-canvas--col">
+          <div class="m-phone"><div class="m-ctabar"><button class="btn btn--primary" style="flex:1">참여 의향 보내기</button></div></div>
+          <div class="m-phone"><div class="m-ctabar"><button class="btn btn--outline">IM 보기</button><button class="btn btn--primary">참여 의향 입력</button></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">padding 12px 16px + safe-area, var(--surface1), 위 헤어라인</td></tr>
+          <tr><td>Button</td><td class="col-value">lg 48px, 16px 600. 보조:주요 = 1:2</td></tr>
+        </table>
+      </div>
+
+      <div id="card-row" class="cl-component-group">
+        <h3>Card Row</h3>
+        <p>5열 이상 표의 모바일 대체. 행 하나 = 카드 하나. 대표 숫자는 오른쪽 하나만.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="m-phone"><div class="m-cards">
+            <div class="m-card">
+              <div class="m-card-top"><span class="avatar">여</span><div class="m-card-name">여의도 오피스 빌딩 담보<small>서울 영등포구 · 한빛자산운용</small></div><div class="m-card-num">72%<small>모집률</small></div></div>
+              <div class="m-card-meta"><span>총액<b>500억</b></span><span>금리<b>연 6.0%</b></span><span>기간<b>3년</b></span></div>
+              <div class="pb" style="width:100%"><div class="pb-fill" style="width:72%"></div></div>
+            </div>
+            <div class="m-card is-pressed">
+              <div class="m-card-top"><span class="avatar">해</span><div class="m-card-name">해운대 물류센터 담보<small>부산 해운대구 · 바다대출주선</small></div><div class="m-card-num">35%<small>모집률</small></div></div>
+              <div class="m-card-meta"><span>총액<b>320억</b></span><span>금리<b>연 6.4%</b></span><span>기간<b>2년</b></span><span class="badge badge--warning" style="margin-left:auto">마감 D-3</span></div>
+            </div>
+          </div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Card</td><td class="col-value">padding 14px 16px, min-height 72px, radius 12px, gap 8px</td></tr>
+          <tr><td>Primary number</td><td class="col-value">17px 700 text1, 오른쪽 정렬 1개</td></tr>
+          <tr><td>Meta</td><td class="col-value">12px 500 text3, 값 600 text1</td></tr>
+          <tr><td>Pressed / selected</td><td class="col-value">var(--pressed) / accent-subtle + inset 1.5px accent</td></tr>
+        </table>
+      </div>
+
+      <div id="summary-bar" class="cl-component-group">
+        <h3>Summary Bar</h3>
+        <p>PC 우측 패널의 모바일 접힌 상태. 누르면 바텀시트로 펼친다.</p>
+        <div class="cl-canvas cl-canvas--tint">
+          <div class="m-phone"><div class="m-summary"><div class="m-summary-text">내 참여 의향<b>50억 · 기관 한도 잔여 150억</b></div><button class="btn btn--primary">펼치기</button></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Bar</td><td class="col-value">64px + safe-area, 하단 고정 (탭바가 있으면 그 위)</td></tr>
+          <tr><td>Content</td><td class="col-value">요약 13px 600 + 14px 700, 버튼 md 1개</td></tr>
+        </table>
+      </div>
+
+      <div id="touch" class="cl-component-group">
+        <h3>Touch Target</h3>
+        <p>보이는 크기는 유지하고 누르는 영역만 44px 로 넓힌다. 파란 영역이 실제 터치 영역.</p>
+        <div class="cl-canvas" style="gap:40px">
+          <div class="cl-variant"><span class="cl-variant-label">Icon 32 → 44</span><span class="m-ib show-target"><i class="ph ph-bell"></i></span></div>
+          <div class="cl-variant"><span class="cl-variant-label">Chip 32</span><span class="chip is-selected" style="height:32px">서울</span></div>
+          <div class="cl-variant" style="width:240px"><span class="cl-variant-label">Input 48 · 16px</span><div class="input-wrap"><input class="m-input" value="50" inputmode="numeric"><span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:600;color:var(--text3)">억원</span></div></div>
+        </div>
+        <table class="cl-spec-table">
+          <tr><th>Property</th><th>Value</th></tr>
+          <tr><td>Min target / gap</td><td class="col-value">44 x 44px / 8px</td></tr>
+          <tr><td>Mobile input</td><td class="col-value">48px, 16px 600, inputmode numeric|decimal</td></tr>
+        </table>
+      </div>
+    </section>
    </div>
   </main>
 </div>
@@ -1307,6 +1519,7 @@ function switchCategory(cat) {
   document.querySelectorAll('.cl-category-panel').forEach(p => p.classList.toggle('active', p.id === 'cat-' + cat));
   document.querySelectorAll('.cl-toc-category').forEach(h => h.classList.toggle('active', h.dataset.cat === cat));
   document.querySelector('.cl-main').scrollTop = 0;
+  if (window.matchMedia('(max-width: 1023px)').matches) window.scrollTo(0, 0);
   document.querySelectorAll('.cl-toc-sub').forEach(a => a.classList.remove('active'));
 }
 document.querySelectorAll('.cl-toc-category').forEach(h => h.addEventListener('click', () => switchCategory(h.dataset.cat)));

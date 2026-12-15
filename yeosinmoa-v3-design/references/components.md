@@ -104,7 +104,7 @@ hover 행 전체 `--hover`, 선택 `--accent-subtle` + 왼쪽 2px `--accent` ins
 폭 400px, `--surface1`, radius 16px, padding 24px, `--shadow-3`. 버튼은 오른쪽 정렬 md 2개.
 
 ### Bottom Sheet (derived)
-모바일 우측 패널 대체. 위 radius 16px, 손잡이 36x4 `--surface3`.
+모바일 우측 패널, 모달 대체. 위 radius 16px, 손잡이 36x4 `--surface3`, 최대 높이 85vh, padding 8px 16px 16px + `env(safe-area-inset-bottom)`, scrim `rgba(27,30,34,0.40)`. 버튼은 가로 2분할 꽉 채움(lg 48px). 열림 240ms `--ease`, 아래에서 위로 이동만(튕김 없음).
 
 ### Dropdown / Popover (reference)
 `--surface1`, radius 12px, `--shadow-2`, padding 4px, 항목 36px 13px / 600 radius 8px, hover `--hover`.
@@ -279,3 +279,54 @@ success / warning / error base 색.
 
 ### States
 hover `--hover`, 열림 caret 180도 200ms.
+
+## 27. MOBILE APP BAR (derived)
+
+### Specs
+높이 52px, `--surface1`, 아래 `inset 0 -1px 0 var(--border)`. 왼쪽 뒤로가기(ph-caret-left) 또는 로고, 제목 17px / 700, 오른쪽 아이콘 버튼 최대 2개. 스크롤 시 상단 고정.
+
+### Touch
+아이콘 버튼은 보이는 32px, 누르는 영역 44px (`::before` 로 확장하거나 padding).
+
+## 28. MOBILE TAB BAR (derived)
+
+### Specs
+높이 56px + `env(safe-area-inset-bottom)`, `--surface1`, 위 `inset 0 1px 0 var(--border)`, 하단 고정. 탭 4~5개 균등 폭. 아이콘 24px + 라벨 11px / 600, 아이콘과 라벨 간격 2px.
+
+### States
+| State | 처리 |
+|---|---|
+| 비활성 | `--text4` |
+| 활성 | `--text1`, 아이콘은 같은 Phosphor Regular (채움형으로 바꾸지 않음) |
+| pressed | 탭 영역 `--pressed` |
+| 알림 | 아이콘 오른쪽 위 6px `--error` 점 |
+
+블루 활성 표시 금지 (원칙 3).
+
+## 29. BOTTOM CTA BAR (derived)
+
+### Specs
+상세·입력 화면의 하단 고정 버튼 바. `--surface1`, 위 헤어라인, padding 12px 16px + safe-area. Primary lg(48px) 꽉 채움. 보조 행동이 있으면 Outline 또는 Weak 를 왼쪽에 1:2 비율로.
+
+### Rule
+탭바와 동시에 보이지 않는다. 버튼 바가 있는 화면은 탭바를 숨긴다.
+
+## 30. CARD ROW (모바일 표 대체, derived)
+
+### Specs
+`--surface1`, inset 1px `--border`, radius 12px, padding 14px 16px, 최소 높이 72px, 카드 사이 8px.
+
+| 위치 | 내용 |
+|---|---|
+| 1줄 왼쪽 | 로고 32px + 이름 14px / 600 + 보조명 12px / 500 `--text3` |
+| 1줄 오른쪽 | 대표 숫자 17px / 700 `--text1`, 오른쪽 정렬 |
+| 2줄 | `라벨 값` 쌍 2~3개, 12px, 라벨 `--text3` 값 `--text1` 600 |
+| 3줄 | 진행 바 4px 또는 배지 (선택) |
+
+### States
+pressed `--pressed`, 선택 `--accent-subtle` + inset 1.5px `--accent`. 카드 전체가 누르는 영역.
+
+## 31. SUMMARY BAR (derived)
+
+### Specs
+우측 패널의 모바일 접힌 상태. 높이 64px + safe-area, 하단 고정, `--surface1`, 위 헤어라인. 왼쪽 요약(예: "비교함 3/5", "내 참여 50억") 13px / 600, 오른쪽 Primary md 버튼 1개. 누르면 Bottom Sheet 로 펼친다.

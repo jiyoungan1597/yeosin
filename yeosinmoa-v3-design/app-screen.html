@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>여신모아 v3 앱 화면</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,6 +183,106 @@ a { color: inherit; text-decoration: none; }
 .view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
 .view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: var(--label); font-weight: 600; color: var(--text3); }
 .view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+
+/* ===== Responsive (SKILL.md 2.7) ===== */
+:root { --touch-min: 44px; --appbar-h: 52px; --tabbar-h: 56px; --summary-h: 64px; --scrim: rgba(27,30,34,0.40); }
+.gnb-menu, .card-list, .summary-bar, .tabbar, .sheet-handle, .sheet-scrim { display: none; }
+.icon-btn::before { content: ''; position: absolute; left: 50%; top: 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--weak:hover { background: var(--accent-subtle-hover); }
+  .rt tbody tr:hover td { background: var(--hover); }
+  .chip:hover, .icon-btn:hover { background: var(--hover); }
+}
+
+/* tablet: 768 ~ 1023 */
+@media (max-width: 1023px) {
+  body { padding: var(--space-lg) var(--space-lg) 96px; }
+  .gnb-nav { display: none; }
+  .gnb { justify-content: space-between; }
+  .logo { flex: 1; }
+  .gnb-menu { display: inline-flex; }
+  .search { width: 200px; }
+  .frame-title { display: none; }
+  .app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .side { box-shadow: inset 0 1px 0 var(--border); padding: var(--space-lg); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-ms); }
+  .side-head, .calc, .side-note, .btn-row, .side .btn--lg { grid-column: 1 / -1; }
+  .side .spacer { display: none; }
+  .rt-wrap { overflow-x: auto; }
+}
+
+/* mobile: 0 ~ 767 (기준 375) */
+@media (max-width: 767px) {
+  body { padding: 0 0 calc(var(--tabbar-h) + var(--summary-h) + env(safe-area-inset-bottom) + 16px); background: var(--bg); }
+  .frame { border-radius: 0; box-shadow: none; max-width: none; }
+  .frame-bar { display: none; }
+  .gnb { position: sticky; top: 0; z-index: 30; height: var(--appbar-h); padding: 0 var(--space-md); gap: var(--space-xs); }
+  .search { display: none; }
+  .gnb-menu { display: none; }
+  .gnb .avatar { display: none; }
+  .main { padding: var(--space-md); gap: var(--space-sm); }
+  .crumb { display: none; }
+  .page-head { flex-wrap: wrap; gap: var(--space-sm); align-items: center; }
+  .page-title { font-size: var(--heading); }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
+  .metric { padding: var(--space-ms); }
+  .metric-value small { font-size: var(--label); }
+  .alert { align-items: flex-start; }
+  .alert .link { margin-left: 0; white-space: nowrap; }
+  .board { padding: 0; background: transparent; box-shadow: none; }
+  .board-head { flex-direction: column; align-items: stretch; gap: var(--space-sm); padding: var(--space-xs) 0 var(--space-sm); }
+  .tabs { overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .tab { font-size: var(--body); }
+  .seg { align-self: flex-start; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--space-md) * -1); padding: 0 var(--space-md) var(--space-sm); }
+  .chips::-webkit-scrollbar, .tabs::-webkit-scrollbar { display: none; }
+  .chip { height: 32px; flex-shrink: 0; white-space: nowrap; }
+  .chips-sep { flex-shrink: 0; margin: 8px 4px; }
+  .rt-wrap { display: none; }
+  .card-list { display: flex; flex-direction: column; gap: var(--space-sm); }
+  .board-foot { flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding: var(--space-ms) 0 0; }
+
+  /* 우측 패널 → 요약 바 + 바텀시트 */
+  .side { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; flex-direction: column; gap: var(--space-ms); max-height: 85vh; overflow-y: auto; border-radius: var(--radius-container) var(--radius-container) 0 0; box-shadow: var(--shadow-3); padding: 8px var(--space-md) calc(var(--space-md) + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform 240ms var(--ease); }
+  body.sheet-open .side { transform: translateY(0); }
+  .side > * { flex-shrink: 0; }
+  .sheet-handle { display: block; width: 36px; height: 4px; border-radius: var(--radius-pill); background: var(--surface3); margin: 0 auto 4px; flex-shrink: 0; }
+  .sheet-scrim { position: fixed; inset: 0; z-index: 55; background: var(--scrim); }
+  body.sheet-open .sheet-scrim { display: block; }
+  .side .spacer { display: none; }
+  .side .btn--lg, .side .btn-row .btn { height: 48px; }
+  .input { height: 48px; font-size: 16px; }
+
+  .summary-bar { display: flex; align-items: center; gap: var(--space-ms); position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 40; height: var(--summary-h); padding: 0 var(--space-md); background: var(--surface1); box-shadow: inset 0 1px 0 var(--border), 0 -4px 12px rgba(20,24,40,0.04); }
+  .summary-text { flex: 1; font-size: var(--label); font-weight: 600; color: var(--text3); line-height: 20px; }
+  .summary-text b { display: block; font-size: var(--body-sm); color: var(--text1); }
+
+  .tabbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+  .tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: var(--micro); font-weight: 600; line-height: 16px; color: var(--text4); }
+  .tabbar a i { font-size: 24px; }
+  .tabbar a.on { color: var(--text1); }
+  .tabbar a:active { background: var(--pressed); }
+
+  .main-wrap { position: static; }
+  .toast { position: fixed; bottom: calc(var(--tabbar-h) + var(--summary-h) + env(safe-area-inset-bottom) + 12px); z-index: 45; max-width: calc(100% - 32px); }
+  .cursor { display: none; }
+  .view-bar { position: static; transform: none; margin: var(--space-lg) auto 0; width: max-content; max-width: calc(100% - 16px); overflow-x: auto; }
+}
+
+/* card row (표 → 카드, SKILL.md 2.8) */
+.crd { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 14px var(--space-md); min-height: 72px; display: flex; flex-direction: column; gap: var(--space-sm); }
+.crd:active { background: var(--pressed); }
+.crd.is-selected { background: var(--accent-subtle); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.crd.is-disabled { color: var(--text4); }
+.crd-top { display: flex; align-items: center; gap: var(--space-sm); }
+.crd-top .lender { flex: 1; min-width: 0; font-size: var(--body-sm); }
+.crd-rank { font-size: var(--label); font-weight: 600; color: var(--accent-text); width: 16px; text-align: center; }
+.crd-rate { font-size: var(--subheading); font-weight: 700; text-align: right; }
+.crd.is-disabled .crd-rate { color: var(--text4); }
+.crd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-xs) var(--space-ms); font-size: var(--caption); font-weight: 500; color: var(--text3); line-height: 16px; padding-left: 50px; }
+.crd-meta b { font-weight: 600; color: var(--text1); margin-left: 2px; }
+.crd-meta .badge { margin-left: auto; }
+.crd-meta .up { color: var(--positive); } .crd-meta .down { color: var(--negative); } .crd-meta .dim { color: var(--text4); }
 </style>
 </head>
 <body>
@@ -198,6 +298,7 @@ a { color: inherit; text-decoration: none; }
     <div class="search"><i class="ph ph-magnifying-glass"></i><input placeholder="금융사, 상품 검색"></div>
     <button class="icon-btn" aria-label="알림"><i class="ph ph-bell"></i><span class="dot"></span></button>
     <span class="avatar">김</span>
+    <button class="icon-btn gnb-menu" aria-label="메뉴"><i class="ph ph-list"></i></button>
   </header>
 
   <div class="app">
@@ -227,7 +328,7 @@ a { color: inherit; text-decoration: none; }
           <span class="chip on">전체</span><span class="chip">1금융</span><span class="chip">2금융</span><span class="chip">카드</span><span class="chips-sep"></span>
           <span class="chip on">비대면</span><span class="chip">중도상환 면제</span><span class="chip on">연 7% 이하<i class="ph ph-x-circle"></i></span><span class="chip brand">거절 상품 숨기기</span>
         </div>
-        <table class="rt">
+        <div class="rt-wrap"><table class="rt">
           <thead><tr><th></th><th></th><th>금융사 · 상품</th><th class="r sorted">금리 <i class="ph ph-caret-up"></i></th><th class="r">지난주</th><th class="r">최대 한도</th><th class="r">월 상환액</th><th>상태</th></tr></thead>
           <tbody>
             <tr class="is-selected"><td><span class="cb on"></span></td><td class="rank">1</td><td><div class="lender"><span class="avatar avatar--sm">가</span><div>직장인 비상금<small>가람은행</small></div></div></td><td class="r rate">4.29%</td><td class="r down">▼0.12%p</td><td class="r">5,000만원</td><td class="r">892,300원</td><td><span class="badge badge--brand">최저</span></td></tr>
@@ -243,14 +344,17 @@ a { color: inherit; text-decoration: none; }
             <tr class="is-disabled"><td><span class="cb"></span></td><td class="rank">11</td><td><div class="lender"><span class="avatar avatar--sm">누</span><div>직장인 신용<small>누리캐피탈</small></div></div></td><td class="r rate">6.90%</td><td class="r up">▲0.15%p</td><td class="r">4,000만원</td><td class="r">925,500원</td><td><span class="badge badge--no">거절</span></td></tr>
             <tr class="is-disabled"><td><span class="cb"></span></td><td class="rank">12</td><td><div class="lender"><span class="avatar avatar--sm">누</span><div>누리 비상금<small>누리캐피탈</small></div></div></td><td class="r rate">6.98%</td><td class="r dim">0.00%p</td><td class="r">1,000만원</td><td class="r">926,700원</td><td><span class="badge badge--n">조회 전</span></td></tr>
           </tbody>
-        </table>
+        </table></div>
+        <div class="card-list" aria-label="금리 비교 카드 목록"></div>
         <div class="board-foot"><span>금리는 연 이율, 월 상환액은 3,000만원 · 36개월 원리금균등 기준</span><div class="pg"><span class="on">1</span><span>2</span></div></div>
       </section>
     </main>
     <div class="toast"><i class="ph ph-check-circle"></i>비교함에 담았어요 (3/5)<b>비교하기</b></div>
     </div>
 
+    <div class="sheet-scrim"></div>
     <aside class="side">
+      <div class="sheet-handle"></div>
       <div class="side-head"><span class="side-title">비교함</span><span class="side-count">3 / 5</span></div>
       <div class="cmp is-best">
         <div class="cmp-head"><span class="avatar avatar--sm">가</span><div class="cmp-name">직장인 비상금<small>가람은행</small></div><span class="badge badge--brand">최저</span></div>
@@ -285,12 +389,46 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 
+<div class="summary-bar">
+  <div class="summary-text">비교함 3 / 5<b>최저 4.29% · 월 892,300원</b></div>
+  <button class="btn btn--primary" id="open-sheet">비교하기</button>
+</div>
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="#" class="on"><i class="ph ph-chart-bar-horizontal"></i>금리 비교</a>
+  <a href="#"><i class="ph ph-arrows-left-right"></i>갈아타기</a>
+  <a href="#"><i class="ph ph-calculator"></i>계산기</a>
+  <a href="#"><i class="ph ph-wallet"></i>내 대출</a>
+  <a href="#"><i class="ph ph-bell"></i>알림</a>
+</nav>
+
 <nav class="view-bar">
   <a class="view-link" href="preview.html">Preview</a>
   <a class="view-link" href="component-library.html">Components</a>
   <a class="view-link" href="landing-page.html">Landing</a>
   <a class="view-link on" href="app-screen.html">App</a>
+  <a class="view-link" href="mobile-screen.html">Mobile</a>
 </nav>
-<script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
+<script>
+document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+// 모바일: 금리 표의 각 행을 카드로 그린다 (SKILL.md 2.8). 표와 카드가 같은 데이터를 쓰도록 표에서 읽는다.
+const list = document.querySelector('.card-list');
+document.querySelectorAll('.rt tbody tr').forEach(tr => {
+  const td = tr.children;
+  const card = document.createElement('div');
+  card.className = 'crd' + (tr.classList.contains('is-selected') ? ' is-selected' : '') + (tr.classList.contains('is-disabled') ? ' is-disabled' : '');
+  const deltaCls = td[4].className.split(' ').filter(c => c !== 'r').join(' ');
+  card.innerHTML =
+    '<div class="crd-top">' + td[0].innerHTML + '<span class="crd-rank">' + td[1].textContent + '</span>' + td[2].innerHTML +
+    '<span class="crd-rate">' + td[3].childNodes[0].textContent + '</span></div>' +
+    '<div class="crd-meta"><span>지난주<b class="' + deltaCls + '">' + td[4].textContent + '</b></span>' +
+    '<span>한도<b>' + td[5].textContent + '</b></span><span>월<b>' + td[6].textContent + '</b></span>' + td[7].innerHTML + '</div>';
+  list.appendChild(card);
+});
+// 모바일: 요약 바를 누르면 우측 패널이 바텀시트로 올라온다
+const closeSheet = () => document.body.classList.remove('sheet-open');
+document.getElementById('open-sheet').addEventListener('click', () => document.body.classList.add('sheet-open'));
+document.querySelector('.sheet-scrim').addEventListener('click', closeSheet);
+document.querySelector('.sheet-handle').addEventListener('click', closeSheet);
+</script>
 </body>
 </html>

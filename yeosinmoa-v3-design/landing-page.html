@@ -2,7 +2,7 @@
 <html lang="ko" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>여신모아 · 금리를 같은 줄에 세워 비교하세요</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
@@ -152,6 +152,69 @@ a { color: inherit; text-decoration: none; }
 .view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
 .view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; color: var(--text3); }
 .view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
+
+/* ===== Responsive (SKILL.md 2.7) ===== */
+.lp-menu { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; font-size: 22px; color: var(--text2); border-radius: var(--radius-control); }
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--accent-hover); }
+  .btn--outline:hover, .btn--ghost:hover { background: var(--hover); }
+  .lp-nav a:hover, .footer-col a:hover { color: var(--text1); }
+}
+
+/* tablet: 768 ~ 1023 */
+@media (max-width: 1023px) {
+  .container { padding: 0 24px; }
+  .lp-nav { display: none; }
+  .lp-logo { flex: 1; }
+  .lp-menu { display: inline-flex; }
+  .lp-hero { padding: 56px 0 72px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero-sub { max-width: 560px; }
+  .lp-feature { padding: 72px 0; }
+  .feature-grid { grid-template-columns: 1fr; gap: 32px; }
+  .feature-grid--rev .feature-text { order: 0; }
+  .feature-body { max-width: 560px; }
+  .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-grid .footer-col:first-child { grid-column: 1 / -1; }
+}
+
+/* mobile: 0 ~ 767 (기준 375) */
+@media (max-width: 767px) {
+  .container { padding: 0 16px; }
+  .lp-header .container { gap: 8px; }
+  .lp-header .btn--ghost { display: none; }
+  .lp-header .btn--sm { height: 40px; }
+  .lp-hero { padding: 32px 0 48px; }
+  .hero-title { font-size: 36px; }
+  .hero-sub { font-size: 15px; margin-bottom: 24px; }
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; }
+  .hero-proof { gap: 16px; flex-wrap: wrap; }
+  .hero-proof > div { flex: 1 1 88px; }
+  .panel { padding: 12px; border-radius: var(--radius-component); }
+  .panel-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .rt th:nth-child(5), .rt td:nth-child(5) { display: none; }   /* 5열 → 4열 (상태 열 숨김) */
+  .rt th, .rt td { padding-left: 6px; padding-right: 6px; }
+  .panel-foot { flex-direction: column; align-items: stretch; gap: 8px; }
+  .panel-foot .btn { height: 44px; }
+  .chips { overflow-x: auto; scrollbar-width: none; }
+  .chip { height: 32px; flex-shrink: 0; }
+  .lp-feature { padding: 48px 0; }
+  .feature-title { font-size: 24px; }
+  .feature-body { font-size: 15px; }
+  .compare-row { grid-template-columns: 1fr; }
+  .lp-quote { padding: 56px 0; }
+  .lp-fee { padding-bottom: 56px; }
+  .fee-grid { grid-template-columns: 1fr; gap: 8px; }
+  .fee-card { padding: 16px; }
+  .lp-final { padding-bottom: 56px; }
+  .final-box { flex-direction: column; align-items: stretch; padding: 32px 24px; gap: 24px; }
+  .final-title { font-size: 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .footer-col a { padding: 8px 0; }
+  .lp-footer { padding: 32px 0 24px; }
+  .view-bar { position: static; transform: none; margin: 0 auto 24px; width: max-content; max-width: calc(100% - 16px); overflow-x: auto; }
+}
 </style>
 </head>
 <body>
@@ -161,6 +224,7 @@ a { color: inherit; text-decoration: none; }
     <nav class="lp-nav"><a href="#" class="on">금리 비교</a><a href="#">갈아타기</a><a href="#">계산기</a><a href="#">내 대출</a></nav>
     <a href="#" class="btn btn--ghost btn--sm">로그인</a>
     <a href="#" class="btn btn--primary btn--sm">금리 조회</a>
+    <button class="lp-menu" aria-label="메뉴"><i class="ph ph-list"></i></button>
   </div>
 </header>
 
@@ -304,6 +368,7 @@ a { color: inherit; text-decoration: none; }
   <a class="view-link" href="component-library.html">Components</a>
   <a class="view-link on" href="landing-page.html">Landing</a>
   <a class="view-link" href="app-screen.html">App</a>
+  <a class="view-link" href="mobile-screen.html">Mobile</a>
 </nav>
 <script>document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));</script>
 </body>

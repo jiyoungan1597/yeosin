@@ -96,6 +96,57 @@ body {
 .delta--down { color: var(--negative); } /* 항상 ▼ 기호와 함께 */
 ```
 
+### Responsive / Mobile (2026-12-15 추가)
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+```
+
+```css
+:root { --touch-min: 44px; --appbar-h: 52px; --tabbar-h: 56px; --page-x: 32px; }
+
+/* hover 는 마우스 기기에서만 */
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--accent-hover); }
+  .card-row:hover { background: var(--hover); }
+}
+
+/* tablet: 3단 → 한 열 */
+@media (max-width: 1023px) {
+  :root { --page-x: 24px; }
+  .app { grid-template-columns: 1fr; }      /* 우측 패널은 메인 아래로 */
+  .gnb-nav { display: none; }               /* 메뉴는 아이콘 버튼으로 */
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  :root { --page-x: 16px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .chip { height: 32px; flex-shrink: 0; }
+  .input { height: 48px; font-size: 16px; }
+  .rt { display: none; }                    /* 5열 이상 표 → 카드 리스트 */
+  .card-list { display: flex; }
+  .side { display: none; }                  /* 우측 패널 → 요약 바 + 바텀시트 */
+  .summary-bar { display: flex; }
+}
+
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom); display: flex; background: var(--surface1); box-shadow: inset 0 1px 0 var(--border); }
+.tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font: 600 11px/16px var(--font-body); color: var(--text4); }
+.tabbar a i { font-size: 24px; }
+.tabbar a.is-active { color: var(--text1); }   /* 블루 금지 */
+
+.card-row { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; min-height: 72px;
+  background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); }
+.card-row:active { background: var(--pressed); }
+
+/* 작은 아이콘 버튼의 터치 영역만 44px 로 */
+.icon-btn { position: relative; }
+.icon-btn::before { content: ''; position: absolute; inset: 50% auto auto 50%; width: var(--touch-min); height: var(--touch-min); transform: translate(-50%, -50%); }
+```
+
 ## 2. REACT / TAILWIND
 
 ```js
@@ -136,10 +187,19 @@ module.exports = {
         3: '0 12px 32px rgba(20,24,40,0.14)',
       },
       transitionTimingFunction: { ys: 'cubic-bezier(0.2, 0, 0, 1)' },
+      minHeight: { touch: '44px' }, minWidth: { touch: '44px' },
+      height: { appbar: '52px', tabbar: '56px' },
     },
+    // 모바일 우선: 접두어 없는 클래스 = 모바일(375 기준), md: = 768 이상 tablet, lg: = 1024 이상 desktop
+    screens: { md: '768px', lg: '1024px', xl: '1280px' },
   },
 };
 // 전역: <body className="font-sans tabular-nums bg-bg text-ink-1">
+// 예) 3단 레이아웃: <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px]">
+// 예) 지표 카드:   <div className="grid grid-cols-2 lg:grid-cols-4 gap-ms">
+// 예) 표/카드 전환: <table className="hidden md:table"> ... <ul className="flex flex-col gap-sm md:hidden">
+// 예) 하단 탭바:   <nav className="fixed inset-x-0 bottom-0 h-tabbar pb-[env(safe-area-inset-bottom)] md:hidden">
+// 예) hover 제한:  Tailwind v3.4+ 는 hover: 가 기본으로 (hover: hover) 기기에서만 동작하도록 future.hoverOnlyWhenSupported: true 설정
 ```
 
 ## 3. SWIFTUI
