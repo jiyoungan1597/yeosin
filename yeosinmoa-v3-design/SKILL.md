@@ -1,7 +1,7 @@
 ---
 name: yeosinmoa-v3-design
 description: "This skill should be used when the user explicitly says 'Yeosinmoa v3 style', 'Yeosinmoa v3 design', '여신모아 v3 디자인', '/yeosinmoa-v3-design', or directly asks to use/apply the Yeosinmoa v3 design system. NEVER trigger automatically for generic UI or design tasks."
-version: 1.1.0
+version: 1.2.0
 allowed-tools: [Read, Write, Edit, Glob, Grep]
 ---
 
@@ -145,6 +145,8 @@ CSS 는 `@media (max-width: 1023px)`, `@media (max-width: 767px)` 두 개만 쓴
 - No 44px 보다 작은 터치 영역, 16px 보다 작은 모바일 입력 글자.
 - No 모바일 하단 탭바의 블루 활성 표시. 활성은 농도(`--text1`)로만.
 - No hover 에만 의존하는 정보 (툴팁만으로 숫자 설명하기 등). 모바일에서는 보이지 않는다.
+- No 한 화면 안의 해요체·합니다체 혼용. 화면 문구는 해요체, 약관·약정·법적 고지만 합니다체 (`UX라이팅가이드.md` 3장).
+- No 참여 의향을 "약정·확정·투자"로 부르는 문구, 사용자 화면의 사유 노출("차주 사정" 등), 재촉 문구 (`UX라이팅가이드.md` 4·7장).
 
 ---
 
@@ -158,6 +160,7 @@ CSS 는 `@media (max-width: 1023px)`, `@media (max-width: 767px)` 두 개만 쓴
 6. **Test extremes**: 상품명 30자, 결과 0건, 결과 1건, 결과 80건, 금리 소수 셋째 자리
 7. **Test widths**: 360px, 375px, 768px, 1024px, 1440px 에서 확인. 본문 가로 스크롤이 생기면 위반
 8. **Platform-adapt**: `references/platform-mapping.md` 참고 (반응형 CSS, Tailwind breakpoint 포함)
+9. **Write copy**: 모든 화면 문구·알림은 `UX라이팅가이드.md` 를 따른다. 해요체, 용어표, 표기 규칙을 적용하고 9장 점검표로 확인한다
 
 ---
 
@@ -170,3 +173,4 @@ CSS 는 `@media (max-width: 1023px)`, `@media (max-width: 767px)` 두 개만 쓴
 | `references/platform-mapping.md` | HTML/CSS, Tailwind, SwiftUI 코드와 로딩 방법 |
 | `design-model.yaml` | 모든 값의 원본 (`layout.breakpoints`, `layout.mobile` 포함) |
 | `mobile-screen.html` | 모바일 견본 3화면: 대출 물건 목록, 물건 상세, 참여 의향 입력 |
+| `UX라이팅가이드.md` | 말투(해요체), 라이팅 원칙 12개, 용어표, 금액·금리·날짜 표기, 쓰지 않는 표현, 점검표 |
