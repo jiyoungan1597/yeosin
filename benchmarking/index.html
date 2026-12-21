@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여신모아 벤치마킹 분석</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 여신모아 v3 디자인 시스템 토큰 (10. 디자인/yeosinmoa-v3-design) */
+/* avoid-ai-design-ignore-file: SD4d, T7, SD7 — 가운뎃점(·)은 원문의 한국어 표기, Pretendard는 위 CDN 링크로 로드, 세 칸 막대는 창 장식이 아니라 대출 금액 눈금자다 */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #F6F7F8; --surface1: #FFFFFF; --surface2: #EFF1F3; --surface3: #E3E6EA;
+  --border: rgba(27,30,34,0.08); --border-visible: rgba(27,30,34,0.20); --divider: rgba(27,30,34,0.08);
+  --text1: #1B1E22; --text2: #474D55; --text3: #646B74; --mark: #848B94;
+  --accent: #3182F6; --accent-text: #1B5BC4; --accent-subtle: rgba(49,130,246,0.09);
+  --fill-weak: rgba(27,30,34,0.05); --hover: rgba(27,30,34,0.05); --neutral-fill: #2F343A;
+  --success-bg: #E8F6EF; --success-fg: #157A4B; --warning-bg: #FFF3E0; --warning-fg: #9A5200;
+  --radius-element: 4px; --radius-chip: 6px; --radius-control: 8px; --radius-component: 12px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+html { scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6; background: var(--bg); color: var(--text1); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+b { font-weight: 700; } em { font-style: normal; font-weight: 600; }
+code { font: inherit; font-weight: 600; color: var(--text2); background: var(--fill-weak); border-radius: var(--radius-element); padding: 1px 4px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.lk { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius-element); }
+.skip { position: absolute; left: -9999px; } .skip:focus { left: 16px; top: 12px; z-index: 30; background: var(--surface1); padding: 6px 12px; }
+.cap { font-size: 13px; color: var(--text3); line-height: 20px; }
+
+.gnb { position: sticky; top: 0; z-index: 20; background: var(--surface1); box-shadow: inset 0 -1px 0 var(--border); }
+.gnb .wrap { height: 56px; display: flex; align-items: center; gap: 32px; }
+.logo { font-size: 17px; font-weight: 700; color: var(--text1); text-decoration: none; flex-shrink: 0; }
+.gnb nav { position: relative; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; }
+.gnb nav a { font-size: 15px; font-weight: 700; color: var(--text3); text-decoration: none; white-space: nowrap; line-height: 44px; }
+.gnb nav a:focus-visible { outline-offset: -2px; }
+.gnb nav a[aria-current] { color: var(--text1); }
+
+/* 첫 화면: 결론과 지도 */
+.open { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; padding: 40px 0 24px; }
+h1 { font-size: 32px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 12px; }
+h2 { font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; }
+h2.sm { font-size: 17px; letter-spacing: 0; margin: 40px 0 4px; }
+.concl { list-style: none; }
+.concl li { padding: 12px 0; box-shadow: inset 0 -1px 0 var(--divider); color: var(--text2); }
+.concl li:last-child { box-shadow: none; } .concl b { color: var(--text1); }
+.map { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 16px; }
+.plot { position: relative; height: 480px; margin-right: 12px; }
+.plot::before { content: ''; position: absolute; left: 50%; right: 0; top: 0; bottom: 50%; background: var(--fill-weak); }
+.plot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(var(--border-visible), var(--border-visible)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--border-visible), var(--border-visible)) 0 50% / 100% 1px no-repeat; }
+.q { position: absolute; font-size: 13px; font-weight: 600; color: var(--text3); line-height: 20px; }
+.q small { display: block; font-size: 12px; font-weight: 500; line-height: 16px; }
+.q1 { left: calc(50% + 12px); bottom: calc(50% + 10px); } .q2 { left: 0; bottom: calc(50% + 10px); } .q3 { left: 0; bottom: 4px; } .q4 { left: calc(50% + 12px); bottom: 4px; }
+.pt { position: absolute; z-index: 1; width: 0; height: 0; color: var(--text1); text-decoration: none; font-size: 13px; font-weight: 600; line-height: 24px; }
+.pt i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--text1); }
+.pt span { position: absolute; left: 6px; top: -12px; padding: 0 6px; white-space: nowrap; border-radius: var(--radius-element); }
+.pt.lf span { left: auto; right: 6px; }
+.pt.ab i, .key i.ab { background: var(--surface1); box-shadow: inset 0 0 0 2px var(--mark); }
+.pt.me { font-weight: 700; font-size: 15px; }
+.pt.me i { left: -8px; top: -8px; width: 16px; height: 16px; background: var(--accent); box-shadow: 0 0 0 3px var(--surface1), 0 0 0 5px var(--accent); }
+.pt.me span { left: 12px; } .pt.me small { font: inherit; }
+a.pt:focus-visible { outline: none; } a.pt:focus-visible span { outline: 2px solid var(--accent); }
+.ax { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--text2); padding: 8px 0 12px; box-shadow: inset 0 -1px 0 var(--divider); }
+.map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding-top: 12px; }
+.key { font-size: 13px; line-height: 20px; color: var(--text2); display: flex; align-items: center; }
+.key i { width: 10px; height: 10px; border-radius: 50%; background: var(--text1); margin: 0 6px 0 14px; } .key i.me { background: var(--accent); }
+
+.alert { display: flex; gap: 16px; background: var(--warning-bg); color: var(--warning-fg); border-radius: var(--radius-component); padding: 12px 16px; font-size: 13px; line-height: 20px; }
+.alert b { flex-shrink: 0; } .alert .lk { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+section:not(.open) { padding-top: 88px; }
+h3 { font-size: 20px; font-weight: 700; line-height: 1.4; margin: 48px 0 12px; } h2 + h3 { margin-top: 24px; }
+.p { max-width: 720px; color: var(--text2); margin: 12px 0 16px; } .p b { color: var(--text1); }
+.p.lead { font-size: 17px; color: var(--text1); }
+.kv > div, .quad > div { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px; padding: 14px 0; box-shadow: inset 0 -1px 0 var(--divider); }
+.kv > div:last-child, .quad > div:last-child { box-shadow: none; }
+dt { font-weight: 700; } dd { color: var(--text2); max-width: 760px; } dd b { color: var(--text1); }
+.src { font-size: 13px; margin-top: 12px; }
+.li { padding-left: 20px; max-width: 760px; color: var(--text2); } .li li { padding: 6px 0 6px 4px; } .li li::marker { font-weight: 700; color: var(--text1); }
+.pts { list-style: none; counter-reset: n; max-width: 860px; }
+.pts li { counter-increment: n; position: relative; padding: 14px 0 14px 32px; box-shadow: inset 0 -1px 0 var(--divider); } .pts li:last-child { box-shadow: none; }
+.pts li::before { content: counter(n) "."; position: absolute; left: 0; font-weight: 700; }
+.pts h4 { font-size: 15px; font-weight: 700; } .pts p { color: var(--text2); } .pts p b { color: var(--text1); }
+
+/* 표 */
+.board { background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 8px; margin: 12px 0; }
+.t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 20px; }
+.t thead th { text-align: left; font-weight: 600; color: var(--text3); background: var(--surface2); padding: 8px 12px; }
+.t thead th:first-child { border-radius: 8px 0 0 8px; } .t thead th:last-child { border-radius: 0 8px 8px 0; }
+.t tbody th, .t td { text-align: left; vertical-align: top; padding: 14px 12px; box-shadow: inset 0 -1px 0 var(--divider); }
+.t tbody th { font-weight: 700; } .t td { color: var(--text2); } .t td b { color: var(--text1); }
+.t tbody tr:last-child > * { box-shadow: none; }
+.num td:nth-child(2) { text-align: right; font-size: 15px; font-weight: 700; color: var(--text1); padding-right: 24px; } .num thead th:nth-child(2) { text-align: right; padding-right: 24px; }
+.plan td:nth-child(2) { color: var(--text1); background: var(--fill-weak); } .same { color: var(--text3); }
+.badge { display: inline-block; height: 22px; line-height: 22px; padding: 0 6px; border-radius: var(--radius-element); font-size: 12px; font-weight: 600; background: var(--fill-weak); color: var(--text2); white-space: nowrap; margin-right: 2px; }
+.badge.ok { background: var(--success-bg); color: var(--success-fg); } .badge.wait { background: var(--warning-bg); color: var(--warning-fg); }
+.cmp .nm { display: block; font-size: 15px; } .cmp .sub { display: block; color: var(--text3); font-weight: 500; }
+.cmp .tg { display: block; font-weight: 500; color: var(--text2); margin-top: 6px; } .cmp .ur { display: block; font-weight: 500; color: var(--text3); margin-top: 6px; }
+.cmp tbody tr:target > * { background: var(--accent-subtle); }
+.chips { display: flex; align-items: center; gap: 8px; } .chips[hidden] { display: none; }
+.chips-l { font-size: 13px; font-weight: 600; color: var(--text3); margin-right: 4px; flex-shrink: 0; }
+.chip { font: inherit; font-size: 13px; font-weight: 600; height: 32px; padding: 0 10px; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--text3); box-shadow: inset 0 0 0 1px var(--border); cursor: pointer; white-space: nowrap; transition: background 200ms var(--ease); }
+.chip[aria-pressed="true"] { background: var(--surface1); color: var(--text1); box-shadow: inset 0 0 0 1px var(--border-visible); }
+.chip[aria-pressed="false"] { text-decoration: line-through; }
+.off0 .c0, .off1 .c1, .off2 .c2, .off3 .c3 { display: none; }
+details summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent-text); padding: 12px 0; width: max-content; }
+.url .cap { max-width: 760px; }
+
+/* 금액 눈금자: 0 ~ 500억 원, 70억 = 14%, 200억 = 40% */
+.ruler { margin: 24px 0 28px; }
+.bar, .ruler ol { display: grid; grid-template-columns: 14fr 26fr 60fr; }
+.bar i { height: 16px; } .bar .a { background: var(--surface3); border-radius: 4px 0 0 4px; } .bar .b { background: var(--mark); } .bar .c { background: var(--neutral-fill); border-radius: 0 4px 4px 0; }
+.ruler ol { list-style: none; } .ruler li { padding: 10px 16px 12px 10px; box-shadow: inset 1px 0 0 var(--border-visible); }
+.ruler li b { display: block; } .ruler li span { display: block; font-size: 13px; line-height: 20px; color: var(--text2); }
+.ruler figcaption { margin-top: 8px; }
+main { padding-bottom: 96px; }
+
+@media (hover: hover) {
+  .lk:hover { text-decoration: underline; text-underline-offset: 2px; } .gnb nav a:hover { color: var(--text1); }
+  a.pt:hover span { background: var(--surface3); } .chip:hover { background: var(--hover); }
+}
+@media (max-width: 1023px) {
+  .open { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .kv > div, .quad > div { grid-template-columns: 180px minmax(0, 1fr); }
+}
+@media (max-width: 767px) {
+  .wrap { padding: 0 16px; }
+  .gnb .wrap { height: 52px; gap: 20px; padding-right: 0; } .gnb nav a { font-size: 13px; }
+  h1 { font-size: 28px; } h2 { font-size: 20px; } h3 { font-size: 17px; margin-top: 36px; } .p.lead { font-size: 15px; }
+  .open { padding-top: 24px; } h2.sm { margin-top: 24px; } section:not(.open) { padding-top: 56px; }
+  /* 좁은 화면의 지도는 위치만 보여 주고, 이름은 3장의 분류 목록으로 읽는다 */
+  .plot { height: 300px; margin-right: 0; } .pt.me small { display: none; } a.pt { visibility: hidden; } a.pt i { visibility: visible; pointer-events: none; } a.pt span { display: none; }
+  .pt.me span { left: auto; right: 12px; font-size: 13px; }
+  .q { font-size: 12px; line-height: 16px; max-width: 46%; }
+  .ax { font-size: 12px; } .key i:first-child { margin-left: 0; }
+  .alert { flex-direction: column; gap: 4px; }
+  .kv > div, .quad > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .quad .lk { display: inline-block; padding: 10px 0; }
+  .chips { overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; } .chip { flex-shrink: 0; height: 44px; }
+  /* 표를 카드로 바꾼다 (SKILL.md 2.8) */
+  .board { background: none; box-shadow: none; padding: 0; }
+  .t, .t tbody { display: block; } .t colgroup, .t thead { display: none; }
+  .t tbody tr { display: block; background: var(--surface1); border-radius: var(--radius-component); box-shadow: inset 0 0 0 1px var(--border); padding: 14px 16px; margin-bottom: 8px; }
+  .t tbody th, .t td { display: block; padding: 0; box-shadow: none; } .t tbody th { font-size: 15px; } .cmp tbody th { font-size: 13px; }
+  .t td { margin-top: 10px; } .t td::before { content: attr(data-l); display: block; font-size: 12px; font-weight: 600; line-height: 18px; color: var(--text3); }
+  .num td:nth-child(2) { text-align: left; font-size: 17px; } .plan td:nth-child(2) { background: none; }
+  .t.off0 .c0, .t.off1 .c1, .t.off2 .c2, .t.off3 .c3 { display: none; }
+  .cmp tbody tr:target { background: linear-gradient(var(--accent-subtle), var(--accent-subtle)), var(--surface1); } .cmp tbody tr:target > * { background: none; }
+  .ruler { display: grid; grid-template-columns: 16px minmax(0, 1fr); }
+  .bar, .ruler ol { grid-template-columns: none; grid-template-rows: 64px 72px 128px; } .bar i { height: auto; }
+  .bar .a { border-radius: 4px 4px 0 0; } .bar .c { border-radius: 0 0 4px 4px; }
+  .ruler li { padding: 6px 0 0 14px; box-shadow: inset 0 1px 0 var(--border-visible); } .ruler figcaption { grid-column: 1 / -1; }
+  details summary { padding: 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body { background: #FFFFFF; } .gnb, .chips, details { display: none; } section:not(.open) { padding-top: 32px; }
+  .t tr, .map, .ruler { break-inside: avoid; } h2, h3 { break-after: avoid; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="gnb"><div class="wrap"><a class="logo" href="#top">여신모아</a><nav aria-label="목차"><a href="#s1">개요</a><a href="#s2">시장·규제</a><a href="#s3">포지셔닝</a><a href="#s4">국내 서비스</a><a href="#s5">해외 서비스</a><a href="#s6">출처</a></nav></div></header>
+<main id="main"><div class="wrap" id="top">
+<section class="open">
+<div><h1>여신모아(LoanMoa)<br>벤치마킹 분석 자료</h1><p class="cap">작성일: 2026-12-11 / 개정일: 2026-12-21 (서비스 흐름도 기준으로 적용 방안 정리, 유사 서비스 벤치마킹 문서 통합)</p>
+<h2 class="sm">핵심 결론</h2><ul class="concl"><li>주선사가 올린 물건에 조합이 한도 안에서 참여 의향을 내고, 이를 모아 대주단 구성으로 잇는 <b>전용 서비스는 국내에서 찾지 못했다.</b></li><li>가장 가까운 것은 <b>딜매치</b>(범용 B2B 딜 마켓)와 <b>신협중앙회 연계대출</b>(중앙회 내부 제도)이다.</li><li>해외(미국, 독일, 스위스)에는 비슷한 구조가 10년 넘게 운영 중이다.</li></ul></div>
+<figure class="map"><div class="plot">
+<span class="q q2">주선기관 1:1 위탁<small>해당 거의 없음</small></span><span class="q q1">주선기관 주도 신디케이션<small>White Space</small></span><span class="q q3">개인·법인 1:1 대출 비교<small>레드오션</small></span><span class="q q4">차주·개발사 오픈 딜 소싱</span>
+<a class="pt" style="left:15%;bottom:15%" href="#bankmall"><i></i><span>뱅크몰·담비</span></a>
+<a class="pt" style="left:28%;bottom:25%" href="#loanbiz"><i></i><span>론앤비즈</span></a>
+<a class="pt" style="left:22%;bottom:35%" href="#piper"><i></i><span>파이퍼</span></a>
+<a class="pt ab" style="left:30%;bottom:42%" href="#financelobby"><i></i><span>Finance Lobby</span></a>
+<a class="pt" style="left:65%;bottom:40%" href="#dealmatch"><i></i><span>딜매치</span></a>
+<a class="pt" style="left:72%;bottom:48%" href="#p2p"><i></i><span>온투업 연계투자</span></a>
+<a class="pt" style="left:85%;bottom:78%" href="#cu"><i></i><span>신협중앙회 연계대출</span></a>
+<a class="pt ab" style="left:88%;bottom:85%" href="#loanstreet"><i></i><span>LoanStreet</span></a>
+<a class="pt ab lf" style="left:82%;bottom:90%" href="#vctrade"><i></i><span>vc trade</span></a>
+<a class="pt ab lf" style="left:75%;bottom:80%" href="#avana"><i></i><span>AVANA CUSO</span></a>
+<span class="pt me" style="left:80%;bottom:72%"><i></i><span>여신모아<small> (목표 위치)</small></span></span>
+</div><div class="ax"><span>단독 대주 매칭 (1:1)</span><span>다수 기관 공동 참여 (1:N)</span></div>
+<figcaption><span class="cap">위쪽은 주선 금융기관·운용사 게시, 아래쪽은 차주·일반 브로커 게시</span><span class="key"><i></i>국내<i class="ab"></i>해외<i class="me"></i>여신모아 목표</span></figcaption></figure>
+</section>
+<aside class="alert"><b>주의</b><p>유사 서비스 정보의 출처인 <code>report.html</code>(3장, 2026-10-04 기준)은 미검증 자료다. 국내 서비스의 법적 지위는 법률규제_크로스체크.md 4장에서 다시 확인했다. 기관 수와 거래액은 각 회사 발표나 보도 기준이다.</p></aside>
+
+<section><h2 id="s1">1. 조사 개요 및 벤치마킹 프레임워크</h2>
+<h3>1.1 프로젝트 맥락 요약</h3><p class="p lead">여신모아(LoanMoa)는 수십억~수천억 원 규모의 고액 담보대출 물건에 대해, 상호금융 조합(농협·수협·신협·새마을금고 등)의 여신 담당자가 소속 기관 한도 내에서 참여 의향을 밝히고 대주단을 구성할 수 있도록 돕는 B2B 대출 주선 플랫폼이다.</p><dl class="kv"><div><dt>핵심 문제 정의 (<code>prompt.txt</code> 기반)</dt><dd>기존에는 주선 담당자가 IM(투자설명자료)을 들고 여신 팀장·지점장·부점장을 개별 방문하는 인맥 영업으로 대주단을 모집해 왔으며, 개별 조합의 동일인 대출 한도(약 50억~100억 원)로 인해 거액 대출 시 다수 조합의 협력이 필수적이다.</dd></div><div><dt>기존 앱과의 차별 가설</dt><dd>기존 개인 담보대출 비교 앱(2~3억 원대 아파트 중심, 차주 요청 → 단일 금융사 매칭)과 달리, <b>주선사가 대형 담보 물건을 게시하고 다수 금융기관이 한도만큼 나눠 참여하는 역방향·신디케이션 구조</b>를 지향한다.</dd></div></dl>
+<h3>1.2 벤치마킹 5대 평가 축</h3><div class="board"><table class="t "><colgroup><col style="width:18%"><col style="width:41%"><col></colgroup><thead><tr><th scope="col">평가 축</th><th scope="col">핵심 점검 질문</th><th scope="col">여신모아 시사점</th></tr></thead><tbody>
+<tr><th scope="row">시장 포지셔닝</th><td data-l="핵심 점검 질문">차주 주도인가 주선사 주도인가, 단독 대주인가 공동 대주인가</td><td data-l="여신모아 시사점">국내 민간 디지털 플랫폼 중 상호금융 공동 참여 특화 공백 확인</td></tr>
+<tr><th scope="row">제품·기능 구조</th><td data-l="핵심 점검 질문">딜 게시 외에 심사 자료실(VDR), 선호 조건 매칭, 사후관리 중 무엇을 묶는가</td><td data-l="여신모아 시사점">앱은 자료 열람·질의응답·참여 의향 집계를 맡고, 현장 실사·중앙회 사전검토는 앱 밖에서 진행한 뒤 결과만 앱에 기록</td></tr>
+<tr><th scope="row">수익 모델·과금</th><td data-l="핵심 점검 질문">성공보수(성사 수수료)인가 구독료/정액제인가, 누구에게 부과하는가</td><td data-l="여신모아 시사점">광고비(앱 결제)와 성사 수수료(오프라인 청구)로 운영. 성사 연동 수수료는 대출 중개 대가로 볼 위험이 있어 본 개발 전 전문가 검토 필수</td></tr>
+<tr><th scope="row">규제·컴플라이언스</th><td data-l="핵심 점검 질문">인허가(중개업·겸영업무), 공동대출 한도, 권역 제한과 어떻게 정합성을 맞추는가</td><td data-l="여신모아 시사점">참여 15곳, 70억·200억 원 기준 안내와 운영자의 인허가(대출 주선 겸영업무 신고 등) 확인이 선행 조건</td></tr>
+<tr><th scope="row">신뢰·우회 방지</th><td data-l="핵심 점검 질문">정보 유출, 임직원 개인 일탈, 플랫폼 패싱(Bypass)을 어떻게 막는가</td><td data-l="여신모아 시사점">기관명·기관별 금액은 운영자만 열람, 비밀유지·비우회 서약, 열람 기록·워터마크, 운영자의 오프라인 기관 소개</td></tr>
+</tbody></table></div></section>
+
+<section><h2 id="s2">2. 국내 시장 및 규제 환경 벤치마크</h2>
+<h3>2.1 타겟 시장 규모 (상호금융권 현황)</h3><p class="p">금융감독원 및 관계부처 공개 통계 기준으로 국내 상호금융권의 외형과 건전성 지표는 다음과 같다.</p><div class="board"><table class="t num"><colgroup><col style="width:22%"><col style="width:22%"><col style="width:30%"><col></colgroup><thead><tr><th scope="col">구분</th><th scope="col">수치</th><th scope="col">기준 시점 및 출처</th><th scope="col">비고</th></tr></thead><tbody>
+<tr><th scope="row">전체 단위 조합·금고 수</th><td data-l="수치">약 3,437개소</td><td data-l="기준 시점 및 출처">농협·수협·신협·새마을금고·산림조합 합산 (국내 언론·국회 제출 자료)</td><td data-l="비고">잠재 기관 고객 풀(TAM)</td></tr>
+<tr><th scope="row">상호금융조합 총여신</th><td data-l="수치">540.2조 원</td><td data-l="기준 시점 및 출처">2025년 말 잠정 (금융감독원, 농·수·신·산림 기준)</td><td data-l="비고">전년 대비 약 3.5% 증가 (새마을금고 제외 수치)</td></tr>
+<tr><th scope="row">상호금융조합 총자산 / 총수신</th><td data-l="수치">790.0조 원 / 675.6조 원</td><td data-l="기준 시점 및 출처">2025년 말 잠정 (금융감독원)</td><td data-l="비고">풍부한 수신 대비 우량 여신처 발굴 니즈 상존</td></tr>
+<tr><th scope="row">5대 상호금융 평균 연체율</th><td data-l="수치">5~6%대</td><td data-l="기준 시점 및 출처">2026년 상반기 기준 (농협 5.22%, 신협 6.11%, 새마을금고 6.34%, 수협 6.82%)</td><td data-l="비고">고금리·부동산 침체로 부실 리스크 관리 강화</td></tr>
+</tbody></table></div>
+<h3>2.2 공동대출 핵심 규제 벤치마크 (금융위원회 제도개선 및 감독규정)</h3><p class="p">여신모아의 핵심 가설인 &quot;50억 원씩 10~20개 조합이 모여 500억~1,000억 원 대출 구성&quot;은 아래 감독규정의 직접적인 영향을 받는다.</p><figure class="ruler"><div class="bar"><i class="a"></i><i class="b"></i><i class="c"></i></div><ol>
+<li class="a"><b>70억 원 미만</b><span>공동대출을 권역 안으로 한정하는 방향</span></li>
+<li class="b"><b>70억 원 이상</b><span>소속 중앙회 사전검토 필수</span></li>
+<li class="c"><b>200억 원 이상</b><span>중앙회 필수 참여 또는 건전성 우수조합 요건 적용</span></li></ol>
+<figcaption class="cap">대출 금액 0원부터 500억 원까지의 구간. 근거는 아래 표의 금액 구간별 중앙회 관문과 권역 제한.</figcaption></figure><div class="board"><table class="t "><colgroup><col style="width:16%"><col style="width:42%"><col></colgroup><thead><tr><th scope="col">규제 항목</th><th scope="col">구체적 기준</th><th scope="col">플랫폼 기획·마케팅 반영 포인트</th></tr></thead><tbody>
+<tr><th scope="row">공동대출 총량 한도</th><td data-l="구체적 기준">공동대출 및 비우량 연계대출(중앙회 참여 30% 미만 또는 부동산 관련 등) 합산 <b>총여신의 20% 이내</b></td><td data-l="플랫폼 기획·마케팅 반영 포인트">담당자가 소속 조합의 한도를 확인한 뒤 참여 의향을 제출. 앱은 조합별 잔여 한도를 입력받거나 자동으로 거르지 않음</td></tr>
+<tr><th scope="row">금액 구간별 중앙회 관문</th><td data-l="구체적 기준"><b>70억 원 이상</b>: 소속 중앙회 사전검토 필수 / <b>200억 원 이상</b>: 중앙회 필수 참여 또는 건전성 우수조합 요건 적용</td><td data-l="플랫폼 기획·마케팅 반영 포인트">70억·200억 원 기준에 닿으면 운영자와 주선사에 안내. 중앙회 사전검토 자료 제출은 앱 밖에서 진행</td></tr>
+<tr><th scope="row">부동산·건설업 한도</th><td data-l="구체적 기준">부동산 PF 총대출의 <b>20% 이내</b>, 부동산업·건설업 각 <b>30% 이내</b>, <b>(부동산+건설+PF) 합산 50% 이내</b></td><td data-l="플랫폼 기획·마케팅 반영 포인트">초기 주력 상품을 PF/브릿지 대신 <b>준공 완료 임대상업용 부동산·기업 담보</b>로 포지셔닝</td></tr>
+<tr><th scope="row">권역 제한</th><td data-l="구체적 기준">권역 밖 차주 대출은 신규 취급액의 1/3 이내 제한 및 70억 원 미만 공동대출 권역 내 한정 방향</td><td data-l="플랫폼 기획·마케팅 반영 포인트">권역 안 조합에 먼저 알리고, 설정에 따라 다른 지역 담당자에게도 알리는 <b>권역 우선 알림</b>이 감독 방향과 부합</td></tr>
+<tr><th scope="row">대부업법 및 금소법</th><td data-l="구체적 기준">미등록 플랫폼이 성사/중개 대가를 수취할 경우 대부업법 위반 소지, 등록 시에도 차주 수취 제한 및 신협 등 금소법 적용 검토 필요</td><td data-l="플랫폼 기획·마케팅 반영 포인트">운영자(자산운용사)의 대출 주선 겸영업무 신고 등 인허가 확인, 앱 결제는 광고비로 한정, 성사 수수료는 오프라인 청구. 수수료 구조는 <b>본 개발 전 전문가 검토 필수</b></td></tr>
+</tbody></table></div></section>
+
+<section><h2 id="s3">3. 시장 포지셔닝 매트릭스</h2>
+<p class="p">국내외 대출 중개·참여 플랫폼을 <b>참여 대주 수(단독 vs 공동)</b> 및 <b>물건 개시 주체(차주·브로커 vs 주선 금융기관·운용사)</b> 기준으로 분류하면 다음과 같다.</p><dl class="quad"><div><dt>주선 금융기관·운용사 게시, 공동 참여</dt><dd><a class="lk" href="#cu">신협중앙회 연계대출</a>, <a class="lk" href="#loanstreet">LoanStreet</a>, <a class="lk" href="#vctrade">vc trade</a>, <a class="lk" href="#avana">AVANA CUSO</a>, <b>여신모아 (목표 위치)</b>, <a class="lk" href="#cct">Community Capital Technology</a></dd></div><div><dt>차주·브로커 게시, 공동 참여</dt><dd><a class="lk" href="#dealmatch">딜매치</a>, <a class="lk" href="#p2p">온투업 연계투자</a></dd></div><div><dt>차주·브로커 게시, 단독 대주</dt><dd><a class="lk" href="#bankmall">뱅크몰·담비</a>, <a class="lk" href="#loanbiz">론앤비즈</a>, <a class="lk" href="#piper">파이퍼</a>, <a class="lk" href="#financelobby">Finance Lobby</a>, <a class="lk" href="#lev">Lev·StackSource</a></dd></div><div><dt>주선 금융기관·운용사 게시, 단독 대주</dt><dd>해당 거의 없음</dd></div></dl>
+<p class="p">핵심 공백(White Space): 국내에서는 <b>제1사분면(주선사/운용사가 대형 딜을 올리고, 다수의 상호금융 조합이 한도 내에서 공동 참여하는 디지털 오픈·프라이빗 플랫폼)</b>을 점유한 민간 앱이 부재하다. 유일한 실질 대체재는 각 업권 중앙회(신협중앙회 연계대출 등)의 내부 제도이다.</p><p class="p">같은 기준으로 보면 도표에 없는 Lev·StackSource는 &quot;차주·브로커 게시, 단독 대주&quot;, Community Capital Technology는 &quot;금융기관 게시, 공동 참여&quot;에 속한다.</p>
+<h3>3.1 직접 경쟁자가 없는 이유 (가설)</h3><ol class="li"><li>큰 물건의 관문이 업권별 중앙회다. 신협중앙회는 연계대출로, 새마을금고중앙회는 200억 원 이상 참여 의무로 내부 처리한다.</li><li>공동대출 규제가 3년째 강해지고 있어 신규 진입에 좋은 시장으로 보이지 않는다.</li><li>대출 주선·중개에는 인허가가 필요해 일반 IT 회사가 수수료 플랫폼을 만들기 어렵다.</li><li>주선사에게 &quot;어느 조합이 어떤 물건을 받는지&quot;는 영업 자산이라 공개 플랫폼에 올릴 유인이 약하다. 여신모아는 다른 회원에게 주선사명을 숨기고 기관명은 운영자만 보게 해 이 부담을 줄인다.</li></ol></section>
+
+<section><h2 id="s4">4. 국내 유사 서비스 벤치마킹</h2>
+<h3>4.1 국내 주요 서비스 비교표</h3><div class="chips" role="group" aria-label="비교할 항목" hidden data-for="kr"><span class="chips-l">볼 항목</span><button type="button" class="chip" aria-pressed="true" data-c="0">거래 및 매칭 구조</button><button type="button" class="chip" aria-pressed="true" data-c="1">수익 모델</button><button type="button" class="chip" aria-pressed="true" data-c="2">강점 및 참고할 점</button><button type="button" class="chip" aria-pressed="true" data-c="3">한계 및 여신모아와의 차이</button></div>
+<div class="board"><table class="t cmp" id="kr"><colgroup><col style="width:25%"><col class="c0"><col class="c1"><col class="c2"><col class="c3"></colgroup><thead><tr><th scope="col">서비스명 (운영사), 핵심 타겟 및 취급 자산, 접속 URL</th><th scope="col" class="c0">거래 및 매칭 구조</th><th scope="col" class="c1">수익 모델</th><th scope="col" class="c2">강점 및 참고할 점</th><th scope="col" class="c3">한계 및 여신모아와의 차이</th></tr></thead><tbody>
+<tr id="dealmatch"><th scope="row"><span class="nm">딜매치 (웜블러드)</span><span class="tg">부동산 개발 PF, 브릿지론, 토지·자산 매입, 기업 딜 (시행사·금융사·자문사)</span><span class="ur">공식: <a class="lk" href="https://dealmatch.kr" target="_blank" rel="noopener">dealmatch.kr</a><br>운영사: <a class="lk" href="https://warmblood.kr" target="_blank" rel="noopener">warmblood.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">오픈마켓 및 프라이빗 마켓 병행. 등록 딜 규모 <b>약 14조 9,900억 원</b>(2026년 7월 보도 기준 493건, 회원 3,074명, 파트너사 472곳. 성사액이 아닌 등록액). 2023년 출시</td><td class="c1" data-l="수익 모델">매칭/이용 수수료 및 파트너 멤버십 (비공개 협의)</td><td class="c2" data-l="강점 및 참고할 점">국내 B2B 기업·부동산 딜 오픈마켓 중 가장 큰 유동성과 파트너 풀 보유. 생성형 AI(MCP) 연동 베타 도입</td><td class="c3" data-l="한계 및 여신모아와의 차이">범용 딜·PF 소싱 중심이며, 상호금융 조합별 동일인 한도·권역 알림·참여 금액 집계 기능은 확인되지 않음</td></tr>
+<tr id="cu"><th scope="row"><span class="nm">신협중앙회 연계대출</span><span class="tg">70억~500억 원 이상 거액 부동산·기업 담보 대출 (신협 조합 대상)</span><span class="ur">참고(딜사이트): <a class="lk" href="https://dealsite.co.kr/articles/163540" target="_blank" rel="noopener">dealsite.co.kr</a><br>신협 홈페이지: <a class="lk" href="https://www.cu.co.kr" target="_blank" rel="noopener">cu.co.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">신협중앙회가 거액 물건을 발굴해 일부(예: 500억 원 중 10억 원 수준)를 직접 맡고 나머지를 개별 조합(예: 49곳)에 배분</td><td class="c1" data-l="수익 모델">중앙회·주간 조합 주선/관리 수수료</td><td class="c2" data-l="강점 및 참고할 점"><b>가장 강력한 실질 대체재.</b> 중앙회 신뢰도와 전산망(이자 수취·배분) 결합</td><td class="c3" data-l="한계 및 여신모아와의 차이">앱 기반 상시 마켓플레이스가 아닌 내부 제도. 타 업권(농협·새마을금고·수협) 및 외부 운용사 딜을 교차 수용하기 어려움</td></tr>
+<tr id="loanbiz"><th scope="row"><span class="nm">론앤비즈 (신한은행)</span><span class="tg">중소·중견 법인의 신용대출, 부동산 담보, 기계기구 리스</span><span class="ur">참고(뉴스핌): <a class="lk" href="https://www.newspim.com/news/view/20250205000180" target="_blank" rel="noopener">newspim.com</a></span></th><td class="c0" data-l="거래 및 매칭 구조">법인이 비대면으로 대출을 신청하면 제휴 금융사가 제안서 제출 (스크래핑으로 재무서류 자동 수집)</td><td class="c1" data-l="수익 모델">제휴 금융사 중개 수수료 등</td><td class="c2" data-l="강점 및 참고할 점">제1금융권 주도의 법인 전용 비교 플랫폼. 서류 자동화 UX가 우수함</td><td class="c3" data-l="한계 및 여신모아와의 차이">차주(법인)가 1:1 비교 견적을 받는 구조이며, 출시 당시(2025년 2월) 제휴 18곳 중 상호금융은 1곳뿐이며 계약은 오프라인으로 진행. 공동 대주단 구성 기능 없음</td></tr>
+<tr id="piper"><th scope="row"><span class="nm">파이퍼 (공간의가치)</span><span class="tg">토지, 상가, 지식산업센터, 공장 등 비주거 부동산 담보대출</span><span class="ur">공식: <a class="lk" href="https://piper.loan" target="_blank" rel="noopener">piper.loan</a></span></th><td class="c0" data-l="거래 및 매칭 구조">AI 자동가치산정(AVM) 기반 담보 가치 평가(5단계 등급화 리포트 <code>파이퍼 프로</code>) 후 협약 금융기관 매칭</td><td class="c1" data-l="수익 모델">금융위 등록 대출중개업자 기반 중개 구조</td><td class="c2" data-l="강점 및 참고할 점">비주거 상업용 부동산 데이터·감정평가 역량을 결합해 상호금융을 대주로 연결한 선례</td><td class="c3" data-l="한계 및 여신모아와의 차이">건별·소액 1:1 매칭 위주이며 수백억 원대 공동대출(신디케이션) 구조가 아님</td></tr>
+<tr id="nplatform"><th scope="row"><span class="nm">엔플랫폼 (땅집고·트랜스파머·바른엔피엘)</span><span class="tg">금융기관 보유 부실채권(NPL)</span><span class="ur">공식: <a class="lk" href="https://www.nplatform.ai" target="_blank" rel="noopener">nplatform.ai</a><br>소개: <a class="lk" href="https://www.nplatform.ai/about" target="_blank" rel="noopener">nplatform.ai</a></span></th><td class="c0" data-l="거래 및 매칭 구조">채권 보유 금융기관이 물건을 익명 게시하면 AI 분석 후 매입사(투자자)와 직거래 연결</td><td class="c1" data-l="수익 모델">정보 제공 및 통신판매중개/플랫폼 수수료 구조</td><td class="c2" data-l="강점 및 참고할 점">민감한 금융 채권 거래에서 <b>익명 게시 + NDA 이후 상세 공개</b> 구조 및 통신판매중개 포지셔닝 선례</td><td class="c3" data-l="한계 및 여신모아와의 차이">대상 자산이 신규 여신이 아닌 부실채권(NPL) 매각에 한정됨</td></tr>
+<tr id="pfinfo"><th scope="row"><span class="nm">PF 정보 플랫폼 (대한주택건설협회)</span><span class="tg">주택사업자 PF 사업장 (2026년 9월 가동)</span><span class="ur">참고(이데일리): <a class="lk" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01945046645578152" target="_blank" rel="noopener">edaily.co.kr</a><br>협회 홈페이지: <a class="lk" href="https://www.khba.or.kr" target="_blank" rel="noopener">khba.or.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">사업자가 정보 입력 시 PM기관이 여신검토보고서 작성 후 등록 금융기관 제출·주선 연결</td><td class="c1" data-l="수익 모델">협회/PM 용역 기반</td><td class="c2" data-l="강점 및 참고할 점">표준화된 여신검토보고서를 중간 매개로 삼아 금융기관 심사 신뢰도를 높인 점</td><td class="c3" data-l="한계 및 여신모아와의 차이">주택 PF에 한정되며, 조합 단위 한도·권역 알림 UX 부재</td></tr>
+<tr id="pfopen"><th scope="row"><span class="nm">PF 정보공개 플랫폼 (금감원·금융협회)</span><span class="tg">구조조정·정리 대상 PF 사업장 (2025년 1월 구축)</span><span class="ur">공식(저축은행중앙회): <a class="lk" href="https://www.fsb.or.kr/sabpfinfo_0100.act" target="_blank" rel="noopener">fsb.or.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">부실·유의 PF 사업장 정보 및 담당자 연락처를 대주단/매입 희망 기관에 공개</td><td class="c1" data-l="수익 모델">공공 무료 (규제 대응)</td><td class="c2" data-l="강점 및 참고할 점">물건 정보 게시 → 기관 열람 구조의 공공 레퍼런스</td><td class="c3" data-l="한계 및 여신모아와의 차이">초기 정보 누락 등으로 시장 신뢰 확보 난항, 매칭·모집 트래킹 기능 없음</td></tr>
+<tr id="p2p"><th scope="row"><span class="nm">온투업 연계투자 (혁신금융서비스)</span><span class="tg">개인신용대출 등 (상호금융조합 10곳 지정, 2026년 1월)</span><span class="ur">참고(금융위): <a class="lk" href="https://www.fsc.go.kr/no010101/86157" target="_blank" rel="noopener">fsc.go.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">온투업 플랫폼이 모집·심사한 대출에 저축은행·상호금융조합이 분산 투자</td><td class="c1" data-l="수익 모델">온투업 플랫폼 수수료</td><td class="c2" data-l="강점 및 참고할 점"><b>상호금융 조합이 외부 플랫폼 물건에 분산 참여하는 제도권 선례</b></td><td class="c3" data-l="한계 및 여신모아와의 차이">혁신금융서비스 특례 기반이며 현재 개인신용대출 중심(대형 법인 부동산 담보와 상이)</td></tr>
+<tr id="bankmall"><th scope="row"><span class="nm">뱅크몰(대출딜러)·담비 등 개인 대출 비교</span><span class="tg">2~3억 원대 아파트 담보대출, 개인 신용대출</span><span class="ur">뱅크몰 공식: <a class="lk" href="https://bank-mall.co.kr" target="_blank" rel="noopener">bank-mall.co.kr</a><br>담비 참고(THE VC): <a class="lk" href="https://thevc.kr/bestfin" target="_blank" rel="noopener">thevc.kr</a></span></th><td class="c0" data-l="거래 및 매칭 구조">개인 차주가 조건 입력 시 대출상담사/금융사가 금리·한도 제안</td><td class="c1" data-l="수익 모델">금융사 모집수수료 (금소법 등록)</td><td class="c2" data-l="강점 및 참고할 점">직관적인 모바일 UI, 금리 비교 정렬</td><td class="c3" data-l="한계 및 여신모아와의 차이"><code>prompt.txt</code>에서 명시한 기존 앱으로, B2C·소액·1:1 구조라 여신모아 타겟과 완전히 다름</td></tr>
+</tbody></table></div><details class="url"><summary>국내 서비스 접속 URL 전체 보기</summary><p class="cap">접속 확인일: 2026-12-21. &quot;공식&quot;은 서비스 또는 운영사 사이트, &quot;참고&quot;는 공식 주소를 확인하지 못했거나 별도 사이트가 없어 대신 넣은 기사·보도자료다.</p><div class="board"><table class="t url"><colgroup><col style="width:22%"><col style="width:8%"><col style="width:38%"><col></colgroup><thead><tr><th scope="col">서비스명</th><th scope="col">구분</th><th scope="col">URL</th><th scope="col">비고</th></tr></thead><tbody>
+<tr><th scope="row">딜매치</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://dealmatch.kr" target="_blank" rel="noopener">https://dealmatch.kr</a></td><td data-l="비고">운영사 웜블러드: <a class="lk" href="https://warmblood.kr" target="_blank" rel="noopener">https://warmblood.kr</a></td></tr>
+<tr><th scope="row">신협중앙회 연계대출</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://dealsite.co.kr/articles/163540" target="_blank" rel="noopener">https://dealsite.co.kr/articles/163540</a></td><td data-l="비고">내부 제도라 전용 사이트 없음. 연계대출 구조를 설명한 딜사이트 기사. 신협 홈페이지: <a class="lk" href="https://www.cu.co.kr" target="_blank" rel="noopener">https://www.cu.co.kr</a></td></tr>
+<tr><th scope="row">론앤비즈</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://www.newspim.com/news/view/20250205000180" target="_blank" rel="noopener">https://www.newspim.com/news/view/20250205000180</a></td><td data-l="비고">공식 주소 미확인. 출시 기사(뉴스핌, 2025.2.5)</td></tr>
+<tr><th scope="row">파이퍼</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://piper.loan" target="_blank" rel="noopener">https://piper.loan</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">엔플랫폼</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://www.nplatform.ai" target="_blank" rel="noopener">https://www.nplatform.ai</a></td><td data-l="비고">서비스 소개: <a class="lk" href="https://www.nplatform.ai/about" target="_blank" rel="noopener">https://www.nplatform.ai/about</a></td></tr>
+<tr><th scope="row">PF 정보 플랫폼 (대한주택건설협회)</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01945046645578152" target="_blank" rel="noopener">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=01945046645578152</a></td><td data-l="비고">플랫폼 전용 주소 미확인. 가동 기사(이데일리). 협회 홈페이지: <a class="lk" href="https://www.khba.or.kr" target="_blank" rel="noopener">https://www.khba.or.kr</a></td></tr>
+<tr><th scope="row">PF 정보공개 플랫폼 (금감원·금융협회)</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://www.fsb.or.kr/sabpfinfo_0100.act" target="_blank" rel="noopener">https://www.fsb.or.kr/sabpfinfo_0100.act</a></td><td data-l="비고">저축은행중앙회의 PF사업장 매각물건 정보 페이지</td></tr>
+<tr><th scope="row">온투업 연계투자</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://www.fsc.go.kr/no010101/86157" target="_blank" rel="noopener">https://www.fsc.go.kr/no010101/86157</a></td><td data-l="비고">단일 서비스가 아닌 제도. 금융위 지정 보도자료(2026.1.28)</td></tr>
+<tr><th scope="row">뱅크몰</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://bank-mall.co.kr" target="_blank" rel="noopener">https://bank-mall.co.kr</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">담비 (베스트핀)</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://thevc.kr/bestfin" target="_blank" rel="noopener">https://thevc.kr/bestfin</a></td><td data-l="비고">공식 주소 미확인. 기업정보 페이지(THE VC)</td></tr>
+</tbody></table></div></details>
+<h3>4.2 국내 벤치마킹 핵심 교훈</h3><ol class="pts"><li><h4>신뢰가 정보의 양을 이긴다</h4><p>금감원 PF 정보공개 플랫폼과 주건협 PF 플랫폼 사례에서 보듯, 단순 리스트 나열만으로는 기관이 움직이지 않는다. 여신모아는 광고비를 결제하면 운영자 검토 없이 바로 게시하므로, <b>필수 자료·동의서와 게시 후 점검(일시 중지·강제 종료)</b>으로 자료의 신뢰를 지켜야 한다. 사전 검토용 요약 1장 자동 생성은 개선 후보다.</p></li><li><h4>중앙회를 적이 아닌 파트너/규범으로 수용해야 한다</h4><p>신협중앙회 연계대출이나 새마을금고 공동대출 통제가 강한 만큼, 중앙회 사전검토(70억 이상)·참여(200억 이상) 문턱을 운영자와 주선사에게 미리 안내해야 한다. 사전검토 자체는 앱 밖에서 운영자·주선사가 진행한다.</p></li><li><h4>법적 지위 확보가 선행 조건이다</h4><p>파이퍼(등록 중개업자), 엔플랫폼(통신판매중개·정보제공), 온투업(혁신금융서비스) 모두 규제 틀 안에서 모델을 설계했다. 여신모아도 자산운용사가 운영하는 구조이므로, 운영자의 <b>대출 주선 겸영업무 신고 등 인허가</b>와 성사 수수료의 적법성을 본 개발 전에 확인해야 한다.</p></li></ol></section>
+
+<section><h2 id="s5">5. 해외 선도 서비스 벤치마킹</h2>
+<p class="p">미국 신협(Credit Union) 및 지역은행은 한국 상호금융과 마찬가지로 동일 차주 한도와 지역 유대, 포트폴리오 집중 규제 때문에 <b>참여대출(Loan Participation)</b> 시장이 매우 발달해 있으며, 유럽 또한 디지털 신디케이트론 인프라가 성숙해 있다.</p>
+<h3>5.1 해외 주요 서비스 비교표</h3><div class="chips" role="group" aria-label="비교할 항목" hidden data-for="ov"><span class="chips-l">볼 항목</span><button type="button" class="chip" aria-pressed="true" data-c="0">핵심 제품·기능 구성</button><button type="button" class="chip" aria-pressed="true" data-c="1">수익 모델 (Pricing)</button><button type="button" class="chip" aria-pressed="true" data-c="2">여신모아에 주는 핵심 시사점</button></div>
+<div class="board"><table class="t cmp" id="ov"><colgroup><col style="width:25%"><col class="c0"><col class="c1"><col class="c2"></colgroup><thead><tr><th scope="col">서비스명 (국가·설립), 타겟 및 포지셔닝, 접속 URL</th><th scope="col" class="c0">핵심 제품·기능 구성</th><th scope="col" class="c1">수익 모델 (Pricing)</th><th scope="col" class="c2">여신모아에 주는 핵심 시사점</th></tr></thead><tbody>
+<tr id="loanstreet"><th scope="row"><span class="nm">LoanStreet</span><span class="sub">(미국 · 2013)</span><span class="tg">미국 신협(Credit Union) 및 지역은행 대상 참여대출 마켓플레이스·포트폴리오 SW (고객 1,200곳 이상 발표)</span><span class="ur">공식: <a class="lk" href="https://loan-street.com" target="_blank" rel="noopener">loan-street.com</a><br>마켓플레이스: <a class="lk" href="https://loan-street.com/solutions/marketplace/" target="_blank" rel="noopener">loan-street.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">딜 마켓플레이스 + 표준 계약서 + 전자서명 + 자동 송금·정산 리포팅 + <em>Performance Analytics</em>(수익률·조기상환 시나리오 분석)</td><td class="c1" data-l="수익 모델 (Pricing)"><b>가입 무료</b> + 거래 건당 <b>고정 정액 수수료(Flat Fee)</b> + 포트폴리오 관리 SaaS 구독 + 고급 분석 모듈 옵션</td><td class="c2" data-l="여신모아에 주는 핵심 시사점">가입 무료와 <b>정액 수수료</b>로 비용을 투명하게 한 점은 정액 광고비 설계에 참고. 계약·정산까지 앱에 넣은 구조는 약정·정산을 앱 밖에서 하는 여신모아와 다름</td></tr>
+<tr id="avana"><th scope="row"><span class="nm">AVANA CUSO</span><span class="sub">(미국)</span><span class="tg">신협 전용 상업용 부동산(CRE) 참여대출 CUSO (신협당 200만~1,500만 달러 참여)</span><span class="ur">공식: <a class="lk" href="https://avanacuso.com" target="_blank" rel="noopener">avanacuso.com</a><br>Participations Desk: <a class="lk" href="https://avanacapital.com/news/avana-cuso-launches-user-friendly-participations-desk-for-credit-unions/" target="_blank" rel="noopener">avanacapital.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성"><em>Participations Desk</em> 포털에서 신협이 희망 금리·최대 참여 한도·선호 자산을 설정하고 활성 CRE 딜을 직접 평가·선택</td><td class="c1" data-l="수익 모델 (Pricing)">CUSO 구조의 심사·사후관리·서비스 수수료</td><td class="c2" data-l="여신모아에 주는 핵심 시사점">자산군(상업용 부동산), 티켓 사이즈(수십억~200억 원대), <b>선호 조건 셀프 관리 포털</b> 개념이 여신모아와 가장 흡사함. 단, 여신모아의 알림 조건은 지역·금액·담보 유형이고, 심사도 운영사가 아닌 각 조합이 맡음</td></tr>
+<tr id="cct"><th scope="row"><span class="nm">Community Capital Technology (CCT) &amp; Participate</span><span class="sub">(미국)</span><span class="tg">돈을 옮기지 않는 중립형 디지털 대출 매칭 게시판(CCT) + 참여대출 워크플로우 자동화(Participate, 2023년 분사, 750곳 이상 이용) 양사 전략적 제휴</span><span class="ur">CCT 참고(GARP): <a class="lk" href="https://www.garp.org/risk-intelligence/credit/asset-exchange-customized-advice-231208" target="_blank" rel="noopener">garp.org</a><br>Participate 공식: <a class="lk" href="https://participateloan.com" target="_blank" rel="noopener">participateloan.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">선호 조건 기반 자동 매칭, <b>입찰 수락 전까지 익명 유지(CCT)</b>, 통지·문서·전자서명·원리금 분배 자동화(Participate). CCT는 신협 연합체·대형은행에 화이트라벨로 공급, Participate는 2026년 6월 은행 여신시스템(Baker Hill)에 통합</td><td class="c1" data-l="수익 모델 (Pricing)">플랫폼 이용·연동 라이선스 및 SaaS</td><td class="c2" data-l="여신모아에 주는 핵심 시사점"><b>익명 매칭</b> 원칙은 여신모아와 같음. 다만 여신모아는 의향 제출이나 성사 후에도 앱에 기관명을 공개하지 않고, 차주 자료는 서약한 여신 담당자에게 공개. 중앙회·여신시스템 연동은 현재 범위에 없음</td></tr>
+<tr id="bancalliance"><th scope="row"><span class="nm">BancAlliance</span><span class="sub">(미국 · 2011)</span><span class="tg">400개 이상 회원 지역은행 컨소시엄</span><span class="ur">공식: <a class="lk" href="https://bancalliance.com" target="_blank" rel="noopener">bancalliance.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">운용사가 대출을 발굴·심사해 <b>일부를 직접 보유</b>하고, 회원 은행이 건별로 참여 결정</td><td class="c1" data-l="수익 모델 (Pricing)">컨소시엄·운용 관리 수수료</td><td class="c2" data-l="여신모아에 주는 핵심 시사점"><b>이중 심사 + 주선자 동반 보유(Skin in the Game)</b>가 참여 기관의 신뢰를 만드는 장치. 여신모아 흐름에는 동반 보유 요건이 없으므로 참고 사례로만 활용</td></tr>
+<tr id="vctrade"><th scope="row"><span class="nm">vc trade</span><span class="sub">(독일 · 2016)</span><span class="tg">유럽 사모채(Schuldschein)·신디케이트론 디지털 인프라 (누적 900억 유로 이상, 기관 1,600곳 이상(2026년 7월 기준), UniCredit 지분 투자)</span><span class="ur">공식: <a class="lk" href="https://www.vc-trade.de/welcome/" target="_blank" rel="noopener">vc-trade.de</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">발행사-주선은행-투자자 기존 밸류체인을 유지한 채 딜 게시, VDR(자료실), 문서 관리, 배정(Allocation) 디지털화</td><td class="c1" data-l="수익 모델 (Pricing)">기관·트랜잭션 인프라 이용료</td><td class="c2" data-l="여신모아에 주는 핵심 시사점"><b>주선은행을 배제하지 않고 프로세스 안에 수용</b>해 초기 공급 저항을 없앤 대표 사례. 주선사를 물건 등록 주체로 둔 점이 같음. 단, 여신모아는 배정을 오프라인으로 협의하고 주선사에게 집계값만 공개</td></tr>
+<tr id="financelobby"><th scope="row"><span class="nm">Finance Lobby</span><span class="sub">(미국)</span><span class="tg">상업용 부동산(CRE) 대출 마켓플레이스 (검증 대주 13,000곳 이상 네트워크)</span><span class="ur">공식: <a class="lk" href="https://financelobby.com" target="_blank" rel="noopener">financelobby.com</a><br>요금제: <a class="lk" href="https://financelobby.com/pricing" target="_blank" rel="noopener">financelobby.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">브로커/차주가 딜을 올리면 조건이 맞는 대주만 견적 제출. 딜 메모·비교표(Comps)·AI 자동화 제공</td><td class="c1" data-l="수익 모델 (Pricing)"><b>대주(금융기관) 완전 무료</b> / 브로커·차주 <b>월 구독료</b> (Basic $0, 연 결제 시 Standard $199/월·Pro $399/월, 월 결제 시 $249/월·$499/월) + 직접 배치 정액($999) 옵션</td><td class="c2" data-l="여신모아에 주는 핵심 시사점"><b>대주를 무료화</b>해 유입 마찰을 없앤 점은 여신모아와 같은 방향. 등록자 과금은 월 구독이 아니라 물건당 정액 광고비라는 점이 다름</td></tr>
+<tr id="loanboox"><th scope="row"><span class="nm">Loanboox</span><span class="sub">(스위스)</span><span class="tg">지자체·공기업·기관 대상 대출 요청 마켓플레이스</span><span class="ur">공식: <a class="lk" href="https://loanboox.com/en/" target="_blank" rel="noopener">loanboox.com</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">차주의 대출 요청에 은행·보험·연기금이 금리 입찰</td><td class="c1" data-l="수익 모델 (Pricing)">차주에게 만기 1년당 1bp(0.01%) 수수료 → 저마진 한계로 부동산·SW 사업으로 피벗</td><td class="c2" data-l="여신모아에 주는 핵심 시사점">거래 총액(GMV)이 커도 요율이 극도로 낮거나 고정비가 무거우면 플랫폼 단독 수익성이 낮음. 기관이 금리를 제시하는 방식은 법률 위험 때문에 여신모아에 적용하지 않음(1단계는 금리 고정형)</td></tr>
+<tr id="lev"><th scope="row"><span class="nm">Lev / StackSource / Janover</span><span class="sub">(미국)</span><span class="tg">상업용 부동산 대출 중개 마켓플레이스</span><span class="ur">Lev 공식: <a class="lk" href="https://www.lev.com" target="_blank" rel="noopener">lev.com</a><br>StackSource 공식: <a class="lk" href="https://www.stacksource.com" target="_blank" rel="noopener">stacksource.com</a><br>Janover 공식: <a class="lk" href="https://janover.co" target="_blank" rel="noopener">janover.co</a></span></th><td class="c0" data-l="핵심 제품·기능 구성">차주와 대주 연결 후 성사 시 브로커리지 성공보수 수취</td><td class="c1" data-l="수익 모델 (Pricing)">거래 성사 수수료(성공보수) 중심</td><td class="c2" data-l="여신모아에 주는 핵심 시사점">금리 상승기 거래 절벽과 <b>차주-대주의 플랫폼 우회 거래(Circumvention/Bypass)</b>로 감원·매각·브로커용 AI SaaS 피벗을 겪음. 여신모아도 성사 수수료를 받으므로 비우회 약정과 기관명 비공개가 필수</td></tr>
+</tbody></table></div><details class="url"><summary>해외 서비스 접속 URL 전체 보기</summary><p class="cap">접속 확인일: 2026-12-21. 구분 기준은 4.1의 국내 서비스 접속 URL 표와 같다.</p><div class="board"><table class="t url"><colgroup><col style="width:22%"><col style="width:8%"><col style="width:38%"><col></colgroup><thead><tr><th scope="col">서비스명</th><th scope="col">구분</th><th scope="col">URL</th><th scope="col">비고</th></tr></thead><tbody>
+<tr><th scope="row">LoanStreet</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://loan-street.com" target="_blank" rel="noopener">https://loan-street.com</a></td><td data-l="비고">마켓플레이스 소개: <a class="lk" href="https://loan-street.com/solutions/marketplace/" target="_blank" rel="noopener">https://loan-street.com/solutions/marketplace/</a></td></tr>
+<tr><th scope="row">AVANA CUSO</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://avanacuso.com" target="_blank" rel="noopener">https://avanacuso.com</a></td><td data-l="비고">Participations Desk 소개: <a class="lk" href="https://avanacapital.com/news/avana-cuso-launches-user-friendly-participations-desk-for-credit-unions/" target="_blank" rel="noopener">https://avanacapital.com/news/avana-cuso-launches-user-friendly-participations-desk-for-credit-unions/</a></td></tr>
+<tr><th scope="row">Participate</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://participateloan.com" target="_blank" rel="noopener">https://participateloan.com</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">Community Capital Technology (CCT)</th><td data-l="구분"><span class="badge">참고</span></td><td data-l="URL"><a class="lk" href="https://www.garp.org/risk-intelligence/credit/asset-exchange-customized-advice-231208" target="_blank" rel="noopener">https://www.garp.org/risk-intelligence/credit/asset-exchange-customized-advice-231208</a></td><td data-l="비고">공식 주소 미확인. CCT 마켓플레이스를 다룬 GARP 기사</td></tr>
+<tr><th scope="row">BancAlliance</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://bancalliance.com" target="_blank" rel="noopener">https://bancalliance.com</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">vc trade</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://www.vc-trade.de/welcome/" target="_blank" rel="noopener">https://www.vc-trade.de/welcome/</a></td><td data-l="비고">vc-trade.com은 무관한 일본 사이트이므로 주의</td></tr>
+<tr><th scope="row">Finance Lobby</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://financelobby.com" target="_blank" rel="noopener">https://financelobby.com</a></td><td data-l="비고">요금제: <a class="lk" href="https://financelobby.com/pricing" target="_blank" rel="noopener">https://financelobby.com/pricing</a></td></tr>
+<tr><th scope="row">Loanboox</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://loanboox.com/en/" target="_blank" rel="noopener">https://loanboox.com/en/</a></td><td data-l="비고">현재 첫 화면은 금융 소프트웨어 Fincetra 중심으로 소개</td></tr>
+<tr><th scope="row">Lev</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://www.lev.com" target="_blank" rel="noopener">https://www.lev.com</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">StackSource</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://www.stacksource.com" target="_blank" rel="noopener">https://www.stacksource.com</a></td><td data-l="비고"></td></tr>
+<tr><th scope="row">Janover</th><td data-l="구분"><span class="badge">공식</span></td><td data-l="URL"><a class="lk" href="https://janover.co" target="_blank" rel="noopener">https://janover.co</a></td><td data-l="비고">현재 Janover Capital 이름으로 상업용 부동산 대출 자문·주선을 소개</td></tr>
+</tbody></table></div></details>
+<h3>5.2 해외 사례에서 배울 점과 여신모아 적용</h3><div class="board"><table class="t "><colgroup><col style="width:22%"><col style="width:36%"><col></colgroup><thead><tr><th scope="col">배울 점</th><th scope="col">해외 근거</th><th scope="col">여신모아 적용 (서비스 흐름도 기준)</th></tr></thead><tbody>
+<tr><th scope="row"><b>주선자를 절차 안에 둔다</b></th><td data-l="해외 근거">vc trade는 기존 절차를 그대로 디지털화했고, Lev는 브로커 대체를 접고 브로커용 소프트웨어로 바꿨다</td><td data-l="여신모아 적용 (서비스 흐름도 기준)"><span class="badge ok">반영</span> 주선사가 직접 물건을 등록하고 조건을 정한다. 참여 의향 현황은 기관 수·금액 합계·모집률만 본다</td></tr>
+<tr><th scope="row"><b>성공보수에만 기대지 않는다</b></th><td data-l="해외 근거">Lev, StackSource, Janover는 거래가 줄자 버티지 못했다. Finance Lobby는 구독료를 택했다</td><td data-l="여신모아 적용 (서비스 흐름도 기준)"><span class="badge wait">일부 반영</span> 정액 광고비(앱 결제, 잠정 1건당 100만 원)와 성사 수수료(오프라인 청구)를 함께 둔다. 성사 수수료는 우회 거래와 대출 중개 대가 위험이 남아 본 개발 전 전문가 검토가 필요하다</td></tr>
+<tr><th scope="row"><b>게시판에 계약과 사후관리를 붙인다</b></th><td data-l="해외 근거">LoanStreet, Participate는 표준 계약, 전자서명, 보고, 송금 관리로 반복 사용을 만들었다</td><td data-l="여신모아 적용 (서비스 흐름도 기준)"><span class="badge ">범위 밖</span> 대출 약정·실행은 앱 밖에서 한다. 앱은 질의응답, 참여 의향 집계, 심사 승인 금액·마감 결과 기록까지 맡는다</td></tr>
+<tr><th scope="row"><b>주선자가 일부를 직접 들고 간다</b></th><td data-l="해외 근거">미국 연방 신협 규정은 원 대주가 최소 10%를 보유하도록 한다</td><td data-l="여신모아 적용 (서비스 흐름도 기준)"><span class="badge ">해당 없음</span> 주선사의 보유 요건은 서비스 흐름도에 없어 참고 사례로만 둔다</td></tr>
+<tr><th scope="row"><b>참여 기관이 스스로 심사할 수 있게 한다</b></th><td data-l="해외 근거">미국 FDIC는 주선 기관 과신, 특히 영업 지역 밖 대출이 손실로 이어졌다고 지적했다(FIL-49-2015)</td><td data-l="여신모아 적용 (서비스 흐름도 기준)"><span class="badge ok">반영</span> 서약한 여신 담당자가 차주 자료를 열람하고, 각 조합이 심사·현장 실사를 앱 밖에서 한 뒤 심사 승인 금액이나 부결을 입력한다. 게시 전 검토가 없으므로 필수 자료와 게시 후 점검이 중요하다</td></tr>
+</tbody></table></div><p class="p">기관이 금리를 제시하는 방식(Loanboox)은 대출 비교·중개로 볼 위험이 있어 적용하지 않는다. 1단계는 주선사가 금리와 조건을 하나로 정하는 금리 고정형이다.</p></section>
+
+
+<section><h2 id="s6">6. 참고 출처</h2><dl class="kv src"><div><dt>국내 통계 및 정책</dt><dd>금융감독원(2025년 말 상호금융조합 영업실적 잠정), 금융위원회 상호금융 제도개선 방안 및 상호금융업감독규정 개정 보도자료, 2026년 상반기 상호금융 연체율 보도</dd></div><div><dt>국내 서비스</dt><dd>딜매치(<a class="lk" href="https://www.venturesquare.net/1099362" target="_blank" rel="noopener">벤처스퀘어, 2026.7.16</a>, warmblood.kr, dealmatch.kr), 신협중앙회 연계대출(딜사이트, 2026.6.16), 주건협 PF 정보 플랫폼(이데일리), 신한은행 론앤비즈(뉴스핌, 2025.2.5), 공간의가치 파이퍼(데일리한국, piper.loan), 뱅크몰(파이낸셜뉴스), 온투업 연계투자 지정(금융위, 2026.1.28), PF 정보공개 플랫폼(한국경제), 엔플랫폼(nplatform.ai)</dd></div><div><dt>해외 서비스</dt><dd>LoanStreet(loan-street.com), Finance Lobby(financelobby.com/pricing), AVANA CUSO(avanacuso.com, avanacapital.com), Participate &amp; Community Capital Technology(participateloan.com), BancAlliance(American Banker), vc trade(BeBeez, 2026.9, UniCredit 지분 투자), Loanboox(Börsen-Zeitung), Lev, StackSource, Janover(10-K)</dd></div><div><dt>해외 규정</dt><dd>미국 신협 참여대출 규정(12 CFR 701.22), FDIC FIL-49-2015</dd></div><div><dt>프로젝트 내부 문서</dt><dd><code>02.기획문서/사용자여정_서비스흐름도_20261216_1235.html</code>, <code>PRD.md</code>, <code>00.통합자료실/고객자료/prompt.txt</code>, <code>00.통합자료실/고객자료/loan-moa/prototype/report.html</code>, <code>10. 디자인/yeosinmoa-v3-design/SKILL.md</code></dd></div><div><dt>기준 문서</dt><dd><code>02.기획문서/사용자여정_서비스흐름도_20261216_1235.html</code>(이하 &quot;서비스 흐름도&quot;, 적용 방안이 다를 때 우선), <code>PRD.md</code>, <code>00.통합자료실/고객자료/prompt.txt</code>, <code>00.통합자료실/고객자료/loan-moa/prototype/report.html</code></dd></div><div><dt>목적</dt><dd>여신모아(고액 대출 물건 공동 참여 중개 플랫폼)의 1단계 웹 MVP 고도화 및 2단계 본 사업·마케팅 전략 수립을 위한 국내외 유사 서비스, 시장·규제 환경, 수익 모델 벤치마킹</dd></div></dl></section>
+</div></main>
+<script>
+// 비교판: 볼 항목을 켜고 끈다. 마지막 하나는 끌 수 없다.
+document.querySelectorAll('.chips').forEach(g => {
+  g.hidden = false;
+  const table = document.getElementById(g.dataset.for);
+  g.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') === 'true';
+    if (on && g.querySelectorAll('[aria-pressed="true"]').length === 1) return;
+    b.setAttribute('aria-pressed', String(!on));
+    table.classList.toggle('off' + b.dataset.c, on);
+  });
+});
+// 지금 읽는 장을 목차에 표시한다
+const links = [...document.querySelectorAll('.gnb nav a')];
+const heads = links.map(a => document.querySelector(a.getAttribute('href')));
+let now = -2;
+const mark = () => {
+  let i = heads.filter(h => h.getBoundingClientRect().top < 140).length - 1;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = heads.length - 1;
+  if (i === now) return;
+  now = i;
+  links.forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  links[0].parentElement.scrollLeft = i < 0 ? 0 : links[i].offsetLeft - 16;
+};
+addEventListener('scroll', mark, { passive: true });
+mark();
+</script>
+</body>
+</html>
