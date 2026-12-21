@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
 <style>
+/* avoid-ai-design-ignore-file: T7, L4, SD4d — Pretendard Variable 은 jsDelivr 링크로 로드되고, 가운뎃점(·)은 UX라이팅가이드의 한국어 표기 규칙이며, 숫자 묶음은 마케팅 지표가 아니라 화면의 실제 데이터다 */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
   --n-0: #FFFFFF; --n-50: #F6F7F8; --n-100: #EFF1F3; --n-200: #E3E6EA; --n-300: #CDD2D8; --n-500: #848B94; --n-600: #646B74; --n-700: #474D55; --n-800: #2F343A; --n-900: #1B1E22;
@@ -43,8 +44,6 @@ a { color: inherit; text-decoration: none; }
 /* Browser frame */
 .frame { max-width: 1400px; margin: 0 auto; border-radius: var(--radius-container); overflow: hidden; box-shadow: var(--shadow-3), inset 0 0 0 1px var(--border); background: var(--bg); }
 .frame-bar { height: 44px; background: var(--surface2); display: flex; align-items: center; gap: var(--space-md); padding: 0 var(--space-md); box-shadow: inset 0 -1px 0 var(--border); }
-.dots { display: flex; gap: 6px; }
-.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--n-300); }
 .url { flex: 1; max-width: 520px; margin: 0 auto; height: 28px; border-radius: var(--radius-control); background: var(--surface1); box-shadow: inset 0 0 0 1px var(--border); display: flex; align-items: center; gap: 6px; padding: 0 var(--space-ms); font-size: var(--caption); color: var(--text3); }
 .url i { color: var(--success); font-size: 12px; }
 .frame-title { font-size: var(--caption); color: var(--text3); width: 220px; text-align: right; }
@@ -180,6 +179,14 @@ a { color: inherit; text-decoration: none; }
 .toast b { color: var(--b-300); font-weight: 700; margin-left: 4px; }
 .main-wrap { position: relative; }
 
+/* 키보드 포커스: tokens.md 상태 규칙(입력류 안쪽 1.5px, 나머지 안쪽 2px 블루). outline 으로 그려 컴포넌트의 box-shadow 와 겹치지 않게 한다 */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+input:focus-visible, textarea:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -1.5px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
 .view-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface1); box-shadow: var(--shadow-3); z-index: 100; }
 .view-link { height: 32px; padding: 0 12px; border-radius: var(--radius-control); display: inline-flex; align-items: center; font-size: var(--label); font-weight: 600; color: var(--text3); }
 .view-link.on { background: var(--fill-weak); color: var(--text1); box-shadow: inset 0 0 0 0.5px var(--hairline-half); }
@@ -288,7 +295,6 @@ a { color: inherit; text-decoration: none; }
 <body>
 <div class="frame">
   <div class="frame-bar">
-    <div class="dots"><i></i><i></i><i></i></div>
     <div class="url"><i class="ph ph-lock-simple"></i>yeosinmoa.app/compare/credit</div>
     <div class="frame-title">여신모아 · 신용대출 금리 비교</div>
   </div>
@@ -403,10 +409,10 @@ a { color: inherit; text-decoration: none; }
 
 <nav class="view-bar">
   <a class="view-link" href="preview.html">Preview</a>
-  <a class="view-link" href="component-library.html">Components</a>
   <a class="view-link" href="landing-page.html">Landing</a>
-  <a class="view-link on" href="app-screen.html">App</a>
+  <a class="view-link on" href="app-screen.html">Web</a>
   <a class="view-link" href="mobile-screen.html">Mobile</a>
+  <a class="view-link" href="component-library.html">Components</a>
 </nav>
 <script>
 document.querySelectorAll('a:not(.view-link)').forEach(a => a.addEventListener('click', e => e.preventDefault()));

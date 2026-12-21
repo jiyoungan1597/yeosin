@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여신모아 프로젝트 자료</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 여신모아 v3 디자인 시스템 토큰 */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light;--bg:#F6F7F8;--surface1:#FFF;--surface3:#E3E6EA;--border:rgba(27,30,34,.08);--text1:#1B1E22;--text2:#474D55;--text3:#646B74;--accent:#3182F6;--accent-text:#1B5BC4;--hover:rgba(27,30,34,.05);--pressed:rgba(27,30,34,.08);--ink:#2F343A;--ease:cubic-bezier(.2,0,0,1)}
+[hidden]{display:none!important}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;font-weight:500;line-height:1.6;background:var(--bg);color:var(--text1);font-variant-numeric:tabular-nums;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+h1:focus,iframe:focus{outline:none}
+
+/* 인트로 */
+.intro{min-height:100vh;min-height:100dvh;max-width:1200px;margin:0 auto;padding:64px 24px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:48px 80px}
+.lead{align-self:center}
+h1{font-size:64px;font-weight:700;line-height:1.15;letter-spacing:-.03em}
+.sum{font-size:17px;color:var(--text2);margin-top:16px;max-width:26em}
+.fund{margin-top:56px;max-width:440px}
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.cells i{height:28px;border-radius:4px;background:var(--ink)}
+.fund figcaption{font-size:13px;color:var(--text3);margin-top:12px}
+.list{align-self:center;list-style:none;background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);overflow:hidden}
+.list li+li{box-shadow:inset 0 1px 0 var(--border)}
+.list a{display:grid;grid-template-columns:24px minmax(0,1fr) auto 20px;gap:4px 12px;align-items:baseline;padding:20px 24px;transition:background 100ms var(--ease)}
+.list a:focus-visible{outline-offset:-2px;border-radius:12px}
+.list a:active{background:var(--pressed)}
+.no{font-weight:700;color:var(--accent-text)}
+.list b{font-size:17px;font-weight:700}
+.list time{font-size:13px;color:var(--text3)}
+.list .desc{grid-column:2/4;color:var(--text2)}
+.list svg{grid-column:4;grid-row:1/3;align-self:center;width:20px;height:20px;color:var(--accent-text);transition:transform 200ms var(--ease)}
+.credit{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 40px;padding-top:24px;box-shadow:inset 0 1px 0 var(--border);font-size:13px}
+.credit div{display:flex;gap:12px;align-items:center}
+.credit dt{color:var(--text3)}.credit dd{font-weight:600}
+.credit a{color:var(--accent-text);display:inline-block;padding:12px 0;margin:-12px 0 -12px 8px}
+@media (prefers-reduced-motion:no-preference){
+.cells i{animation:fill 240ms var(--ease) backwards;animation-delay:calc(200ms + var(--i)*45ms)}
+@keyframes fill{from{background:var(--surface3)}}}
+
+/* 뷰어 */
+.viewer{height:100vh;height:100dvh;display:flex;flex-direction:column}
+.bar{flex:none;height:56px;display:flex;align-items:center;gap:24px;padding:0 16px 0 24px;background:var(--surface1);box-shadow:inset 0 -1px 0 var(--border)}
+.home{font-size:17px;font-weight:700;line-height:44px}
+.tabs{flex:1;min-width:0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a,.act{flex:none;display:inline-flex;align-items:center;height:40px;padding:0 12px;border-radius:8px;font-weight:600;color:var(--text3)}
+.tabs a:focus-visible,.act:focus-visible{outline-offset:-2px}
+.tabs a[aria-current]{color:var(--text1);font-weight:700;background:var(--hover)}
+.acts{flex:none;display:flex;gap:4px}
+.act{color:var(--accent-text)}
+.act:active{background:var(--pressed)}
+.frames{flex:1;min-height:0;background:var(--bg)}
+iframe{display:block;width:100%;height:100%;border:0}
+@media (hover:hover){.list a:hover svg{transform:translateX(4px)}.list a:hover,.tabs a:hover,.act:hover{background:var(--hover)}}
+
+@media (max-width:1023px){
+.intro{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:40px;padding-top:48px;align-content:start}
+.viewer .bar{height:auto;flex-wrap:wrap;gap:0 8px;padding:4px 16px 0}
+.home{flex:1}
+.tabs{order:3;flex:0 0 100%;padding-bottom:4px}
+.tabs a,.act{height:44px}}
+@media (max-width:767px){
+.intro{padding:40px 16px calc(24px + env(safe-area-inset-bottom));gap:32px}
+h1{font-size:40px}.fund{margin-top:32px;max-width:none}
+.list a{padding:16px}.act{padding:0 8px}.tabs a{padding:0 10px}}
+</style>
+</head>
+<body>
+
+<main class="intro" id="intro">
+  <div class="lead">
+    <h1 tabindex="-1">여신모아</h1>
+    <p class="sum">주선사가 올린 대출 물건에 여러 조합이 참여 의향을 내, 필요한 총액을 함께 채우는 서비스예요.</p>
+    <figure class="fund">
+      <div class="cells" id="cells" aria-hidden="true"></div>
+      <figcaption>예: 조합 20곳이 50억 원씩 내면 1,000억 원 물건이 채워져요</figcaption>
+    </figure>
+  </div>
+  <ol class="list" id="list"></ol>
+  <dl class="credit">
+    <div><dt>프로젝트명</dt><dd>여신모아(LoanMoa)</dd></div>
+    <div><dt>제작사</dt><dd>UNVUS (주)언버스<a href="https://unvus.com/" target="_blank" rel="noopener">unvus.com</a></dd></div>
+  </dl>
+</main>
+
+<div class="viewer" id="viewer" hidden>
+  <header class="bar">
+    <a class="home" href="#intro" aria-label="여신모아 인트로로 가기">여신모아</a>
+    <nav class="tabs" id="tabs" aria-label="자료"></nav>
+    <div class="acts">
+      <a class="act" id="popup" target="_blank" rel="noopener">새 창</a>
+      <a class="act" id="prev">이전</a>
+      <a class="act" id="next">다음</a>
+    </div>
+  </header>
+  <main class="frames" id="frames"></main>
+</div>
+
+<script>
+/* 자료를 바꾸거나 새 버전으로 올릴 때는 여기 file 경로만 고친다 */
+const DOCS=[
+ {id:'benchmark',name:'벤치마킹 보고서',date:'2026-12-21',desc:'국내외 비슷한 서비스와 시장·규제를 비교했어요',file:'benchmarking/index.html'},
+ {id:'flow',name:'서비스 흐름도',date:'2026-12-17',desc:'네 사용자가 가입부터 대출 약정까지 거치는 단계예요',file:'user-journey/index.html'},
+ {id:'design',name:'디자인 가이드',date:'v3',desc:'색, 글꼴, 컴포넌트와 견본 화면을 모았어요',file:'yeosinmoa-v3-design/preview.html'},
+ {id:'writing',name:'UX 라이팅',date:'2026-12-17',desc:'화면 문구의 말투, 용어, 표기 규칙이에요',file:'yeosinmoa-v3-design/UX라이팅가이드_20261221_1224.html'}
+];
+const $=id=>document.getElementById(id);
+$('cells').innerHTML=Array.from({length:20},(_,i)=>`<i style="--i:${i}"></i>`).join('');
+$('list').innerHTML=DOCS.map((d,i)=>`<li><a href="#${d.id}"><span class="no">${i+1}</span><b>${d.name}</b><time>${d.date}</time><span class="desc">${d.desc}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></a></li>`).join('');
+$('tabs').innerHTML=DOCS.map(d=>`<a href="#${d.id}">${d.name}</a>`).join('');
+const frames={};
+let first=true;
+function show(){
+  const i=DOCS.findIndex(d=>'#'+d.id===location.hash),d=DOCS[i];
+  $('intro').hidden=!!d;$('viewer').hidden=!d;
+  document.title=d?d.name+' | 여신모아':'여신모아 프로젝트 자료';
+  if(!d){scrollTo(0,0);if(!first)document.querySelector('h1').focus();first=false;return}
+  first=false;
+  // 한 번 연 자료는 남겨 두어 읽던 위치를 지킨다
+  if(!frames[d.id]){const f=document.createElement('iframe');f.title=d.name;f.src=encodeURI(d.file);$('frames').append(f);frames[d.id]=f}
+  for(const k in frames)frames[k].hidden=k!==d.id;
+  [...$('tabs').children].forEach((a,j)=>{if(j===i){a.setAttribute('aria-current','page');$('tabs').scrollLeft=a.offsetLeft-$('tabs').offsetLeft-16}else a.removeAttribute('aria-current')});
+  $('popup').href=encodeURI(d.file);
+  $('popup').setAttribute('aria-label',d.name+' 새 창으로 열기');
+  const p=DOCS[i-1],n=DOCS[i+1];
+  $('prev').href='#'+(p?p.id:'intro');$('prev').setAttribute('aria-label','이전: '+(p?p.name:'인트로'));
+  $('next').href='#'+(n?n.id:'intro');$('next').textContent=n?'다음':'처음으로';$('next').setAttribute('aria-label',n?'다음: '+n.name:'처음으로');
+}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>

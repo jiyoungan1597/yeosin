@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여신모아 UX 라이팅 가이드</title>
+<!-- 원본: UX라이팅가이드.md. 내용은 md에서 고치고 이 파일은 다시 만든다 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light;--bg:#F6F7F8;--surface1:#FFF;--border:rgba(27,30,34,.08);--text1:#1B1E22;--text2:#474D55;--text3:#646B74;--accent:#3182F6;--accent-text:#1B5BC4;--fill-weak:rgba(27,30,34,.05)}
+html{scroll-padding-top:24px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:15px;font-weight:500;line-height:1.6;background:var(--bg);color:var(--text1);font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 64px;display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px}
+nav{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column}
+nav a{font-size:13px;font-weight:600;color:var(--text3);text-decoration:none;padding:8px;border-radius:8px;line-height:20px}
+@media (hover:hover){nav a:hover{background:var(--fill-weak);color:var(--text1)}}
+a:focus-visible,input:focus-visible,.tw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-size:32px;font-weight:700;line-height:1.3;letter-spacing:-.02em;margin-bottom:12px}
+.meta{font-size:13px;color:var(--text3)}
+section{margin-top:48px}
+h2{font-size:20px;font-weight:700;line-height:1.35;margin-bottom:12px}
+h3{font-size:15px;font-weight:700;margin:24px 0 8px}
+p{color:var(--text2);margin:12px 0}
+b{font-weight:700;color:var(--text1)}
+code{font:inherit;font-weight:600;background:var(--fill-weak);border-radius:4px;padding:1px 4px}
+.note{background:var(--fill-weak);border-radius:8px;padding:12px 16px;color:var(--text1);font-weight:600}
+ul{margin:12px 0;padding-left:20px;color:var(--text2)}li{margin:6px 0}
+.chk{list-style:none;padding:0}.chk li{margin:0}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.tw{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:13px;font-weight:600;color:var(--text3);text-align:left;padding:10px 16px;white-space:nowrap}
+td{padding:12px 16px;vertical-align:top;color:var(--text2);box-shadow:inset 0 1px 0 var(--border)}
+td:first-child{color:var(--text1);font-weight:600;min-width:96px}
+.num td:first-child{min-width:0}.num td:nth-child(2){color:var(--text1);font-weight:600;min-width:120px}
+@media (max-width:1023px){.wrap{display:block}nav{position:static;flex-direction:row;flex-wrap:wrap;margin-bottom:24px}nav a{padding:12px 8px}}
+@media (max-width:767px){.wrap{padding:24px 16px 48px}h1{font-size:20px}.c3,.c4{min-width:620px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="목차"><a href="#s1">1. 구조</a><a href="#s2">2. 코어밸류</a><a href="#s3">3. 말투</a><a href="#s4">4. 원칙 12개 (점검 질문)</a><a href="#s5">5. 용어</a><a href="#s6">6. 표기</a><a href="#s7">7. 쓰지 않는 표현</a><a href="#s8">8. 견본 화면 점검 결과 (2026-12-17)</a></nav>
+<main>
+<h1>여신모아 UX 라이팅 가이드</h1>
+<div class="meta">작성일: 2026-12-17 | 버전: 1.0 | 적용 범위: 여신모아 앱·웹 화면, 알림(푸시·알림톡·이메일), 관리자 화면<br>참고: 토스 UX 라이팅 원칙 8가지(toss.tech, 2022-11-15)를 여신모아 사용자와 법률 조건에 맞게 고쳤다.<br>함께 보는 문서: SKILL.md(디자인 규칙), 02.기획문서/사용자여정_서비스흐름도_20261216_1235.html(상태 표시 원칙, 공개 범위)</div>
+<section id="s1"><h2>1. 구조</h2>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3"><thead><tr><th scope="col">층</th><th scope="col">역할</th><th scope="col">이 문서</th></tr></thead><tbody><tr><td>코어밸류</td><td>말투의 성격. 추상적인 기준</td><td>2장</td></tr>
+<tr><td>원칙</td><td>문장을 쓰는 방향. 점검 질문으로 쓴다</td><td>4장</td></tr>
+<tr><td>가이드라인</td><td>이 단어·표기가 맞는지 틀린지 정한다</td><td>3장 말투, 5장 용어, 6장 표기, 7장 금지 표현</td></tr></tbody></table></div>
+<p>원칙은 고정된 것이 아니다. 화면을 만들면서 맞지 않는 원칙은 고치고, 새로 필요한 원칙은 더한다.</p>
+</section>
+<section id="s2"><h2>2. 코어밸류</h2>
+<p>토스의 다섯 가치(명확한, 간결한, 친근한, 존중하는, 공감하는)를 여신모아에 맞게 바꿨다.</p>
+<p>사용자가 금융 전문가(조합 여신 팀장·지점장)이고 대출 광고·중개 규제를 받는 서비스이므로, "친근한"은 "중립적인"으로, "공감하는"은 "안심시키는"으로 바꿨다.</p>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c2"><thead><tr><th scope="col">가치</th><th scope="col">뜻</th></tr></thead><tbody><tr><td>정확한</td><td>금액·조건·구속력을 오해 없이 쓴다</td></tr>
+<tr><td>간결한</td><td>담당자가 업무 중에 한눈에 판단하게 쓴다</td></tr>
+<tr><td>중립적인</td><td>사유나 추측을 쓰지 않고, 사실과 상태만 쓴다</td></tr>
+<tr><td>존중하는</td><td>고르는 것은 사용자에게 맡기고 재촉하지 않는다</td></tr>
+<tr><td>안심시키는</td><td>기다림, 미달, 비공개처럼 불안한 순간에 다음 할 일을 알려 준다</td></tr></tbody></table></div>
+</section>
+<section id="s3"><h2>3. 말투</h2>
+<p class="note">결정 (2026-12-17): 기본 말투는 해요체로 한다.</p>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3"><thead><tr><th scope="col">쓰는 곳</th><th scope="col">말투</th><th scope="col">예</th></tr></thead><tbody><tr><td>앱·웹 화면 문구, 토스트, 빈 화면, 오류 문구</td><td>해요체</td><td>"참여 의향을 보냈어요", "한도 안에서 입력해 주세요"</td></tr>
+<tr><td>푸시·알림톡</td><td>해요체</td><td>"관심 지역에 새 물건 2건이 올라왔어요"</td></tr>
+<tr><td>관리자 화면</td><td>해요체</td><td>"검토할 물건이 3건 있어요"</td></tr>
+<tr><td>약관, 이용 약정(비우회·비밀유지·성사 수수료), 개인정보 동의서</td><td>합니다체</td><td>"회원은 앱에서 알게 된 기관과 직접 거래하지 않습니다"</td></tr>
+<tr><td>법적 고지 상자</td><td>합니다체</td><td>"참여 의향은 대출 약정이 아닙니다"</td></tr>
+<tr><td>운영자의 공식 이메일(성사 수수료 청구, 세금계산서, 계정 정지 안내)</td><td>합니다체</td><td>"아래와 같이 성사 수수료를 청구합니다"</td></tr></tbody></table></div>
+<p>규칙:</p>
+<ul><li>한 화면 안에서는 말투를 하나만 쓴다. 해요체 화면 안의 법적 고지 상자만 예외다.</li>
+<li>지나친 높임을 쓰지 않는다. "~하실 수 있으세요", "~되실게요", "~하시겠어요?"는 "~할 수 있어요", "~해 주세요", "~할까요?"로 쓴다.</li>
+<li>버튼은 말투 없이 짧은 동사형으로 끝낸다. 예: "참여 의향 내기", "저장", "다음", "철회하기"</li>
+<li>해요체여도 가볍게 보이지 않게 한다. 유행어, 감탄사("와!", "짜잔"), 이모지, 느낌표를 쓰지 않는다.</li></ul>
+</section>
+<section id="s4"><h2>4. 원칙 12개 (점검 질문)</h2>
+<p>화면 문구를 쓴 뒤 아래 질문에 모두 "예"라고 답할 수 있어야 한다.</p>
+<h3>4.1 토스 원칙을 고친 것</h3>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c4 num"><thead><tr><th scope="col">#</th><th scope="col">원칙</th><th scope="col">점검 질문</th><th scope="col">여신모아 적용</th></tr></thead><tbody><tr><td>1</td><td>다음 화면 예고</td><td>누르기 전에 다음에 무슨 일이 생기는지 알 수 있는가?</td><td>되돌릴 수 없거나 무게가 있는 행동 앞에는 결과를 한 줄로 쓴다</td></tr>
+<tr><td>2</td><td>잡초 뽑기</td><td>문장 안에 빼도 뜻이 같은 단어가 없는가?</td><td>"혹시", "앞으로", "해당", "~에 대한", "~하실 수 있습니다"를 줄인다</td></tr>
+<tr><td>3</td><td>빈 문장 없애기</td><td>한 화면에서 같은 말을 되풀이하지 않는가?</td><td>제목에서 한 말을 본문에서 다시 쓰지 않는다. 빈 공간을 채우려고 문장을 넣지 않는다</td></tr>
+<tr><td>4</td><td>지금 필요한 것만</td><td>이 화면에서 지금 필요한 정보만 있는가?</td><td>목록에는 금리·기간·총액 구간·지역만 둔다. 설명은 상세 화면에 둔다</td></tr>
+<tr><td>5</td><td>읽는 사람의 말</td><td>받는 사람이 평소에 쓰는 말인가?</td><td>여신 실무 용어(대주단, IM, 동일인 한도)는 여신 담당자 화면에서 그대로 쓴다. 차주·일반 회원 화면에서는 풀어 쓴다. IT 용어(토큰, 동기화, 세션, 서버)는 어디에도 쓰지 않는다. 한 문장에는 한 가지만 말한다</td></tr>
+<tr><td>6</td><td>권하되 강요하지 않기</td><td>재촉하거나 겁을 주지 않는가?</td><td>마감은 날짜로만 알린다. "놓치면 손해" 같은 문구를 쓰지 않는다(대출 광고 위험도 줄어든다)</td></tr>
+<tr><td>7</td><td>모두에게 무해한 말</td><td>누구나 이해하고 누구도 불편하지 않은가?</td><td>신조어, 유행어, 과장 표현을 쓰지 않는다</td></tr>
+<tr><td>8</td><td>숨은 감정 읽기</td><td>정보만 전하지 않고 받는 사람의 마음을 생각했는가?</td><td>성사 때는 축하하고, 미달·중단 때는 다음 선택지와 문의 창구를 함께 쓴다</td></tr></tbody></table></div>
+<h3>4.2 여신모아에만 있는 원칙</h3>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c4 num"><thead><tr><th scope="col">#</th><th scope="col">원칙</th><th scope="col">점검 질문</th><th scope="col">여신모아 적용</th></tr></thead><tbody><tr><td>9</td><td>구속력을 정확히</td><td>참여 의향을 약정처럼 쓰지 않았는가?</td><td>참여 의향(1차)은 "약정", "확정", "계약"으로 쓰지 않는다. 확정은 심사 승인 금액에만 쓴다</td></tr>
+<tr><td>10</td><td>사유 대신 상태</td><td>사용자에게 사유를 보여 주지 않았는가?</td><td>정해진 상태 8가지(모집 중, 추가 모집, 연장, 마감, 일시 중지, 모집 중단, 모집 종료, 성사)만 쓴다. "차주 사정", "주선사 철회", "허위 정보"는 운영자와 해당 주선사 화면에만 쓴다</td></tr>
+<tr><td>11</td><td>숨기는 이유 말하기</td><td>보여 주지 않는 정보에 이유를 썼는가?</td><td>기관명·주선사명을 가린 곳에는 이유를 한 줄로 쓴다</td></tr>
+<tr><td>12</td><td>정해진 용어</td><td>5장 용어표의 말을 썼는가?</td><td>같은 대상을 화면마다 다른 이름으로 부르지 않는다</td></tr></tbody></table></div>
+<h3>4.3 고쳐 쓴 예시</h3>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3 num"><thead><tr><th scope="col">원칙</th><th scope="col">고치기 전</th><th scope="col">고친 뒤</th></tr></thead><tbody><tr><td>1</td><td>[참여 의향 제출]</td><td>[참여 의향 내기] + 버튼 위 "약정이 아니에요. 심사 승인 금액을 입력하기 전까지 철회할 수 있어요"</td></tr>
+<tr><td>2</td><td>해당 물건에 대한 참여 의향을 제출하실 수 있습니다</td><td>참여 의향을 낼 수 있어요</td></tr>
+<tr><td>3</td><td>제목 "검토 중이에요" + 본문 "현재 물건을 검토하고 있습니다"</td><td>제목 "검토 중이에요" + 본문 "결과가 나오면 알림으로 알려 드려요"</td></tr>
+<tr><td>5</td><td>세션이 만료되었습니다</td><td>오래 사용하지 않아 로그아웃됐어요. 다시 로그인해 주세요</td></tr>
+<tr><td>6</td><td>마감 임박! 지금 내지 않으면 기회를 놓칩니다</td><td>12월 20일(금) 마감이에요</td></tr>
+<tr><td>8</td><td>대출이 실행되었습니다</td><td>대출 약정이 끝났어요. 그동안 함께해 주셔서 고마워요</td></tr>
+<tr><td>9</td><td>참여가 확정되었어요</td><td>참여 의향을 보냈어요. 심사 승인 금액을 입력하면 확정돼요</td></tr>
+<tr><td>10</td><td>차주 사정으로 모집이 취소되었어요</td><td>모집이 중단됐어요. 낸 참여 의향은 자동으로 종료돼요</td></tr>
+<tr><td>11</td><td>기관명 비공개</td><td>공정한 모집을 위해 기관명은 운영자만 봐요</td></tr></tbody></table></div>
+</section>
+<section id="s5"><h2>5. 용어</h2>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3"><thead><tr><th scope="col">쓰는 말</th><th scope="col">쓰지 않는 말</th><th scope="col">비고</th></tr></thead><tbody><tr><td>물건</td><td>상품, 딜, 건</td><td>"대출 물건"은 처음 소개할 때만</td></tr>
+<tr><td>주선사</td><td>자산운용사, 등록사</td><td>회원 유형을 가리킬 때. 회사 업종을 설명할 때는 자산운용사를 쓸 수 있다</td></tr>
+<tr><td>여신 담당자</td><td>투자자, 기관 회원, 바이어</td><td></td></tr>
+<tr><td>차주</td><td>고객, 대출자</td><td>법인이 주체임을 밝힐 때는 "차주 법인"</td></tr>
+<tr><td>운영자</td><td>관리자, 여신모아 팀</td><td>관리자 화면 이름은 "관리자 화면"으로 쓸 수 있다</td></tr>
+<tr><td>참여 의향(1차)</td><td>입찰, 청약, 투자, 참여 신청</td><td>동사는 "참여 의향을 내다"</td></tr>
+<tr><td>심사 승인 금액(확정)</td><td>기관 승인 금액, 확정 금액</td><td></td></tr>
+<tr><td>의향 기준 모집률 / 승인 기준 모집률</td><td>모집률(어느 쪽인지 빠짐), 달성률</td><td>공간이 좁으면 "의향 120% · 승인 45%"</td></tr>
+<tr><td>모집 중단</td><td>취소, 철회, 무산</td><td>사용자에게 보이는 화면에서</td></tr>
+<tr><td>광고비</td><td>게시료, 등록비, 수수료</td><td></td></tr>
+<tr><td>성사 수수료</td><td>주선 수수료, 중개 수수료</td><td></td></tr>
+<tr><td>초대 코드</td><td>인증 코드, 가입 코드</td><td>기관 메일 인증의 "인증코드"와 구분한다</td></tr>
+<tr><td>기관 메일 인증</td><td>회사 인증, 재직 인증</td><td></td></tr></tbody></table></div>
+</section>
+<section id="s6"><h2>6. 표기</h2>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3"><thead><tr><th scope="col">대상</th><th scope="col">규칙</th><th scope="col">예</th></tr></thead><tbody><tr><td>금액</td><td>억·만 단위 한글 + 띄어 쓴 "원". 1만 원 미만 단위는 쓰지 않는다</td><td>100억 원, 1,250억 원, 3억 5,000만 원</td></tr>
+<tr><td>금액 구간</td><td>물결표로 잇는다</td><td>500억~1,000억 원</td></tr>
+<tr><td>금리</td><td>"연" + 소수 첫째 자리 + %</td><td>연 6.0%</td></tr>
+<tr><td>금리 차이</td><td>%p</td><td>▲0.2%p</td></tr>
+<tr><td>모집률</td><td>정수 %</td><td>의향 120%</td></tr>
+<tr><td>기간</td><td>개월 또는 년</td><td>36개월, 3년</td></tr>
+<tr><td>날짜</td><td>월 일(요일)</td><td>12월 20일(금)</td></tr>
+<tr><td>시각</td><td>24시간</td><td>18:00</td></tr>
+<tr><td>숫자</td><td>세 자리마다 쉼표</td><td>1,250</td></tr>
+<tr><td>기관 수</td><td>곳</td><td>12곳</td></tr></tbody></table></div>
+</section>
+<section id="s7"><h2>7. 쓰지 않는 표현</h2>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c2"><thead><tr><th scope="col">표현</th><th scope="col">이유</th></tr></thead><tbody><tr><td>투자, 수익, 수익률, 보장, 확정 금리, 원금 보장</td><td>투자 권유·대출 광고로 읽힐 위험</td></tr>
+<tr><td>최저, 최고, 업계 1위, 무조건</td><td>근거 없는 비교·과장</td></tr>
+<tr><td>놓치면 손해, 마지막 기회, 서두르세요</td><td>재촉(원칙 6)</td></tr>
+<tr><td>혹시, 해당, ~에 대한, ~하실 수 있습니다</td><td>잡초(원칙 2)</td></tr>
+<tr><td>차주 사정, 주선사 철회, 허위 정보, 부실</td><td>사유 노출(원칙 10). 운영자·해당 주선사 화면에서만</td></tr>
+<tr><td>이벤트, 포인트, 추천 보상</td><td>조합 임직원 개인 보상 금지(특경법)</td></tr>
+<tr><td>이모지, 감탄사, 느낌표</td><td>신뢰를 떨어뜨림</td></tr></tbody></table></div>
+</section>
+<section id="s8"><h2>8. 견본 화면 점검 결과 (2026-12-17)</h2>
+<p>디자인 시스템 견본 HTML에서 해요체가 아닌 문장을 찾은 결과다.</p>
+<div class="tw" tabindex="0" role="region" aria-label="표"><table class="c3"><thead><tr><th scope="col">파일</th><th scope="col">문장</th><th scope="col">고칠 방향</th></tr></thead><tbody><tr><td>mobile-screen.html</td><td>"약정은 등록자와 별도로 진행합니다"</td><td>해요체, "등록자"를 "주선사"로 (원칙 12)</td></tr>
+<tr><td>mobile-screen.html</td><td>"가상 데이터입니다"</td><td>견본 표시라면 그대로 두어도 됨</td></tr>
+<tr><td>landing-page.html</td><td>"38곳이 답합니다", "매주 월요일 다시 비교합니다" 등</td><td>해요체. 랜딩 페이지 문구가 여신모아 서비스 내용과 맞는지도 함께 확인 필요</td></tr>
+<tr><td>app-screen.html</td><td>"가상 데이터입니다"</td><td>견본 표시라면 그대로 두어도 됨</td></tr></tbody></table></div>
+</section>
+</main>
+</div>
+</body>
+</html>

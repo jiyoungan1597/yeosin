@@ -160,7 +160,7 @@ CSS 는 `@media (max-width: 1023px)`, `@media (max-width: 767px)` 두 개만 쓴
 6. **Test extremes**: 상품명 30자, 결과 0건, 결과 1건, 결과 80건, 금리 소수 셋째 자리
 7. **Test widths**: 360px, 375px, 768px, 1024px, 1440px 에서 확인. 본문 가로 스크롤이 생기면 위반
 8. **Platform-adapt**: `references/platform-mapping.md` 참고 (반응형 CSS, Tailwind breakpoint 포함)
-9. **Write copy**: 모든 화면 문구·알림은 `UX라이팅가이드.md` 를 따른다. 해요체, 용어표, 표기 규칙을 적용하고 9장 점검표로 확인한다
+9. **Write copy**: 모든 화면 문구·알림은 `UX라이팅가이드.md` 를 따른다. 해요체, 용어표, 표기 규칙을 적용하고 4장 점검 질문으로 확인한다
 
 ---
 
@@ -173,4 +173,4 @@ CSS 는 `@media (max-width: 1023px)`, `@media (max-width: 767px)` 두 개만 쓴
 | `references/platform-mapping.md` | HTML/CSS, Tailwind, SwiftUI 코드와 로딩 방법 |
 | `design-model.yaml` | 모든 값의 원본 (`layout.breakpoints`, `layout.mobile` 포함) |
 | `mobile-screen.html` | 모바일 견본 3화면: 대출 물건 목록, 물건 상세, 참여 의향 입력 |
-| `UX라이팅가이드.md` | 말투(해요체), 라이팅 원칙 12개, 용어표, 금액·금리·날짜 표기, 쓰지 않는 표현, 점검표 |
+| `UX라이팅가이드.md` | 말투(해요체), 라이팅 원칙 12개, 용어표, 금액·금리·날짜 표기, 쓰지 않는 표현 |
