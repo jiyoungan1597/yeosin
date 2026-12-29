@@ -81,6 +81,7 @@ h1{font-size:40px}
     <a class="home" href="#intro" aria-label="여신모아 인트로로 가기">여신모아</a>
     <nav class="tabs" id="tabs" aria-label="자료"></nav>
     <div class="acts">
+      <a class="act" id="pdf" download>PDF 저장</a>
       <a class="act" id="popup" target="_blank" rel="noopener">새 창</a>
       <a class="act" id="prev">이전</a>
       <a class="act" id="next">다음</a>
@@ -92,10 +93,10 @@ h1{font-size:40px}
 <script>
 /* 자료를 바꾸거나 새 버전으로 올릴 때는 여기 file 경로만 고친다 */
 const DOCS=[
- {id:'benchmark',name:'벤치마킹 보고서',date:'2026-12-21',desc:'국내외 비슷한 서비스와 시장·규제를 비교했어요',file:'benchmarking/index.html'},
- {id:'flow',name:'서비스 흐름도',date:'2026-12-22',desc:'네 사용자가 가입부터 대출 약정까지 거치는 단계예요',file:'user-journey/index.html'},
- {id:'design',name:'디자인 가이드',date:'v3',desc:'색, 글꼴, 컴포넌트와 견본 화면을 모았어요',file:'yeosinmoa-v3-design/preview.html'},
- {id:'writing',name:'UX 라이팅',date:'2026-12-17',desc:'화면 문구의 말투, 용어, 표기 규칙이에요',file:'yeosinmoa-v3-design/UX라이팅가이드_20261221_1224.html'}
+ {id:'benchmark',pdf:'pdf/여신모아_벤치마킹보고서_20261229_1021.pdf',name:'벤치마킹 보고서',date:'2026-12-21',desc:'국내외 비슷한 서비스와 시장·규제를 비교했어요',file:'benchmarking/index.html'},
+ {id:'flow',pdf:'pdf/여신모아_서비스흐름도_20261229_1021.pdf',name:'서비스 흐름도',date:'2026-12-22',desc:'네 사용자가 가입부터 대출 약정까지 거치는 단계예요',file:'user-journey/index.html'},
+ {id:'design',pdf:'pdf/여신모아_디자인가이드_20261229_1021.pdf',name:'디자인 가이드',date:'v3',desc:'색, 글꼴, 컴포넌트와 견본 화면을 모았어요',file:'yeosinmoa-v3-design/preview.html'},
+ {id:'writing',pdf:'pdf/여신모아_UX라이팅_20261229_1021.pdf',name:'UX 라이팅',date:'2026-12-17',desc:'화면 문구의 말투, 용어, 표기 규칙이에요',file:'yeosinmoa-v3-design/UX라이팅가이드_20261221_1224.html'}
 ];
 const $=id=>document.getElementById(id);
 $('list').innerHTML=DOCS.map((d,i)=>`<li><a href="#${d.id}"><span class="no">${i+1}</span><b>${d.name}</b><time>${d.date}</time><span class="desc">${d.desc}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg></a></li>`).join('');
@@ -112,6 +113,7 @@ function show(){
   if(!frames[d.id]){const f=document.createElement('iframe');f.title=d.name;f.src=encodeURI(d.file);$('frames').append(f);frames[d.id]=f}
   for(const k in frames)frames[k].hidden=k!==d.id;
   [...$('tabs').children].forEach((a,j)=>{if(j===i){a.setAttribute('aria-current','page');$('tabs').scrollLeft=a.offsetLeft-$('tabs').offsetLeft-16}else a.removeAttribute('aria-current')});
+  $('pdf').href=encodeURI(d.pdf);$('pdf').setAttribute('download',d.pdf.split('/').pop());$('pdf').setAttribute('aria-label',d.name+' PDF로 내려받기');
   $('popup').href=encodeURI(d.file);
   $('popup').setAttribute('aria-label',d.name+' 새 창으로 열기');
   const p=DOCS[i-1],n=DOCS[i+1];
