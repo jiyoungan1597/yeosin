@@ -108,8 +108,6 @@ function show(){
   $('intro').hidden=!!d;$('viewer').hidden=!d;
   document.title=d?d.name+' | 여신모아':'여신모아 프로젝트 자료';
   if(!d){scrollTo(0,0);if(!first)document.querySelector('h1').focus();first=false;return}
-  // 2026-12-29: 자료 4종 열람 중지, 누르면 없는 주소로 보내 404 화면을 띄운다
-  location.replace('404');return;
   first=false;
   // 한 번 연 자료는 남겨 두어 읽던 위치를 지킨다
   if(!frames[d.id]){const f=document.createElement('iframe');f.title=d.name;f.src=encodeURI(d.file);$('frames').append(f);frames[d.id]=f}
