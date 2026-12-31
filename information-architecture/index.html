@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여신모아 정보구조도 (IA) v1.7</title>
+<!-- avoid-ai-design-ignore-file: T7 (Pretendard Variable는 v3 디자인 시스템 지정 서체이며 아래 jsDelivr 링크로 로드됨) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2/src/regular/style.css">
+<style>
+:root{
+  --bg:#F6F7F8;--surface1:#FFFFFF;--surface2:#EFF1F3;--surface3:#E3E6EA;
+  --border:rgba(27,30,34,0.08);--border-visible:rgba(27,30,34,0.20);--divider:rgba(27,30,34,0.05);
+  --text1:#1B1E22;--text2:#474D55;--text3:#646B74;--text4:#848B94;
+  --accent:#3182F6;--accent-hover:#1F6FE5;--accent-pressed:#1B5BC4;--accent-text:#1B5BC4;
+  --accent-subtle:rgba(49,130,246,0.09);--accent-subtle-hover:rgba(49,130,246,0.16);
+  --fill-weak:rgba(27,30,34,0.05);--hover:rgba(27,30,34,0.05);--pressed:rgba(27,30,34,0.08);
+  --neutral-fill:#2F343A;--inverse:#1B1E22;
+  --success-fg:#157A4B;--success-bg:#E8F6EF;--warning-fg:#9A5200;--warning-bg:#FFF3E0;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --mono:var(--font);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);font-size:13px;line-height:20px;font-weight:600;color:var(--text1);background:var(--bg);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:var(--accent-text);text-decoration:none}
+.mono{font-family:var(--font);font-weight:inherit;font-size:inherit}
+
+/* GNB */
+.gnb{position:sticky;top:0;z-index:20;height:56px;background:var(--surface1);box-shadow:inset 0 -1px 0 var(--border);display:flex;align-items:center;padding:0 32px;gap:12px}
+.gnb .logo{font-size:13px;font-weight:700;color:var(--text1);display:flex;align-items:center;gap:8px}
+.gnb .logo i{font-size:20px}
+.gnb .doc{color:var(--text3);font-weight:600}
+.gnb .sp{flex:1}
+.gnb .meta{color:var(--text4);font-size:12px;font-weight:500}
+
+.wrap{display:grid;grid-template-columns:200px minmax(0,1040px);gap:40px;justify-content:center;padding:32px 32px 96px}
+/* TOC */
+.toc{position:sticky;top:88px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.toc .cap{font-size:12px;font-weight:500;color:var(--text4);padding:0 12px 8px}
+.toc a{display:block;padding:8px 12px;border-radius:8px;color:var(--text3);font-weight:600}
+.toc a.on{color:var(--text1);background:var(--fill-weak)}
+@media (hover:hover){.toc a:hover{background:var(--hover)}}
+
+main{min-width:0;display:flex;flex-direction:column;gap:40px}
+section{display:flex;flex-direction:column;gap:16px}
+h1{font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-0.01em}
+h2{font-size:20px;line-height:1.45;font-weight:700;letter-spacing:-0.01em;display:flex;align-items:baseline;gap:8px}
+
+
+h3{font-size:13px;font-weight:700;color:var(--text1)}
+.lead{color:var(--text2);font-weight:500;line-height:1.45;max-width:760px}
+.note{color:var(--text3);font-size:12px;line-height:16px;font-weight:500}
+.card{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);padding:16px}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero .sub{color:var(--text3);font-weight:500}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.metric{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);padding:16px;display:flex;flex-direction:column;gap:4px}
+.metric .k{color:var(--text3)}
+.metric .v{font-size:28px;line-height:1.3;font-weight:700;letter-spacing:-0.02em}
+.metric .v small{font-size:13px;font-weight:600;color:var(--text3);margin-left:2px;letter-spacing:0}
+.metric .d{color:var(--text4);font-size:12px;line-height:16px;font-weight:500}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:var(--text3);font-size:12px;font-weight:500}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+
+/* badges */
+.b{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:12px;font-weight:600;line-height:16px;white-space:nowrap}
+.b.g{background:var(--fill-weak);color:var(--text3)}
+.b.o{background:var(--success-bg);color:var(--success-fg)}
+.b.a{background:var(--surface2);color:var(--text1);box-shadow:inset 0 0 0 1px var(--border-visible)}
+.b.new{background:var(--warning-bg);color:var(--warning-fg)}
+.b.later{background:transparent;color:var(--text4);box-shadow:inset 0 0 0 1px var(--border-visible)}
+
+/* segmented */
+.seg{display:inline-flex;background:var(--fill-weak);border-radius:8px;padding:2px;gap:2px;align-self:flex-start;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;font:inherit;color:var(--text3);height:32px;padding:0 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--surface1);color:var(--text1);box-shadow:inset 0 0 0 1px var(--border)}
+
+/* sitemap */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:8px}
+.node{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);display:flex;flex-direction:column;overflow:hidden}
+.node .hd{display:flex;align-items:center;gap:8px;padding:12px;box-shadow:inset 0 -1px 0 var(--divider)}
+.node .hd i{font-size:20px;color:var(--text2)}
+.node .hd .t{font-weight:700;flex:1}
+.node .hd .c{color:var(--text4);font-size:12px;font-weight:500}
+.node ul{list-style:none;display:flex;flex-direction:column;padding:4px 0}
+.node li{display:flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;cursor:pointer;color:var(--text1);font-size:13px;font-weight:600}
+.node li.d1{padding-left:28px}
+.node li.d2{padding-left:44px}
+.node li.d1::before,.node li.d2::before{content:"";width:8px;height:1px;background:var(--border-visible);margin-left:-14px;margin-right:6px}
+.node li .id{font-family:var(--font);font-size:inherit;font-weight:inherit;color:inherit;width:40px;flex:none}
+.node li .nm{flex:1;color:inherit;padding:8px 0}
+@media (hover:hover){.node li:hover{background:var(--hover)}}
+.node li:active{background:var(--pressed)}
+.node.later{background:var(--bg);box-shadow:inset 0 0 0 1px var(--border-visible);border:1px dashed transparent}
+.node.later{outline:1px dashed var(--text4);outline-offset:-1px;box-shadow:none}
+.node.later li,.node.later .t{color:var(--text3)}
+.node.auth .hd i{color:var(--text3)}
+
+/* flows */
+.chips{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 12px;border-radius:8px;border:0;font:inherit;background:var(--surface1);box-shadow:inset 0 0 0 1px var(--border);color:var(--text3);cursor:pointer}
+.chip.on{background:var(--fill-weak);color:var(--text1);box-shadow:none}
+.flow{display:flex;flex-direction:column;gap:8px}
+.flow[hidden]{display:none}
+.flow .fh{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.flow .fh .no{color:var(--text1);font-family:var(--font);font-size:13px;font-weight:700}
+.flow .fd{color:var(--text2);font-weight:500;line-height:1.45}
+.diagram{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);padding:16px;overflow-x:auto}
+.diagram .mermaid{display:block;visibility:hidden;min-height:120px}
+.diagram .mermaid svg{display:block;margin:0 auto;max-width:none!important;height:auto}
+.diagram .mermaid[data-processed="true"]{visibility:visible}
+.diagram .fail{color:var(--text3);font-weight:500}
+
+/* table */
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search{flex:1;min-width:200px;max-width:320px;height:40px;border-radius:8px;border:0;box-shadow:inset 0 0 0 1px var(--border-visible);background:var(--surface1);padding:0 12px 0 36px;font:inherit;color:var(--text1);background-image:none}
+.sbox{position:relative;flex:1;min-width:200px;max-width:320px}
+.sbox i{position:absolute;left:12px;top:10px;font-size:20px;color:var(--text4)}
+.sbox .search{max-width:none;width:100%}
+.search:focus{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.count{color:var(--text4);font-size:12px;font-weight:500}
+.tbl{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{background:var(--surface2);color:var(--text3);text-align:left;font-weight:600;padding:8px 12px;white-space:nowrap;position:sticky;top:0}
+td{padding:10px 12px;box-shadow:inset 0 -1px 0 var(--divider);vertical-align:top;color:var(--text2)}
+td.nm{color:var(--text1);white-space:nowrap}
+td.id{white-space:nowrap}
+td .fid{display:inline-block;margin:0 4px 2px 0;color:var(--text3)}
+tr.hl td{background:var(--accent-subtle)}
+.empty{padding:24px;text-align:center;color:var(--text3);font-weight:500}
+/* card list for mobile */
+.clist{display:none;flex-direction:column;gap:8px}
+.citem{background:var(--surface1);border-radius:12px;box-shadow:inset 0 0 0 1px var(--border);padding:12px;display:flex;flex-direction:column;gap:4px;min-height:72px}
+.citem .r1{display:flex;align-items:center;gap:8px}
+.citem .r1 .nm{flex:1;font-weight:600;color:var(--text1)}
+.citem .r2{color:var(--text3);font-size:12px;line-height:16px;font-weight:500}
+.citem.hl{box-shadow:inset 0 0 0 2px var(--accent)}
+
+.rules td:first-child{white-space:nowrap;color:var(--text1);width:140px}
+.matrix td:first-child{white-space:nowrap;color:var(--text1)}
+.foot{color:var(--text4);font-size:12px;line-height:16px;font-weight:500;padding-top:8px;box-shadow:inset 0 1px 0 var(--border)}
+
+@media (max-width:1023px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:24px 24px 96px}
+  .toc{display:none}
+  .mtoc{display:flex!important}
+}
+.mtoc{display:none;position:sticky;top:56px;z-index:15;background:var(--bg);padding:8px 24px;gap:4px;overflow-x:auto;box-shadow:inset 0 -1px 0 var(--border);scrollbar-width:none}
+.mtoc::-webkit-scrollbar{display:none}
+.mtoc a{flex:none;height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:8px;background:var(--surface1);box-shadow:inset 0 0 0 1px var(--border);color:var(--text3)}
+.mtoc a.on{background:var(--fill-weak);box-shadow:none;color:var(--text1)}
+@media (max-width:767px){
+  .gnb{height:52px;padding:0 16px}
+  .gnb .meta{display:none}
+  .mtoc{top:52px;padding:8px 16px}
+  .wrap{padding:16px 16px 64px}
+  main{gap:24px}
+  .metrics{grid-template-columns:1fr 1fr}
+  .tbl.map6{display:none}
+  .clist{display:flex}
+  .node li{min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<header class="gnb">
+  <div class="logo"><i class="ph ph-squares-four"></i>여신모아</div>
+  <div class="doc">정보구조도 (IA)</div>
+  <div class="sp"></div>
+  <div class="meta">v1.7 · 2026-12-31 · 기준: 기능명세서 v1.6 F-001~048(F-023 삭제), 서비스 흐름도 12-22판(12-31 결정 사항 포함)</div>
+</header>
+<nav class="mtoc" id="mtoc"></nav>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <div class="cap">목차</div>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <h1>여신모아 정보구조도</h1>
+      <p class="lead">사용자 앱(모바일, 비회원·여신 담당자)과 관리자 웹(데스크톱, 운영자)의 화면 구성과 이동 흐름이에요. 주선사·차주 화면은 없어요. 주선사는 1차에 메일로만 참여하고, 주선사 화면은 2차에 만들어요.</p>
+      <div class="metrics">
+        <div class="metric"><div class="k">사용자 앱 화면</div><div class="v">29<small>개</small></div><div class="d">하단 탭 5개 + 가입·로그인</div></div>
+        <div class="metric"><div class="k">관리자 웹 화면</div><div class="v">18<small>개</small></div><div class="d">왼쪽 메뉴 7개</div></div>
+        <div class="metric"><div class="k">연결된 기능</div><div class="v">48<small>개</small></div><div class="d">F-001~048 모두 배치</div></div>
+        <div class="metric"><div class="k">사용자 흐름</div><div class="v">7<small>개</small></div><div class="d">가입부터 계정 변동까지</div></div>
+      </div>
+      <div class="legend">
+        <span><b class="b g">G</b>비회원</span>
+        <span><b class="b o">O</b>여신 담당자</span>
+        <span><b class="b a">A</b>운영자</span>
+        <span><b class="b new">신규</b>기능명세서에 없던 화면</span>
+        <span><b class="b later">2차</b>이번 범위 밖</span>
+      </div>
+    </section>
+
+    <section id="s1">
+      <h2>1. 전체 사이트맵</h2>
+      <p class="lead">화면을 누르면 3장 화면-기능 매핑의 해당 행으로 이동해요.</p>
+      <div class="seg" id="mapSeg">
+        <button class="on" data-k="user">사용자 앱</button>
+        <button data-k="admin">관리자 웹</button>
+        <button data-k="later">2차 개발</button>
+      </div>
+      <p class="note" id="mapNote"></p>
+      <div class="map" id="map"></div>
+    </section>
+
+    <section id="s2">
+      <h2>2. 사용자 흐름</h2>
+      <p class="lead">점선은 다른 사용자나 앱 밖으로 이어지는 흐름이에요.</p>
+      <div class="chips" id="flowChips"></div>
+      <div id="flows"></div>
+    </section>
+
+    <section id="s3">
+      <h2>3. 화면-기능 매핑</h2>
+      <div class="tools">
+        <div class="seg" id="tblSeg">
+          <button class="on" data-k="all">전체</button>
+          <button data-k="U">사용자 앱</button>
+          <button data-k="A">관리자 웹</button>
+        </div>
+        <div class="sbox"><i class="ph ph-magnifying-glass"></i><input class="search" id="q" type="search" placeholder="화면명, 기능 ID로 찾기"></div>
+        <span class="count" id="cnt"></span>
+      </div>
+      <div class="tbl map6">
+        <table>
+          <thead><tr><th>화면 ID</th><th>화면명</th><th>URL</th><th>접근</th><th>주요 기능</th><th>관련 기능 ID</th></tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="clist" id="cl"></div>
+      <h3>화면이 없는 공통 기능</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>기능 ID</th><th>기능명</th><th>위치</th></tr></thead>
+          <tbody>
+            <tr><td class="id mono">F-042</td><td class="nm">알림 발송</td><td>서버 처리(푸시·알림톡·이메일). 결과는 U-40, A-01에 표시</td></tr>
+            <tr><td class="id mono">F-044</td><td class="nm">공개 범위 필터</td><td>모든 API 응답에 공통 적용</td></tr>
+            <tr><td class="id mono">F-045</td><td class="nm">MVP 더미 데이터·역할 전환</td><td>모든 화면 상단의 역할 전환 스위치(MVP 전용)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 내비게이션 규칙</h2>
+      <div class="tbl rules"><table><thead><tr><th>구분</th><th>규칙</th></tr></thead><tbody id="rules"></tbody></table></div>
+    </section>
+
+    <section id="s5">
+      <h2>5. 역할별 화면 접근</h2>
+      <div class="tbl matrix"><table><thead><tr><th>영역</th><th>비회원 (G)</th><th>여신 담당자 (O)</th><th>운영자 (A)</th></tr></thead><tbody id="matrix"></tbody></table></div>
+      <p class="note">기관명·기관별 금액, 주선사명, 요청자·질문자는 화면에서 숨기는 것이 아니라 서버에서 걸러 내요(F-044).</p>
+    </section>
+
+    <p class="foot">원본: 02.기획문서/정보구조도.md (v1.7, 2026-12-31). 2026-12-31 서비스 흐름도 결정 사항 반영(v1.7: 심사 결과 입력 삭제, 이관은 참여 의향 진행 중 물건만). 입력: 기능명세서.md, 사용자여정_서비스흐름도_20261222_1730.html. 다음 단계: 화면설계서(#9).</p>
+  </main>
+</div>
+
+<!-- ===== Mermaid 원본 (정보구조도.md 2장과 같음) ===== -->
+<script type="text/plain" id="f1">flowchart TD
+    S([앱 열기]) --> L["U-01 물건 목록 (요약만)"]
+    L --> C{"상세를 누름"}
+    C -->|비회원| G["가입 안내 시트"]
+    G --> T["U-10 유형 선택"]
+    T -->|"주선사 선택"| TX["준비 중 안내 + 운영자 메일 안내"]
+    T -->|"여신 담당자"| ID["U-11 본인 인증"]
+    ID -->|"이미 가입"| LOGIN["U-20 로그인 안내"]
+    ID --> CARD["U-18 명함 촬영 (정보 자동 입력)"]
+    CARD -->|"읽은 값 채움 / 건너뛰기"| INST["U-12 금융사 선택"]
+    INST -->|"목록에 없음"| REQ1["기관 등록 요청"]
+    INST --> BR["U-13 지점 선택"]
+    BR -->|"목록에 없음"| REQ2["지점 추가 요청"]
+    REQ1 -.->|"운영자 추가 후 안내, 처음부터 다시"| T
+    REQ2 -.->|"운영자 추가 후 안내, 처음부터 다시"| T
+    BR --> MAIL["U-14 기관 메일 인증"]
+    MAIL --> DOM{"도메인 = 고른 금융사?"}
+    DOM -->|아니오| NG["가입 불가 안내, 운영자 확인 요청"]
+    DOM -->|예| ACC["U-15 계정 정보"]
+    ACC --> PL["U-16 서약 → 계정 생성·가입 완료"]
+    ACC -.->|"중간 이탈 (어느 단계든)"| T
+    PL --> NT["U-17 알림 설정"]
+    NT --> E(["U-01 목록 (전체 정보)"])
+    class S,E term;</script>
+<script type="text/plain" id="f2">flowchart TD
+    N["새 물건 알림 (권역 우선)"] --> P{"여신 담당자로 로그인?"}
+    L["U-01 목록·U-02 필터"] --> P
+    P -->|아니오| LOCK["가입 안내 시트 (가입하기 / 로그인)"]
+    P -->|예| D["U-03 물건 상세 (전체 정보)"]
+    D --> V["조건·차주·재무 확인, 같은 차주 물건·차주 한도, IM 다운로드"]
+    V --> FAV["관심 저장 → U-04"]
+    V --> MAT["추가 자료 요청 → U-05"]
+    V --> Q{"우리 지점 참여 중?"}
+    Q -->|예| SAME["낸 담당자·금액 확인 (제안), 제출 불가"]
+    Q -->|아니오| ST{"상태가 모집 중·추가 모집·연장?"}
+    ST -->|아니오| NO["제출 불가 (잠시 대기·마감·모집 종료)"]
+    ST -->|예| IN["U-08 참여 의향 입력 (기관 한도 안, 지점별 담당자 1명)"]
+    IN --> OK["제출 완료, 모집률 갱신"]
+    OK --> MY["U-09 내 참여 물건"]
+    MY --> CH{"모집 마감 전?"}
+    CH -->|예| ED["수정·철회 가능"]
+    CH -->|마감| FIX["앱에서 수정·철회 불가 (주선사와 오프라인 협의)"]
+    FIX -.->|"앱 밖"| OFF(["주선사와 협약 → 대출 실행"])
+    class IN key;
+    class OFF out;</script>
+<script type="text/plain" id="f3">flowchart LR
+    O["U-05 추가 자료 요청 (여신 담당자)"] --> Q["A-40 대기열: 접수"]
+    Q --> SELF{"운영사 자체 건?"}
+    SELF -->|예| PREP["운영자가 바로 준비"]
+    SELF -->|아니오| FW["주선사에 메일 전달 (요청자 제외)"]
+    FW -.->|"주선사 → 운영자 메일"| RECV["자료 수신"]
+    RECV --> SEND["담당자 기관 메일로 발송"]
+    PREP --> SEND
+    SEND --> DONE["A-40: 전달 완료"]
+    DONE --> PUSH(["푸시 → U-06 내 요청: 전달 완료"])
+    class FW,RECV out;
+    class PUSH term;</script>
+<script type="text/plain" id="f4">flowchart TD
+    M(["1차: 주선사가 IM을 운영자에게 메일로 보냄"]) -.-> AR{"A-50 등록된 주선사?"}
+    SELF(["운영사 자체 건: 차주 자료를 직접 받음"]) -.-> NEW
+    AR -->|아니오| CON["서면 약정·파인 확인 → A-51 등록"]
+    CON --> NEW
+    AR -->|예| NEW["A-11 물건 등록 (1차: 운영자만)"]
+    NEW --> LIM{"차주 한도 안? (A-14)"}
+    LIM -->|아니오| OVER["저장 불가, 차주 한도·배분 조정"]
+    OVER -.-> NEW
+    LIM -->|예| CK{"필수 항목·동의서 있음?"}
+    CK -->|아니오| TMP["임시 저장, 주선사에 보완 요청 메일"]
+    TMP -.-> NEW
+    CK -->|예| PUB["게시 (검토 없음, 바로 노출)"]
+    PUB --> NOTI["권역 알림 (여신 담당자)"]
+    PUB -.-> PN["주선사에게 게시 안내 알림 (2차)"]
+    PUB --> MON["A-10 게시 후 점검"]
+    MON --> ISS{"문제 발견?"}
+    ISS -->|"보완 필요"| PA["일시 중지 → 잠시 대기"]
+    PA -->|"보완 완료"| RE["재개"]
+    ISS -->|"허위·비우회 위반·자격 상실"| TERM["강제 종료 → 모집 종료"]
+    ISS -->|"주선사 메일·전화 요청"| EDIT["A-12 수정·연장 (1차: 운영자만)"]
+    EDIT --> CHG["변경 알림: 의향 기관·관심 담당자 (유지·수정·철회 선택), 주선사는 메일"]
+    ISS -->|없음| AGG["A-20 참여 의향 집계"]
+    J2(["2차: 주선사 회원가입 (약관 동의 포함)"]) -.-> LG{"주선사 로그인 상태? (2차)"}
+    LG -.->|"아니오"| LI["로그인 (2차)"]
+    LI -.-> LG
+    LG -.->|"예"| R2["주선사 물건 직접 등록 (2차)"]
+    R2 -.-> CK
+    LG -.->|"예"| E2["주선사 직접 수정·마감 연장 (2차)"]
+    E2 -.-> MON
+    class J2,LG,LI,R2,E2,PN later;
+    class M,SELF out;
+    class PUB key;</script>
+<script type="text/plain" id="f5">flowchart LR
+    OPEN["모집 중"] -->|"마감 연장"| EXT["연장"]
+    EXT --> OPEN
+    OPEN -->|"일시 중지"| PAU["잠시 대기"]
+    EXT -->|"일시 중지"| PAU
+    PAU -->|"재개"| OPEN
+    OPEN -->|"모집률 100%"| CL["마감"]
+    EXT -->|"모집률 100%"| CL
+    CL -->|"협약 과정에서 금액 부족"| RO["추가 모집"]
+    RO -->|"모집률 100%"| CL
+    OPEN -->|"목표 미달·철회·차주 사정·강제 종료"| END["모집 종료"]
+    EXT --> END
+    RO --> END
+    PAU -->|"강제 종료"| END
+    CL -->|"약정 무산"| END
+    CL -->|"협약 후 대출 실행"| DN["성사"]
+    DN -.-> DEAL(["성사 수수료 청구 (앱 밖)"])
+    END -.->|"재등록"| NEWL(["새 물건: 앱은 모집 중, 관리자는 재등록 태그"])
+    class OPEN,EXT,RO st;
+    class CL,DN ok;
+    class PAU wait;
+    class END stop;
+    class DEAL,NEWL out;</script>
+<script type="text/plain" id="f6">flowchart TD
+    S(["U-30 내 정보 수정"]) --> K{"변경 종류"}
+    K -->|"같은 금융사 지점 이동"| BR["U-31 새 지점 선택 (승인 없음)"]
+    K -->|"다른 금융사 이직"| JC["U-32 새 금융사·지점 + 새 기관 메일 인증"]
+    K -->|"퇴사 (탈퇴 전 이관)"| H
+    K -->|"탈퇴"| WD["U-34 탈퇴 신청"]
+    WD --> WH{"진행 중 물건·참여 의향 있음?"}
+    WH -->|있음| WB["탈퇴 불가: 마감·종료 뒤 다시 신청 (퇴사면 이관 먼저)"]
+    WH -->|없음| WOK(["계정 비활성, 보관 기간 뒤 파기"])
+    BR --> H{"참여 의향을 낸 진행 중 물건 있음? (관심 물건은 이관 안 함)"}
+    JC --> H
+    H -->|없음| DONE(["완료"])
+    H -->|있음| HO["U-33 같은 지점 담당자 지정"]
+    HO -->|지정| DONE2(["참여 의향 진행 중 물건 이관 완료, 이관받은 담당자에게 알림"])
+    HO -->|"지정 안 함"| UN["A-21 담당자 미지정 물건"]
+    UN --> ADM(["운영자가 지점 확인 후 지정"])
+    JC --> AUTO{"도메인 = 새 금융사?"}
+    AUTO -->|예| OK(["자동 승인, 이전 소속 권한 회수"])
+    AUTO -->|아니오| WAIT(["운영자 도메인 추가 후 승인"])
+    class S,DONE,DONE2,OK,WOK term;</script>
+<script type="text/plain" id="f7">flowchart TD
+    S(["U-20 로그인"]) --> C{"아이디·비밀번호 맞음?"}
+    C -->|아니오| R["다시 입력 (잠금 없음)"]
+    R --> S
+    C -->|예| SU{"정지 계정?"}
+    SU -->|예| SUS(["로그인 불가: 정지 안내 (운영자 문의)"])
+    SU -->|아니오| X{"재인증 만료?"}
+    X -->|예| RV["U-22 기관 메일 재인증"]
+    RV -->|"도메인 바뀜"| JC["U-32 이직 절차"]
+    RV -->|완료| PG
+    X -->|아니오| PG{"서약 최신 버전?"}
+    PG -->|"문구 바뀜"| PL["새 서약 동의 (U-16)"]
+    PL --> P
+    PG -->|예| P{"비밀번호 90일 지남?"}
+    P -->|예| PW["U-21 변경 또는 90일 이후 하기"]
+    P -->|아니오| HOME(["U-01 물건 목록"])
+    PW --> HOME
+    class S,HOME,SUS term;</script>
+
+<script>
+/* ===== 데이터 (정보구조도.md와 같음) ===== */
+const SCREENS=[
+ ["U-01","물건 목록","/","G,O","물건 카드 목록, 정렬, 모집률(로그인 시), 관심 저장","F-001,F-016,F-022"],
+ ["U-02","필터 시트","/ (시트)","G,O","지역·금액·금리·기간·담보 유형·상태 필터","F-001"],
+ ["U-03","물건 상세","/listings/[id]","O","조건·차주·재무·상환 계획, IM 다운로드(워터마크), 우리 지점 참여 여부, 같은 차주 물건·차주 한도, 조건 변경 비교, 재등록 물건도 \"모집 중\"으로만 표시, 운영사 주선 건 표시(법률 검토), 중앙회 안내(제안)","F-014,F-015,F-022,F-041,F-044,F-048"],
+ ["U-04","관심 물건","/favorites","O","관심 목록, 진행 단계·마감일·모집률, 저장 해제","F-016"],
+ ["U-05","추가 자료 요청","/listings/[id]/request","O","자료 선택·메모 입력, 요청","F-018"],
+ ["U-06","내 요청","/my/requests","O","요청 목록과 상태(요청됨 → 전달 완료)","F-018"],
+ ["U-07","질의응답","/listings/[id]/qna","O","질문 작성, 내 질문·답변(본인만)","F-019"],
+ ["U-08","참여 의향 입력","/listings/[id]/intent","O","금액 입력(지점별 담당자 1명), 약정 아님 확인, 수정·철회","F-020,F-021"],
+ ["U-09","내 참여 물건","/my/intents","O","우리 지점 참여 물건, 상태, 마감 전 수정·철회","F-021"],
+ ["U-10","가입 유형 선택","/signup","G","여신 담당자 선택, 주선사(2차) 안내","F-002"],
+ ["U-11","본인 인증","/signup/identity","G","휴대폰 본인 인증","F-003"],
+ ["U-18","명함 촬영","/signup/card","G","명함 촬영·앨범 선택, 읽은 값 확인(회사명·지점명·이메일·전화번호), 건너뛰기","F-046",1],
+ ["U-12","금융사 선택","/signup/institution","G","명함에서 읽은 금융사 미리 선택, 금융사 검색, 기관 등록 요청","F-004,F-046"],
+ ["U-13","지점 선택","/signup/branch","G","명함에서 읽은 지점 미리 선택, 지점 선택, 지점 추가 요청","F-004,F-046"],
+ ["U-14","기관 메일 인증","/signup/email","G","명함 이메일 미리 채움, 6자리 코드 발송·확인, 도메인 자동 승인","F-005,F-046"],
+ ["U-15","계정 정보 입력","/signup/account","G","아이디·비밀번호·직위·연락처(직위·연락처는 명함 값 미리 채움)","F-005,F-046"],
+ ["U-16","서약","/signup/pledge","G","비우회·비밀유지 서약 (가입 필수, 모든 물건 공통, 새 버전 재동의)","F-006"],
+ ["U-17","알림 설정 (가입 직후)","/signup/notifications","O","관심 지역·금액·담보 유형, 채널","F-017"],
+ ["U-20","로그인","/login","G","아이디·비밀번호 로그인","F-007"],
+ ["U-21","비밀번호 변경","/my/password","O","변경, 90일 이후 하기","F-008"],
+ ["U-22","재인증","/reverify","O","기관 메일 재인증","F-009"],
+ ["U-30","내 정보 수정","/my/profile","O","직위·연락처 수정, 지점 변경·이직 진입","F-010,F-011"],
+ ["U-31","지점 변경","/my/profile/branch","O","같은 금융사 지점 선택","F-010"],
+ ["U-32","소속 변경 (이직)","/my/profile/affiliation","O","새 금융사·지점, 새 기관 메일 인증","F-011"],
+ ["U-33","진행 중 물건 이관","/my/handover","O","넘길 물건 목록(참여 의향을 낸 진행 중 물건만, 관심 물건 제외), 같은 지점 담당자 지정","F-012"],
+ ["U-34","탈퇴","/my/withdraw","O","진행 중 물건·참여 의향 확인(있으면 탈퇴 불가), 탈퇴","F-013"],
+ ["U-35","알림 설정","/my/notifications","O","알림 조건·채널 변경","F-017"],
+ ["U-36","내 정보","/my","O","소속·재인증 만료일 표시, 하위 메뉴 진입, 로그아웃","F-007,F-009",1],
+ ["U-40","알림함","/notifications","O","알림 목록, 읽음, 해당 화면 이동","F-042,F-043"],
+ ["A-00","관리자 로그인","/admin/login","A","아이디·비밀번호 로그인","F-007"],
+ ["A-01","대시보드","/admin","A","진행 중 물건 수, 모집률 단계 도달, 처리할 요청·질문, 미지정 물건, 이상 열람, 메일 발송 실패","F-034,F-037,F-038,F-039,F-042"],
+ ["A-02","물건 목록","/admin/listings","A","전체 물건(임시 저장 포함), 상태·주선사·차주 필터, \"재등록\" 태그, 등록 진입","F-024,F-025,F-030",1],
+ ["A-10","물건 상세 (관리)","/admin/listings/[id]","A","상태 전환, 일시 중지·재개·강제 종료, 추가 모집, 재등록(\"재등록\" 태그는 관리자 화면에만), 차주·차주 한도, 발송 이력, 중앙회 안내(제안)","F-024,F-028,F-030,F-031,F-033,F-035,F-041"],
+ ["A-11","물건 등록","/admin/listings/new","A","물건 정보·첨부 입력, 주선사 지정, 차주 선택·한도 확인, 임시 저장, 게시","F-025,F-030,F-048"],
+ ["A-12","물건 수정·연장","/admin/listings/[id]/edit","A","단순 수정, 조건 변경(전·후 비교), 마감 연장","F-027"],
+ ["A-14","차주 관리","/admin/borrowers","A","차주 목록·등록·수정, 차주 한도, 차주별 물건·배분·남은 한도","F-048",1],
+ ["A-13","마감·결과 입력","/admin/listings/[id]/close","A","정상·조기·축소·초과 마감, 성사(상태 \"성사\")·약정 무산","F-032"],
+ ["A-20","참여 의향 집계","/admin/listings/[id]/intents","A","기관·지점·금액, 변경 이력, CSV","F-034"],
+ ["A-21","담당자 미지정 물건","/admin/unassigned","A","미지정 목록, 담당자 지정","F-037"],
+ ["A-30","금융사·지점 관리","/admin/institutions","A","금융사·도메인·권역·지점 등록·수정","F-036"],
+ ["A-31","기관·지점 추가 요청","/admin/institutions/requests","A","요청 승인·반려","F-036"],
+ ["A-32","회원 목록","/admin/members","A","여신 담당자 목록·검색, 소속 이력, 재인증 만료, 계정 상태, 회원 정지·해제(사유·이력)","F-009,F-011,F-013,F-047",1],
+ ["A-40","요청·질문 대기열","/admin/inbox","A","추가 자료 요청 접수·주선사 메일 전달(요청자 제외)·전달 완료 처리, 처리 기한 알림(제안: 7일), 질문 답변","F-018,F-019,F-038"],
+ ["A-50","주선사 목록","/admin/arrangers","A","주선사·물건 수·약정 정보","F-029"],
+ ["A-51","주선사 등록·수정","/admin/arrangers/[id]","A","회사·담당자 메일·약정·파인 확인·운영사 여부","F-029"],
+ ["A-60","열람 기록·통계","/admin/access-logs","A","열람·다운로드 기록, 통계, 이상 열람","F-039"],
+ ["A-70","알림 규칙","/admin/settings/notifications","A","권역, 모집률 단계, 마감 임박 기준","F-040"]
+];
+const SMAP={};SCREENS.forEach(s=>SMAP[s[0]]=s);
+
+/* 사이트맵 트리: [제목, 아이콘, [[화면ID 또는 라벨, 깊이], ...], 옵션] */
+const TREES={
+ user:{note:"하단 탭 5개. 비회원에게는 물건 탭만 열리고, 나머지 탭을 누르면 가입 안내가 떠요.",
+  nodes:[
+  ["물건 탭 (홈)","ph-buildings",[["U-01",0],["U-02",1],["U-03",1],["U-08",2],["U-05",2],["U-07",2],["IM PDF 다운로드 (워터마크)",2]]],
+  ["관심 탭","ph-heart",[["U-04",0]]],
+  ["내 참여 탭","ph-hand-coins",[["U-09",0],["참여 의향 수정·철회 (U-08)",1],["U-06",0]]],
+  ["알림 탭","ph-bell",[["U-40",0]]],
+  ["내 정보 탭","ph-user",[["U-36",0],["U-30",1],["U-31",2],["U-32",2],["U-33",2],["U-35",1],["U-21",1],["U-34",1]]],
+  ["가입·로그인","ph-sign-in",[["U-20",0],["U-22",1],["U-10",0],["U-11",1],["U-18",1],["U-12",1],["U-13",1],["U-14",1],["U-15",1],["U-16",1],["U-17",1]],"auth"]
+ ]},
+ admin:{note:"왼쪽 고정 메뉴 7개. 상단에 처리 대기 건수(요청·질문, 미지정 물건, 기관 요청) 배지를 둬요.",
+  nodes:[
+  ["대시보드","ph-gauge",[["A-00",0],["A-01",0]]],
+  ["물건 관리","ph-buildings",[["A-02",0],["A-11",1],["A-10",1],["A-12",2],["A-13",2],["A-20",2],["A-21",0],["A-14",0]]],
+  ["요청·질문","ph-tray",[["A-40",0]]],
+  ["회원·기관","ph-users-three",[["A-32",0],["A-30",0],["A-31",0]]],
+  ["주선사","ph-briefcase",[["A-50",0],["A-51",1]]],
+  ["열람 기록","ph-list-magnifying-glass",[["A-60",0]]],
+  ["설정","ph-gear",[["A-70",0]]]
+ ]},
+ later:{note:"이번 범위에서 만들지 않아요. 주선사 관리자 화면은 2차에도 두지 않고, 주선사 화면은 사용자 앱 안에 둬요.",
+  nodes:[
+  ["주선사 (2차)","ph-briefcase",[["주선사 가입·자동 승인·약관 동의 (U-10에서 진입)",0],["주선사 물건 직접 등록·수정·마감 연장",1],["게시 안내 알림 (알림함)",1],["주선사 참여 의향 현황",1],["주선사 담당자 교체 요청",1]],"later"],
+  ["주선사 관리 (2차, 관리자 웹)","ph-shield-check",[["자동 승인 결과 점검 (A-50에 추가)",0],["1년마다 자동 재대조·접수 정지",0],["주선사 등록 물건 게시 후 점검 (A-10)",0],["담당자 교체 처리",0]],"later"],
+  ["물건 등록 (개발 검토 3)","ph-file-pdf",[["IM PDF 항목 자동 입력 (A-11에 추가)",0]],"later"],
+  ["금리 방식 (2단계 확장)","ph-stack",[["트랜치형 금리·트랜치 선택 (A-11, U-08)",0]],"later"]
+ ]}
+};
+
+const FLOWS=[
+ ["f1","비회원 둘러보기 → 여신 담당자 가입","비회원은 목록 요약만 보고, 상세를 누르면 가입으로 이어져요. 본인 인증, 기관 메일 인증, 서약까지 모두 마쳐야 계정이 만들어지고, 중간에 나가면 처음부터 다시 해요."],
+ ["f2","물건 탐색 → 참여 의향 → 마감 뒤 협약","여신 담당자의 핵심 흐름이에요. 서약은 가입 때 한 번만 하므로 상세에 들어갈 때는 로그인 여부만 확인해요. 한 물건에 지점별 1건(담당자 1명)만 낼 수 있고, 마감 전까지 수정·철회할 수 있어요. 마감 뒤 협약과 대출 실행은 주선사가 오프라인으로 진행해요."],
+ ["f3","추가 자료 요청 (운영자 경유)","주선사에게 요청한 기관·담당자가 드러나지 않도록 운영자가 중간에서 전달해요."],
+ ["f4","물건 등록 → 게시 → 점검 (운영자)","1차에서는 운영자(운영사)만 물건을 등록·수정·마감 연장해요. 주선사는 IM과 수정 요청을 메일·전화로 보내고, 운영사 자체 건은 운영자가 차주 자료를 직접 받아요. 조건을 바꾸면 의향 기관과 관심 담당자에게 알림이 가요. 게시하면 권역 알림이 여신 담당자에게 가요. 2차에는 운영사와 주선사가 함께 등록할 수 있어요(회색 점선). 주선사는 회원가입 때 약관에 동의했으므로 로그인만 되어 있으면 바로 등록할 수 있고, 게시되면 주선사에게 게시 안내 알림이 가요. 게시 전 검토 없이 바로 노출해요."],
+ ["f5","모집 진행 상태 흐름 (7가지 상태)","마감은 모집률(참여 의향 기준) 100%이거나 운영자가 마감할 때 해요. 추가 모집은 마감 뒤 협약에서 금액이 모자랄 때 열려요. 여신 담당자에게는 상태만 보이고 종료 사유는 보이지 않아요. 협약을 맺고 대출이 실행되면 \"성사\"로 표시해요. 다시 올린 물건은 앱에는 \"모집 중\", 관리자 화면에는 \"재등록\" 태그로 보여요."],
+ ["f6","계정 변동 (지점 이동 / 이직 / 퇴사 / 탈퇴)","참여 의향을 낸 진행 중 물건만 같은 지점 담당자에게 넘기고(관심 물건은 이관하지 않아요), 지정하지 않으면 관리자 화면에 \"담당자 미지정\"으로 보여요. 탈퇴는 진행 중인 물건·참여 의향이 끝나야 할 수 있어요."],
+ ["f7","로그인·재인증·비밀번호 안내","로그인 실패 잠금은 없어요. 재인증 기한이 지나면 재인증 화면만 열리고, 서약 문구가 바뀌었으면 새 서약에 먼저 동의해요."]
+];
+
+const RULES=[
+ ["하단 탭 (사용자 앱)","물건 / 관심 / 내 참여 / 알림(안 읽은 수 배지) / 내 정보. 가입·상세 입력 화면(U-05, U-08, U-10~18)에서는 숨겨요. 활성 탭은 진한 글자로만 표시해요(블루 쓰지 않음)"],
+ ["비회원","물건 탭(U-01, U-02)만 열려요. 상세·다른 탭을 누르면 가입 안내 시트(가입하기 / 로그인)"],
+ ["서약","가입 때 한 번만 하고 모든 물건에 공통으로 적용돼요. 서약을 마쳐야 가입이 끝나서, 상세(U-03)에 들어갈 때는 여신 담당자 로그인 여부만 확인해요. 서약 문구가 바뀌면 다음 로그인 때 새 서약에 동의해야 이용할 수 있어요"],
+ ["가입 완료 조건","본인 인증(U-11) → 명함 촬영(U-18, 건너뛸 수 있음) → 금융사·지점 선택 → 기관 메일 인증(U-14) → 계정 정보(U-15) → 서약(U-16)까지 모두 마쳐야 계정이 만들어지고 가입이 끝나요. 중간에 나가면(앱 종료, 가입 화면 이탈, 일정 시간 미입력 [확인 필요]) 입력한 내용은 저장하지 않고 처음(U-10)부터 다시 가입해요"],
+ ["재인증 만료","로그인하면 U-22만 열려요"],
+ ["정지 계정","로그인하면 정지 안내만 보이고 다른 화면은 열리지 않아요(F-047)"],
+ ["알림 이동","알림을 누르면 관련 화면으로 이동해요(물건 → U-03, 이관 → U-09, 요청 완료 → U-06, 재인증 → U-22). 목록에서 내려간 물건은 \"모집 종료\" 안내"],
+ ["관리자 메뉴","왼쪽 고정 메뉴 7개, 상단에 처리 대기 건수(요청·질문, 미지정 물건, 기관 요청) 배지"],
+ ["깊이","사용자 앱은 탭에서 최대 3단계(내 정보 → 내 정보 수정 → 지점 변경), 관리자 웹은 메뉴에서 최대 3단계(물건 목록 → 상세 → 수정)"],
+ ["MVP 역할 전환","MVP에서는 화면 상단 스위치로 비회원 / 여신 담당자 A·B(같은 지점) / 여신 담당자 C(다른 지점) / 운영자를 바꿔 보고, 바꾸면 그 역할의 첫 화면으로 이동해요"]
+];
+const MATRIX=[
+ ["물건 목록","요약만 (시·도, 담보 유형, 총액 구간, 금리, 기간, 진행 단계)","전체 + 모집률","관리자 목록(A-02)"],
+ ["물건 상세","불가 (가입 안내)","가능 (로그인하면 차주·재무·IM 전체)","관리 상세(A-10)"],
+ ["참여 의향","불가","제출·수정·철회 (마감 전, 지점별 1건, 담당자 1명)","기관명 포함 집계(A-20)"],
+ ["관심·알림함·내 요청","불가","가능","-"],
+ ["추가 자료·질의응답","불가","요청·질문 (본인 것만)","대기열 처리(A-40)"],
+ ["회원·기관·주선사 관리","-","본인 정보만","전체 (회원 정지·해제 포함)"],
+ ["차주 관리","-","상세에서 같은 차주 물건·차주 한도만 봄","전체(A-14)"]
+];
+
+/* ===== 렌더 ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const acc=a=>a.split(",").map(x=>`<b class="b ${x.toLowerCase()}">${x}</b>`).join(" ");
+
+// TOC
+const SECS=[["top","개요"],["s1","1. 전체 사이트맵"],["s2","2. 사용자 흐름"],["s3","3. 화면-기능 매핑"],["s4","4. 내비게이션 규칙"],["s5","5. 역할별 화면 접근"]];
+$("#toc").insertAdjacentHTML("beforeend",SECS.map(s=>`<a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join(""));
+$("#mtoc").innerHTML=SECS.map(s=>`<a href="#${s[0]}" data-s="${s[0]}">${s[1].replace(/^\d\. /,"")}</a>`).join("");
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll("[data-s]").forEach(a=>a.classList.toggle("on",a.dataset.s===e.target.id));}})},{rootMargin:"-30% 0px -60% 0px"});
+SECS.forEach(s=>io.observe(document.getElementById(s[0])));
+
+// sitemap
+function renderMap(k){
+  const t=TREES[k];$("#mapNote").textContent=t.note;
+  $("#map").innerHTML=t.nodes.map(n=>{
+    const rows=n[2].map(([x,d])=>{
+      const s=SMAP[x];
+      if(s) return `<li class="d${d}" data-go="${x}"><span class="id mono">${x}</span><span class="nm">${esc(s[1])}</span>${s[6]?'<b class="b new">신규</b>':''}${acc(s[3])}</li>`;
+      return `<li class="d${d}">${n[3]==="later"?'<span class="id mono">2차</span>':''}<span class="nm">${esc(x)}</span></li>`;
+    }).join("");
+    const cnt=n[2].filter(r=>SMAP[r[0]]).length;
+    return `<div class="node ${n[3]||""}"><div class="hd"><i class="ph ${n[1]}"></i><span class="t">${esc(n[0])}</span><span class="c">${n[3]==="later"?'<b class="b later">2차</b>':cnt+"개"}</span></div><ul>${rows}</ul></div>`;
+  }).join("");
+}
+$("#mapSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  $("#mapSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));renderMap(b.dataset.k);});
+$("#map").addEventListener("click",e=>{const li=e.target.closest("li[data-go]");if(!li)return;goRow(li.dataset.go);});
+renderMap("user");
+
+// table
+let tf="all";
+function renderTable(){
+  const q=$("#q").value.trim().toLowerCase();
+  const rows=SCREENS.filter(s=>(tf==="all"||s[0][0]===tf)&&(!q||(s[0]+s[1]+s[2]+s[4]+s[5]).toLowerCase().includes(q)));
+  $("#cnt").textContent=rows.length+"개";
+  const fids=f=>f.split(",").map(x=>`<span class="fid mono">${x}</span>`).join("");
+  $("#tb").innerHTML=rows.length?rows.map(s=>`<tr id="r-${s[0]}"><td class="id mono">${s[0]}</td><td class="nm">${esc(s[1])} ${s[6]?'<b class="b new">신규</b>':''}</td><td class="mono" style="color:var(--text3)">${esc(s[2])}</td><td style="white-space:nowrap">${acc(s[3])}</td><td>${esc(s[4])}</td><td>${fids(s[5])}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">찾는 화면이 없어요. 다른 단어로 찾아보세요.</td></tr>`;
+  $("#cl").innerHTML=rows.length?rows.map(s=>`<div class="citem" id="c-${s[0]}"><div class="r1"><span class="mono" style="color:var(--text4)">${s[0]}</span><span class="nm">${esc(s[1])}</span>${s[6]?'<b class="b new">신규</b>':''}${acc(s[3])}</div><div class="r2">${esc(s[4])}</div><div class="r2"><span class="mono">${esc(s[2])}</span> · ${s[5].split(",").join(", ")}</div></div>`).join(""):`<div class="empty">찾는 화면이 없어요. 다른 단어로 찾아보세요.</div>`;
+}
+$("#tblSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  $("#tblSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));tf=b.dataset.k;renderTable();});
+$("#q").addEventListener("input",renderTable);
+renderTable();
+function goRow(id){
+  tf="all";$("#q").value="";$("#tblSeg").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x.dataset.k==="all"));renderTable();
+  const mobile=matchMedia("(max-width:767px)").matches;
+  const el=document.getElementById((mobile?"c-":"r-")+id);if(!el)return;
+  el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"});
+  setTimeout(()=>el.classList.remove("hl"),2400);
+}
+
+// rules / matrix
+$("#rules").innerHTML=RULES.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join("");
+$("#matrix").innerHTML=MATRIX.map(r=>`<tr>${r.map((c,i)=>`<td${i?"":""}>${esc(c)}</td>`).join("")}</tr>`).join("");
+
+// flows
+$("#flowChips").innerHTML=FLOWS.map((f,i)=>`<button class="chip${i?"":" on"}" data-f="${f[0]}">2.${i+1}. ${f[1].split(" (")[0]}</button>`).join("");
+$("#flows").innerHTML=FLOWS.map((f,i)=>`<div class="flow" id="w-${f[0]}" ${i?'hidden':''}><div class="fh"><span class="no">2.${i+1}.</span><h3>${esc(f[1])}</h3></div><p class="fd">${esc(f[2])}</p><div class="diagram"><pre class="mermaid" id="m-${f[0]}"></pre></div></div>`).join("");
+FLOWS.forEach(f=>{document.getElementById("m-"+f[0]).textContent=document.getElementById(f[0]).textContent;});
+$("#flowChips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;
+  $("#flowChips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
+  FLOWS.forEach(f=>document.getElementById("w-"+f[0]).hidden=f[0]!==b.dataset.f);
+  renderFlow(b.dataset.f);});
+</script>
+
+<script type="module">
+let mermaid;
+const CLASSDEF=`
+    classDef default fill:#FFFFFF,stroke:#CDD2D8,stroke-width:1px,color:#1B1E22;
+    classDef term fill:#EFF1F3,stroke:#CDD2D8,color:#1B1E22;
+    classDef key fill:#EEF5FF,stroke:#3182F6,stroke-width:1.5px,color:#1B1E22;
+    classDef out fill:#F6F7F8,stroke:#A9B0B8,stroke-dasharray:4 3,color:#646B74;
+    classDef st fill:#FFFFFF,stroke:#848B94,color:#1B1E22;
+    classDef ok fill:#E8F6EF,stroke:#1E9E63,color:#157A4B;
+    classDef wait fill:#FFF3E0,stroke:#E57A00,color:#9A5200;
+    classDef stop fill:#EFF1F3,stroke:#646B74,color:#474D55;
+    classDef later fill:#F6F7F8,stroke:#9AA0A6,stroke-dasharray:4 3,color:#6B7280;`;
+const done=new Set();
+async function renderFlow(id){
+  if(done.has(id)) return;
+  const el=document.getElementById("m-"+id);
+  try{
+    if(!mermaid){
+      mermaid=(await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs")).default;
+      mermaid.initialize({startOnLoad:false,theme:"base",securityLevel:"strict",
+        flowchart:{curve:"basis",htmlLabels:true,padding:12,nodeSpacing:28,rankSpacing:36,useMaxWidth:false},
+        themeVariables:{fontFamily:'"Pretendard Variable",Pretendard,sans-serif',fontSize:"13px",
+          primaryColor:"#FFFFFF",primaryBorderColor:"#CDD2D8",primaryTextColor:"#1B1E22",
+          lineColor:"#848B94",textColor:"#474D55",edgeLabelBackground:"#FFFFFF",tertiaryColor:"#F6F7F8"}});
+    }
+    const src=document.getElementById(id).textContent+CLASSDEF;
+    const {svg}=await mermaid.render("svg-"+id,src);
+    el.innerHTML=svg;el.setAttribute("data-processed","true");done.add(id);
+  }catch(err){
+    el.setAttribute("data-processed","true");
+    el.innerHTML=`<p class="fail">흐름도를 불러오지 못했어요. 인터넷 연결을 확인하거나 정보구조도.md 2장의 Mermaid 원본을 참고해 주세요.</p>`;
+    console.error(err);
+  }
+}
+window.renderFlow=renderFlow;
+const h=(location.hash.match(/^#flow-(f[1-7])$/)||[])[1]||"f1";
+if(h!=="f1"){const b=document.querySelector(`.chip[data-f="${h}"]`);if(b)b.click();}else renderFlow("f1");
+</script>
+</body>
+</html>
